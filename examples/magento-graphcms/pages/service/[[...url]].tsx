@@ -1,28 +1,15 @@
-import { PageOptions } from '@graphcommerce/framer-next-pages'
+import type { PageOptions } from '@graphcommerce/framer-next-pages'
 import { cacheFirst } from '@graphcommerce/graphql'
-import {
-  PagesStaticPathsDocument,
-  hygraphPageContent,
-  HygraphPagesQuery,
-} from '@graphcommerce/hygraph-ui'
+import type { HygraphPagesQuery } from '@graphcommerce/hygraph-ui'
+import { PagesStaticPathsDocument, hygraphPageContent } from '@graphcommerce/hygraph-ui'
 import { StoreConfigDocument, redirectOrNotFound } from '@graphcommerce/magento-store'
-import {
-  PageMeta,
-  GetStaticProps,
-  LayoutOverlayHeader,
-  LayoutTitle,
-  revalidate,
-} from '@graphcommerce/next-ui'
+import type { GetStaticProps } from '@graphcommerce/next-ui'
+import { PageMeta, LayoutOverlayHeader, LayoutTitle, revalidate } from '@graphcommerce/next-ui'
 import { t } from '@lingui/core/macro'
 import { Container } from '@mui/material'
-import { GetStaticPaths } from 'next'
-import {
-  LayoutDocument,
-  LayoutOverlay,
-  LayoutOverlayProps,
-  LayoutNavigationProps,
-  RowRenderer,
-} from '../../components'
+import type { GetStaticPaths } from 'next'
+import type { LayoutOverlayProps, LayoutNavigationProps } from '../../components'
+import { LayoutDocument, LayoutOverlay, RowRenderer } from '../../components'
 import { graphqlSsrClient, graphqlSharedClient } from '../../lib/graphql/graphqlSsrClient'
 import { limitSsg } from '@graphcommerce/next-config/config'
 

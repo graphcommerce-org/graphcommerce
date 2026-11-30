@@ -1,9 +1,10 @@
 import { useQuery } from '@graphcommerce/graphql'
-import { ProductReviews, ProductReviewsProps } from '@graphcommerce/magento-review'
+import type { ProductReviewsProps } from '@graphcommerce/magento-review'
+import { ProductReviews } from '@graphcommerce/magento-review'
 import { StoreConfigDocument } from '@graphcommerce/magento-store'
 import { Row, sxx } from '@graphcommerce/next-ui'
 import { Box, Typography } from '@mui/material'
-import { RowProductFragment } from '../RowProduct.gql'
+import type { RowProductFragment } from '../RowProduct.gql'
 
 type ReviewsProps = RowProductFragment & Partial<ProductReviewsProps>
 

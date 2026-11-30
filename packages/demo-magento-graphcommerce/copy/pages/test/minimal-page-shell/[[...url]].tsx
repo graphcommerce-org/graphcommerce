@@ -11,7 +11,8 @@ import {
 import { Container, Divider, List, ListItemButton } from '@mui/material'
 import { m } from 'motion/react'
 import { useRouter } from 'next/router'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 import type { LayoutMinimalProps } from '../../../components'
 import { LayoutMinimal } from '../../../components'
 

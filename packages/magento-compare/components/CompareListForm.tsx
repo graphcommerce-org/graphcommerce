@@ -1,7 +1,8 @@
 import type { UseFormReturn } from '@graphcommerce/ecommerce-ui'
 import { FormPersist, useForm, useWatch } from '@graphcommerce/ecommerce-ui'
 import { filterNonNullableKeys, nonNullable } from '@graphcommerce/next-ui'
-import React, { createContext, useContext, useEffect, useMemo, useRef } from 'react'
+import type React from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef } from 'react'
 import { useCompareList } from '../hooks'
 
 export type CompareListFormProps = { children?: React.ReactNode }

@@ -3,7 +3,7 @@ import type { SxProps, Theme } from '@mui/material'
 import { ListItemButton, ListItemIcon, ListItemText } from '@mui/material'
 import { useRouter } from 'next/router'
 import type { MouseEventHandler } from 'react'
-import React from 'react'
+import type React from 'react'
 import { extendableComponent } from '../Styles'
 import { NextLink } from '../Theme'
 

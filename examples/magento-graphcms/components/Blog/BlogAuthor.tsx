@@ -1,5 +1,5 @@
 import { BlogAuthor as NextBlogAuthor } from '@graphcommerce/next-ui'
-import { BlogAuthorFragment } from './BlogAuthor.gql'
+import type { BlogAuthorFragment } from './BlogAuthor.gql'
 
 type BlogAuthorProps = BlogAuthorFragment
 

@@ -4,7 +4,7 @@ import { breakpointVal, extendableComponent, SectionContainer, sxx } from '@grap
 import { Trans } from '@lingui/react/macro'
 import type { SxProps, Theme } from '@mui/material'
 import { Box, Link, Typography } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { useCartQuery } from '../../hooks'
 import { CartAddressMultiLine } from '../CartAddressMultiLine/CartAddressMultiLine'
 import { GetCartSummaryDocument } from './GetCartSummary.gql'

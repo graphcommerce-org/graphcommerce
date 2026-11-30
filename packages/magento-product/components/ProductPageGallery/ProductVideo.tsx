@@ -2,7 +2,8 @@ import type { MotionImageAspectPropsAdditional } from '@graphcommerce/framer-scr
 import { Fab, iconPlay, IconSvg, sxx, YoutubeEmbed, type FabProps } from '@graphcommerce/next-ui'
 import { Avatar, Box, IconButton, styled, type SxProps, type Theme } from '@mui/material'
 import { m, type MotionProps, type MotionStyle } from 'motion/react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 import type { ProductVideoFragment } from './ProductVideo.gql'
 
 const youtubeRegExp = new RegExp(

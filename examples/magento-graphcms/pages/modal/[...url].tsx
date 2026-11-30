@@ -1,18 +1,15 @@
-import { PageOptions } from '@graphcommerce/framer-next-pages'
+import type { PageOptions } from '@graphcommerce/framer-next-pages'
 import { cacheFirst } from '@graphcommerce/graphql'
 import { revalidate } from '@graphcommerce/next-ui'
-import { hygraphPageContent, HygraphPagesQuery } from '@graphcommerce/hygraph-ui'
+import type { HygraphPagesQuery } from '@graphcommerce/hygraph-ui'
+import { hygraphPageContent } from '@graphcommerce/hygraph-ui'
 import { StoreConfigDocument } from '@graphcommerce/magento-store'
-import {
-  GetStaticProps,
-  MetaRobots,
-  LayoutOverlayHeader,
-  LayoutTitle,
-  PageMeta,
-} from '@graphcommerce/next-ui'
+import type { GetStaticProps, MetaRobots } from '@graphcommerce/next-ui'
+import { LayoutOverlayHeader, LayoutTitle, PageMeta } from '@graphcommerce/next-ui'
 import { Box, Typography } from '@mui/material'
-import { GetStaticPaths } from 'next'
-import { LayoutDocument, LayoutOverlay, LayoutOverlayProps, RowRenderer } from '../../components'
+import type { GetStaticPaths } from 'next'
+import type { LayoutOverlayProps } from '../../components'
+import { LayoutDocument, LayoutOverlay, RowRenderer } from '../../components'
 import { graphqlSsrClient, graphqlSharedClient } from '../../lib/graphql/graphqlSsrClient'
 
 type Props = HygraphPagesQuery

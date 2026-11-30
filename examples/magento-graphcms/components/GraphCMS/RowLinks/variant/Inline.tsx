@@ -1,7 +1,7 @@
 import { VariantInline } from '@graphcommerce/next-ui'
 import { Link } from '@mui/material'
 
-import { RowLinksFragment } from '../RowLinks.gql'
+import type { RowLinksFragment } from '../RowLinks.gql'
 
 export function Inline(props: RowLinksFragment) {
   const { title, pageLinks } = props

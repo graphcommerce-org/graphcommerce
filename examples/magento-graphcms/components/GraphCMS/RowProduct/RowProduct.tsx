@@ -1,11 +1,8 @@
 import { PrivateQueryMaskProvider, usePrivateQuery } from '@graphcommerce/graphql'
-import {
-  ProductListDocument,
-  ProductListItemsFragment,
-  ProductSpecsFragment,
-} from '@graphcommerce/magento-product'
+import type { ProductListItemsFragment, ProductSpecsFragment } from '@graphcommerce/magento-product'
+import { ProductListDocument } from '@graphcommerce/magento-product'
 import { filterNonNullableKeys } from '@graphcommerce/next-ui'
-import { RowProductFragment } from './RowProduct.gql'
+import type { RowProductFragment } from './RowProduct.gql'
 import {
   Backstory,
   Feature,

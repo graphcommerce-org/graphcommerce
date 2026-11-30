@@ -30,7 +30,8 @@ import { MediaQuery, memoDeep, Container, StickyBelowHeader, sxx } from '@graphc
 import { Trans } from '@lingui/react/macro'
 import { Box, Typography } from '@mui/material'
 import { ProductListItems, productListRenderer } from '../ProductListItems'
-import { ProductListLayoutProps, useLayoutConfiguration } from './types'
+import type { ProductListLayoutProps } from './types'
+import { useLayoutConfiguration } from './types'
 
 export const ProductListLayoutSidebar = memoDeep(function ProductListLayoutSidebar(
   props: ProductListLayoutProps,

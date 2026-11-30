@@ -1,6 +1,6 @@
 import { Footer } from './Footer'
 import { HeaderContainer } from './HeaderContainer'
-import { LayoutQuery } from './Layout.gql'
+import type { LayoutQuery } from './Layout.gql'
 import { LayoutDefault, type LayoutDefaultProps } from './LayoutDefault'
 import { Logo } from './Logo'
 

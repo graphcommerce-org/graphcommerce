@@ -5,7 +5,7 @@ import { magentoVersion } from '@graphcommerce/next-config/config'
 import { DateFormat, FindAndReplace, Footer as FooterBase } from '@graphcommerce/next-ui'
 import { Trans } from '@lingui/react/macro'
 import { Button, IconButton, Link } from '@mui/material'
-import { FooterQueryFragment } from './FooterQueryFragment.gql'
+import type { FooterQueryFragment } from './FooterQueryFragment.gql'
 import { useQuery } from '@graphcommerce/graphql'
 
 export type FooterProps = FooterQueryFragment

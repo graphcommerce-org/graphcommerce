@@ -19,7 +19,8 @@ import {
   useMotionValueEvent,
   useTransform,
 } from 'motion/react'
-import React, { useCallback, useEffect, useRef } from 'react'
+import type React from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { useMatchMedia } from '../../hooks/useMatchMedia'
 import { LayoutProvider } from '../../Layout/components/LayoutProvider'
 import type { ExtendableComponent } from '../../Styles'

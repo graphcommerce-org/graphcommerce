@@ -2,8 +2,8 @@ import { RichText } from '@graphcommerce/hygraph-ui'
 import { Image } from '@graphcommerce/image'
 import { ImageTextBoxed, responsiveVal } from '@graphcommerce/next-ui'
 import { Typography, useTheme } from '@mui/material'
-import { RowProductFragment } from '../RowProduct.gql'
-import { ProductFeatureMediaBoxedFragment } from './ProductFeatureMediaBoxed.gql'
+import type { RowProductFragment } from '../RowProduct.gql'
+import type { ProductFeatureMediaBoxedFragment } from './ProductFeatureMediaBoxed.gql'
 
 type FeatureBoxedProps = RowProductFragment & ProductFeatureMediaBoxedFragment
 
