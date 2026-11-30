@@ -1,5 +1,4 @@
 import { sxx } from '@graphcommerce/next-ui'
-import React from 'react'
 import type { LayoutHeaderProps, TitleProps } from '../../Layout'
 import { LayoutTitle } from '../../Layout'
 import { LayoutHeaderClose } from '../../Layout/components/LayoutHeaderClose'

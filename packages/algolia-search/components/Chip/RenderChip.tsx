@@ -1,6 +1,5 @@
 import type { TypeRenderer } from '@graphcommerce/next-ui'
 import { RenderType } from '@graphcommerce/next-ui'
-import React from 'react'
 import type { RefinementFilterChipProps } from './FilterChip/RefinementFilterChip'
 import { RefinementFilterChip } from './FilterChip/RefinementFilterChip'
 import type { RefinementRangeChipProps } from './FilterChip/RefinementRangeChip'

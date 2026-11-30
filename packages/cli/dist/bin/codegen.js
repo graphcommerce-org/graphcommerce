@@ -17,7 +17,7 @@ async function cleanup() {
       if (r.isFile()) return fs.unlink(configLocation);
       return void 0;
     });
-  } catch (e) {
+  } catch {
   }
   return void 0;
 }

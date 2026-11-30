@@ -14,7 +14,6 @@ import {
 import { CustomerNewsletterToggle } from '@graphcommerce/magento-newsletter'
 import { PageMeta, StoreConfigDocument } from '@graphcommerce/magento-store'
 import {
-  iconBin,
   iconBox,
   iconEmailOutline,
   iconHome,

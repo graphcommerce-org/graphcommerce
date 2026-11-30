@@ -1,4 +1,4 @@
-import type { ApolloClient, NormalizedCacheObject } from '@graphcommerce/graphql'
+import type { ApolloClient } from '@graphcommerce/graphql'
 import { cacheFirst } from '@graphcommerce/graphql'
 import type { HygraphPagesQuery } from '@graphcommerce/hygraph-ui'
 import type {

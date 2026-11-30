@@ -52,7 +52,7 @@ async function cleanup() {
       if (r.isFile()) return fs.unlink(tmpMeshLocation)
       return undefined
     })
-  } catch (e) {
+  } catch {
     // ignore
   }
   return undefined

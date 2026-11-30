@@ -8,7 +8,6 @@ import { createTheme, CssBaseline, ThemeProvider } from '@mui/material'
 import { LazyMotion } from 'motion/react'
 import type { AppPropsType } from 'next/dist/shared/lib/utils'
 import type { Router } from 'next/router'
-import React from 'react'
 import '../demo.css'
 
 const theme = createTheme({

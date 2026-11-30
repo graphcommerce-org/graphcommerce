@@ -95,7 +95,7 @@ async function cleanup() {
       if (r.isFile()) return promises.unlink(tmpMeshLocation);
       return void 0;
     });
-  } catch (e) {
+  } catch {
   }
   return void 0;
 }

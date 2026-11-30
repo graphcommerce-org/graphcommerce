@@ -55,7 +55,7 @@ export function ActionCardListForm<
   )
 
   const {
-    field: { onChange, value, ref, onBlur },
+    field: { onChange, value, ref },
     fieldState,
     formState,
   } = useController({

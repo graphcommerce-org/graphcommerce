@@ -19,7 +19,7 @@ import {
   LayoutTitle,
 } from '@graphcommerce/next-ui'
 import { FormAutoSubmit, FormPersist, useForm } from '@graphcommerce/react-hook-form'
-import { Container, List, ListItem, TextField, Typography } from '@mui/material'
+import { Container, List, ListItem, Typography } from '@mui/material'
 import type { LayoutMinimalProps } from '../../components'
 import { LayoutMinimal } from '../../components'
 import { graphqlSharedClient } from '../../lib/graphql/graphqlSsrClient'

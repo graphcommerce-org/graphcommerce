@@ -6,7 +6,7 @@ import { Container, Link } from '@mui/material'
 import { m } from 'motion/react'
 import type { GetStaticPathsResult, GetStaticProps } from 'next'
 import { useRouter } from 'next/router'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Grid } from '../../components/Grid'
 import { StackDebug } from '../../components/StackedDebugger'
 

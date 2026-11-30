@@ -3,7 +3,7 @@ import { useCookie } from '@graphcommerce/next-ui'
 import { useRouter } from 'next/router'
 import { StoreConfigDocument } from '../../graphql'
 
-export function useShowStoreSwitcherButton(options?: Record<string, never>) {
+export function useShowStoreSwitcherButton(_options?: Record<string, never>) {
   const config = useQuery(StoreConfigDocument)
   const country = config.data?.storeConfig?.locale?.split('_')?.[1]?.toLowerCase() ?? ''
   const router = useRouter()

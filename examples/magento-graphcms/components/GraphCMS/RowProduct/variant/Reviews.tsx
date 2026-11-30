@@ -2,7 +2,7 @@ import { useQuery } from '@graphcommerce/graphql'
 import type { ProductReviewsProps } from '@graphcommerce/magento-review'
 import { ProductReviews } from '@graphcommerce/magento-review'
 import { StoreConfigDocument } from '@graphcommerce/magento-store'
-import { Row, sxx } from '@graphcommerce/next-ui'
+import { Row } from '@graphcommerce/next-ui'
 import { Box, Typography } from '@mui/material'
 import type { RowProductFragment } from '../RowProduct.gql'
 

@@ -55,7 +55,7 @@ export function parsePaymentResponse(
   if (action) {
     try {
       response.action = JSON.parse(action)
-    } catch (e) {
+    } catch {
       if (process.env.NODE_ENV !== 'production') {
         throw Error('Could not parse AdyenPaymentStatusResult.action as JSON')
       }
@@ -69,7 +69,7 @@ export function parsePaymentResponse(
   if (additionalData) {
     try {
       response.additionalData = JSON.parse(additionalData)
-    } catch (e) {
+    } catch {
       if (process.env.NODE_ENV !== 'production') {
         throw Error('Could not parse AdyenPaymentStatusResult.additionalData as JSON')
       }

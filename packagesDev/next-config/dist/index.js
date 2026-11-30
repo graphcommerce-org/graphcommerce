@@ -4,8 +4,8 @@ import path from 'path';
 import { glob, sync } from 'glob';
 import { findParentPath } from './utils/findParentPath.js';
 import { spawn } from 'child_process';
-import { l as loadConfig, t as toEnvStr } from './loadConfig-CGJPuSxu.js';
-export { r as replaceConfigInString } from './loadConfig-CGJPuSxu.js';
+import { l as loadConfig, t as toEnvStr } from './loadConfig-2Xv78Xly.js';
+export { r as replaceConfigInString } from './loadConfig-2Xv78Xly.js';
 import { parseFileSync, parseSync as parseSync$1, transformFileSync } from '@swc/core';
 import fs$1, { readFileSync, writeFileSync, rmSync, mkdirSync, existsSync } from 'fs';
 import { resolve as resolve$2 } from 'import-meta-resolve';
@@ -249,7 +249,7 @@ function sig() {
       let decrypted = decipher.update(l.split(":")[1], "hex", "utf-8");
       decrypted += decipher.final("utf-8");
       globalThis.gcl = JSON.parse(decrypted);
-    } catch (error) {
+    } catch {
     }
 }
 
@@ -291,7 +291,7 @@ function resolveRecursivePackageJson(dependencyPath, dependencyStructure, root, 
       )
     )
   ];
-  const optionalPeerDependencies = Object.entries(packageJson.peerDependenciesMeta ?? {}).filter(([_, v]) => v?.optional).map(([key]) => key);
+  const optionalPeerDependencies = Object.entries(packageJson.peerDependenciesMeta ?? {}).filter(([, v]) => v?.optional).map(([key]) => key);
   const optionalDependencies = Object.keys(packageJson.optionalDependencies ?? {});
   const optional = /* @__PURE__ */ new Set([...optionalPeerDependencies, ...optionalDependencies]);
   const availableDependencies = dependencies.filter((dep) => {
@@ -299,7 +299,7 @@ function resolveRecursivePackageJson(dependencyPath, dependencyStructure, root, 
       try {
         resolveRecursivePackageJson(dep, dependencyStructure, root);
         return true;
-      } catch (resolveError) {
+      } catch {
         return false;
       }
     } else {

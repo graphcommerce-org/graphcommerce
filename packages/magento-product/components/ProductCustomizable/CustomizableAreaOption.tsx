@@ -1,6 +1,5 @@
-import { TextFieldElement, useWatch } from '@graphcommerce/ecommerce-ui'
+import { TextFieldElement } from '@graphcommerce/ecommerce-ui'
 import type { CurrencyEnum } from '@graphcommerce/graphql-mesh'
-import { Money } from '@graphcommerce/magento-store'
 import type { TypeRenderer } from '@graphcommerce/next-ui'
 import { SectionHeader } from '@graphcommerce/next-ui'
 import { t } from '@lingui/core/macro'

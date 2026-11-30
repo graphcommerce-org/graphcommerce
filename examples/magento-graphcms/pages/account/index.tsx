@@ -27,7 +27,6 @@ import {
   iconStar,
   LayoutTitle,
   LayoutHeader,
-  iconBin,
   RelativeToTimeFormat,
 } from '@graphcommerce/next-ui'
 import { t } from '@lingui/core/macro'

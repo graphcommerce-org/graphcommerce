@@ -1,4 +1,4 @@
-import type { ApolloClient, useQuery } from '@graphcommerce/graphql'
+import type { useQuery } from '@graphcommerce/graphql'
 import { useIsSSR } from '@graphcommerce/next-ui'
 import type React from 'react'
 
