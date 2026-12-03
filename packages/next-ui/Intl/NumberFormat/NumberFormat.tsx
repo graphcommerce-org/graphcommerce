@@ -16,7 +16,15 @@ export const NumberFormat = forwardRef<HTMLSpanElement, NumberFormatProps>((prop
   const formatter = useIntlNumberFormat(options)
 
   return (
-    <Box component='span' className='NumberFormat' suppressHydrationWarning ref={ref} sx={sx}>
+    <Box
+      component='span'
+      className='NumberFormat'
+      // Skip browser translation: a translated price keeps showing its old value after a change.
+      translate='no'
+      suppressHydrationWarning
+      ref={ref}
+      sx={sx}
+    >
       {formatter.formatToParts(value).map((part, i) => (
         // eslint-disable-next-line react/no-array-index-key
         <span className={part.type} key={i} suppressHydrationWarning>

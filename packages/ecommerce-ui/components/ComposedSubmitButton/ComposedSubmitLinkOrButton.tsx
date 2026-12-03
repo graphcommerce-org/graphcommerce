@@ -11,8 +11,7 @@ export const ComposedSubmitLinkOrButton = forwardRef<
   HTMLButtonElement & HTMLAnchorElement,
   ComposedLinkOrButtonProps
 >(({ buttonState, submit, error, children, button, ...otherProps }, ref) => {
-  const loading =
-    buttonState.isSubmitting || (buttonState.isSubmitSuccessful && !error) ? true : undefined
+  const loading = buttonState.isSubmitting || (buttonState.isSubmitSuccessful && !error)
   return (
     <LinkOrButton
       ref={ref}
