@@ -1,5 +1,13 @@
 # @graphcommerce/misc
 
+## 11.0.0-canary.73
+
+### Patch Changes
+
+- [#2736](https://github.com/graphcommerce-org/graphcommerce/pull/2736) [`9a02af6`](https://github.com/graphcommerce-org/graphcommerce/commit/9a02af688bef73241766440da8ad3397f2728d03) - Changed the imports that only import types to `import type`. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2736](https://github.com/graphcommerce-org/graphcommerce/pull/2736) [`37afabc`](https://github.com/graphcommerce-org/graphcommerce/commit/37afabcfeca877f67af406dd7fa5703f2bbe94e1) - Removed unused imports, variables and parameters. ([@bramvanderholst](https://github.com/bramvanderholst))
+
 ## 11.0.0-canary.72
 
 ## 11.0.0-canary.71

@@ -1,5 +1,11 @@
 # Change Log
 
+## 11.0.0-canary.73
+
+### Patch Changes
+
+- [#2736](https://github.com/graphcommerce-org/graphcommerce/pull/2736) [`6d59e85`](https://github.com/graphcommerce-org/graphcommerce/commit/6d59e854e54cc8e483cae8af1690d3573ae1ec07) - Removed the import of `@graphcommerce/next-ui` from `@graphcommerce/image`, because `@graphcommerce/next-ui` depends on `@graphcommerce/image`. ([@bramvanderholst](https://github.com/bramvanderholst))
+
 ## 11.0.0-canary.72
 
 ## 11.0.0-canary.71

@@ -1,5 +1,7 @@
 # @graphcommerce/address-autocomplete
 
+## 11.0.0-canary.73
+
 ## 11.0.0-canary.72
 
 ## 11.0.0-canary.71
