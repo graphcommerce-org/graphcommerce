@@ -1,7 +1,6 @@
 import type { PageOptions } from '@graphcommerce/framer-next-pages'
 import {
   getCustomerAccountIsDisabled,
-  OrderDetails,
   SalesComments,
   ShipmentDetailPageDocument,
   ShipmentDetails,

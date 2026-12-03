@@ -9,7 +9,6 @@
 
 /* eslint-disable jsx-a11y/alt-text */
 import { imageQuality } from '@graphcommerce/next-config/config'
-import { sxx } from '@graphcommerce/next-ui'
 import type { SxProps, Theme } from '@mui/material'
 import { styled, useForkRef } from '@mui/material'
 import type { ImageConfigComplete, LoaderValue } from 'next/dist/shared/lib/image-config'
@@ -521,7 +520,7 @@ const Image = React.forwardRef<HTMLImageElement, ImageProps>(
             width={width}
             height={height}
             data-nimg
-            sx={sxx(style, sx)}
+            sx={[style, ...(Array.isArray(sx) ? sx : [sx])]}
           />
         ) : (
           <Picture {...pictureProps}>
@@ -539,7 +538,7 @@ const Image = React.forwardRef<HTMLImageElement, ImageProps>(
               loading={loading ?? 'lazy'}
               width={width}
               height={height}
-              sx={sxx(style, sx)}
+              sx={[style, ...(Array.isArray(sx) ? sx : [sx])]}
               sizes={sizes}
               data-nimg
               decoding='async'

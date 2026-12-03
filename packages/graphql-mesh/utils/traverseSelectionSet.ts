@@ -1,4 +1,4 @@
-import type { GraphQLResolveInfo, SelectionNode, SelectionSetNode } from 'graphql'
+import type { SelectionNode, SelectionSetNode } from 'graphql'
 import { Kind, print } from 'graphql'
 import type { Path } from 'react-hook-form'
 

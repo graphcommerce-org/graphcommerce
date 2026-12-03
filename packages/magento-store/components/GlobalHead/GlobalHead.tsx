@@ -9,7 +9,6 @@ import { StoreConfigDocument } from '../../graphql'
 export type GlobalHeadProps = Omit<GlobalHeadPropsBase, 'name'>
 
 export const GlobalHead = React.memo<GlobalHeadProps>((props) => {
-  const { children } = props
   const name = useQuery(StoreConfigDocument).data?.storeConfig?.website_name ?? ''
 
   const { head_shortcut_icon, secure_base_media_url } =

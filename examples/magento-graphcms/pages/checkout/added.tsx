@@ -1,12 +1,12 @@
-import { PageOptions } from '@graphcommerce/framer-next-pages'
+import type { PageOptions } from '@graphcommerce/framer-next-pages'
 import { Image } from '@graphcommerce/image'
 import { getCartDisabled, useCrosssellItems } from '@graphcommerce/magento-cart'
 import { AddProductsToCartForm, ProductScroller } from '@graphcommerce/magento-product'
 import { PageMeta, StoreConfigDocument } from '@graphcommerce/magento-store'
 import { crossSellsRedirectItems } from '@graphcommerce/next-config/config'
+import type { GetStaticProps } from '@graphcommerce/next-ui'
 import {
   Button,
-  GetStaticProps,
   iconChevronRight,
   iconShoppingBag,
   IconSvg,
@@ -17,7 +17,8 @@ import { t } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import { Box, Container, Divider, Typography } from '@mui/material'
 import { useEffect, useRef } from 'react'
-import { LayoutOverlay, LayoutOverlayProps, productListRenderer } from '../../components'
+import type { LayoutOverlayProps } from '../../components'
+import { LayoutOverlay, productListRenderer } from '../../components'
 import { graphqlSharedClient } from '../../lib/graphql/graphqlSsrClient'
 
 type Props = Record<string, unknown>

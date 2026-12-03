@@ -3,7 +3,8 @@ import { useCartQuery, useClearCurrentCartId } from '@graphcommerce/magento-cart
 import { filterNonNullableKeys } from '@graphcommerce/next-ui'
 import { useEventCallback } from '@mui/material'
 import { useRouter } from 'next/router'
-import React, { useEffect, useMemo, useState } from 'react'
+import type React from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type {
   ExpandPaymentMethodsContext,
   PaymentMethod,

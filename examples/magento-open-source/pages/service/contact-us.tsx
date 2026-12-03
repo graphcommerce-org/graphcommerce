@@ -15,7 +15,7 @@ type Props = Record<string, unknown>
 type RouteProps = { url: string[] }
 type GetPageStaticProps = GetStaticProps<LayoutNavigationProps, Props, RouteProps>
 
-function ContactUs(props: Props) {
+function ContactUs() {
   const title = t`Contact us`
 
   return (

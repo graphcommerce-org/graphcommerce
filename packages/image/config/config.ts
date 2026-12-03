@@ -14,6 +14,10 @@ export type ImageLoaderPropsWithConfig = ImageLoaderProps & {
   config: Readonly<ImageConfig>
 }
 
+const imageConfig =
+  // eslint-disable-next-line no-underscore-dangle
+  (process.env.__NEXT_IMAGE_OPTS as unknown as ImageConfigComplete) || imageConfigDefault
+
 /** @public */
 export const {
   deviceSizes: configDeviceSizes,
@@ -21,8 +25,7 @@ export const {
   loader: configLoader,
   path: configPath,
   domains: configDomains,
-  // eslint-disable-next-line no-underscore-dangle
-} = (process.env.__NEXT_IMAGE_OPTS as unknown as ImageConfigComplete) || imageConfigDefault
+} = imageConfig
 
 function normalizeSrc(src: string): string {
   return src[0] === '/' ? src.slice(1) : src
@@ -162,13 +165,11 @@ export function imageUrl(
   const { width, quality = 'content' } = options
   if (configLoader === 'custom') return src
 
-  const config =
-    (process.env.__NEXT_IMAGE_OPTS as unknown as ImageConfigComplete) || imageConfigDefault
   const allSizes = [...configImageSizes, ...configDeviceSizes].sort((a, b) => a - b)
   const snapped = allSizes.find((size) => size >= width) ?? allSizes[allSizes.length - 1]
 
   return (urlLoaders[configLoader] ?? defaultLoader)({
-    config: { ...config, allSizes },
+    config: { ...imageConfig, allSizes },
     src,
     width: snapped,
     quality: typeof quality === 'number' ? quality : imageQuality[quality],

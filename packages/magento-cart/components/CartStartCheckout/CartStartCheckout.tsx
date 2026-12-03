@@ -4,7 +4,7 @@ import { Button, extendableComponent, iconChevronRight, IconSvg, sxx } from '@gr
 import { Trans } from '@lingui/react/macro'
 import type { SxProps, Theme } from '@mui/material'
 import { Box, Link } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { useCheckoutShouldLoginToContinue } from '../../hooks'
 import type { CartStartCheckoutFragment } from './CartStartCheckout.gql'
 

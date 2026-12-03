@@ -7,7 +7,7 @@ export type CategoriesApplySearchVariablesProps = {
 
 export function categoriesApplySearchDefaults(
   props: CategoriesApplySearchVariablesProps,
-  conf: StoreConfigQuery,
+  _conf: StoreConfigQuery,
 ): CategorySearchQueryVariables {
   const { search } = props
   return { filters: { name: { match: search } }, pageSize: 5 }

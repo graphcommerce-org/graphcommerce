@@ -1,4 +1,4 @@
-import { PageOptions } from '@graphcommerce/framer-next-pages'
+import type { PageOptions } from '@graphcommerce/framer-next-pages'
 import {
   cacheFirst,
   PrivateQueryMaskProvider,
@@ -7,10 +7,11 @@ import {
   flushMeasurePerf,
 } from '@graphcommerce/graphql'
 import { revalidate } from '@graphcommerce/next-ui'
-import { hygraphPageContent, HygraphPagesQuery } from '@graphcommerce/hygraph-ui'
+import type { HygraphPagesQuery } from '@graphcommerce/hygraph-ui'
+import { hygraphPageContent } from '@graphcommerce/hygraph-ui'
+import type { AddProductsToCartFormProps } from '@graphcommerce/magento-product'
 import {
   AddProductsToCartForm,
-  AddProductsToCartFormProps,
   getProductStaticPaths,
   jsonLdProduct,
   jsonLdProductOffer,
@@ -29,25 +30,28 @@ import {
 import { defaultConfigurableOptionsSelection } from '@graphcommerce/magento-product-configurable'
 import { RecentlyViewedProducts } from '@graphcommerce/magento-recently-viewed-products'
 import { jsonLdProductReview, ProductReviewChip } from '@graphcommerce/magento-review'
-import { redirectOrNotFound, Money, StoreConfigDocument } from '@graphcommerce/magento-store'
+import { redirectOrNotFound, StoreConfigDocument } from '@graphcommerce/magento-store'
 import { ProductWishlistChipDetail } from '@graphcommerce/magento-wishlist'
-import { GetStaticProps, LayoutHeader, LayoutTitle, isTypename } from '@graphcommerce/next-ui'
+import type { GetStaticProps } from '@graphcommerce/next-ui'
+import { LayoutHeader, LayoutTitle, isTypename } from '@graphcommerce/next-ui'
 import { t } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import { Typography } from '@mui/material'
-import { GetStaticPaths } from 'next'
+import type { GetStaticPaths } from 'next'
+import type { LayoutNavigationProps } from '../../components'
 import {
   LayoutDocument,
   LayoutNavigation,
-  LayoutNavigationProps,
   productListRenderer,
   RowProduct,
   RowRenderer,
   Usps,
 } from '../../components'
 import { AddProductsToCartView } from '../../components/ProductView/AddProductsToCartView'
-import { UspsDocument, UspsQuery } from '../../components/Usps/Usps.gql'
-import { ProductPage2Document, ProductPage2Query } from '../../graphql/ProductPage2.gql'
+import type { UspsQuery } from '../../components/Usps/Usps.gql'
+import { UspsDocument } from '../../components/Usps/Usps.gql'
+import type { ProductPage2Query } from '../../graphql/ProductPage2.gql'
+import { ProductPage2Document } from '../../graphql/ProductPage2.gql'
 import { graphqlSharedClient, graphqlSsrClient } from '../../lib/graphql/graphqlSsrClient'
 import { Container } from '@graphcommerce/next-ui'
 import { breadcrumbs, magentoVersion } from '@graphcommerce/next-config/config'

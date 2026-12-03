@@ -7,7 +7,7 @@ import {
 } from '@graphcommerce/next-ui'
 import { Trans } from '@lingui/react/macro'
 import type { SxProps, Theme } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 
 export type EmptyCartProps = {
   children?: React.ReactNode

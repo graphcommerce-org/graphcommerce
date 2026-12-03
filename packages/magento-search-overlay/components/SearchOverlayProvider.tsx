@@ -4,7 +4,8 @@ import { useForkRef } from '@mui/material'
 import { motionValue } from 'motion/react'
 import { useRouter } from 'next/router'
 import type { ReactNode } from 'react'
-import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import type React from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { useQuicksearch } from '../hooks/useQuicksearch'
 
 export const searchOverlayIsOpen = motionValue(false)

@@ -10,7 +10,8 @@ import {
 import type { SxProps, Theme } from '@mui/material'
 import { Box, styled } from '@mui/material'
 import { m, useTransform } from 'motion/react'
-import React, { useEffect, useRef, useState } from 'react'
+import type React from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const MotionDiv = styled(m.div)({})
 

@@ -67,7 +67,7 @@ function resolveRecursivePackageJson(
   ]
 
   const optionalPeerDependencies = Object.entries(packageJson.peerDependenciesMeta ?? {})
-    .filter(([_, v]) => v?.optional)
+    .filter(([, v]) => v?.optional)
     .map(([key]) => key)
 
   const optionalDependencies = Object.keys(packageJson.optionalDependencies ?? {})
@@ -78,7 +78,7 @@ function resolveRecursivePackageJson(
       try {
         resolveRecursivePackageJson(dep, dependencyStructure, root)
         return true
-      } catch (resolveError) {
+      } catch {
         // Dependency is optional, so we don't care if it is not found.
         return false
       }

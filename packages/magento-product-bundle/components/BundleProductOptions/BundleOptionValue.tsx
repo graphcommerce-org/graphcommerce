@@ -16,18 +16,7 @@ const swatchSizes = {
 }
 
 export function BundleOptionValue(props: ActionCardItemRenderProps<BundleOptionValueProps>) {
-  const {
-    selected,
-    item,
-    option,
-    product,
-    index,
-    size = 'large',
-    color,
-    price,
-    onReset,
-    ...rest
-  } = props
+  const { selected, item, option, product, index, size = 'large', color } = props
   const { control } = useFormAddProductsToCart()
 
   const thumbnail = option.product?.thumbnail?.url

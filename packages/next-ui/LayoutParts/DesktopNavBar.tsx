@@ -1,7 +1,7 @@
 import { Scroller, ScrollerButton, ScrollerProvider } from '@graphcommerce/framer-scroller'
 import { sxx } from '@graphcommerce/next-ui'
 import type { BoxProps } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { iconChevronLeft, iconChevronRight } from '../icons'
 import type { IconSvgProps } from '../IconSvg'
 import { IconSvg } from '../IconSvg'

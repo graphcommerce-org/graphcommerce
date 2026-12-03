@@ -1,6 +1,6 @@
-import type { ApolloClient, useQuery } from '@graphcommerce/graphql'
+import type { useQuery } from '@graphcommerce/graphql'
 import { useIsSSR } from '@graphcommerce/next-ui'
-import React from 'react'
+import type React from 'react'
 
 export type WaitForQueriesProps = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -17,8 +17,6 @@ import {
 } from '@graphcommerce/magento-product'
 import type { CategorySearchQuery } from '@graphcommerce/magento-search'
 import {
-  categoriesApplySearchDefaults,
-  CategorySearchDocument,
   productListApplySearchDefaults,
   searchDefaultsToProductListFilters,
   SearchField,

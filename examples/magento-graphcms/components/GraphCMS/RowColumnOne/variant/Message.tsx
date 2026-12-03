@@ -1,4 +1,5 @@
-import { RichText, RichTextProps } from '@graphcommerce/hygraph-ui'
+import type { RichTextProps } from '@graphcommerce/hygraph-ui'
+import { RichText } from '@graphcommerce/hygraph-ui'
 import { VariantMessage } from '@graphcommerce/next-ui'
 import type { RowColumnOneFragment } from '../RowColumnOne.gql'
 

@@ -3,7 +3,8 @@ import type { SxProps, Theme } from '@mui/material'
 import { styled } from '@mui/material'
 import type { MotionNodePanHandlers } from 'motion/react'
 import { m } from 'motion/react'
-import React, { useRef } from 'react'
+import type React from 'react'
+import { useRef } from 'react'
 
 const MotionBox = styled(m.div)({})
 
