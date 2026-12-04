@@ -1,4 +1,6 @@
 export * from './Api/Coupon.gql'
 export * from './ApplyCouponForm/ApplyCouponForm'
+export * from './ApplyCouponForm/ApplyCouponForm.gql'
 export * from './CouponAccordion/CouponAccordion'
 export * from './RemoveCouponForm/RemoveCouponForm'
+export * from './RemoveCouponForm/RemoveCouponForm.gql'

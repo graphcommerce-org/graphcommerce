@@ -1,4 +1,5 @@
 import { styled } from '@mui/material'
+import type { ComponentPropsWithoutRef } from 'react'
 import { useEffect, useState } from 'react'
 
 type StyledDivProps = {
@@ -23,7 +24,9 @@ const StyledDiv = styled('div', {
   ],
 }))
 
-export function SearchOverlayBodyBase(props) {
+export type SearchOverlayBodyBaseProps = ComponentPropsWithoutRef<typeof StyledDiv>
+
+export function SearchOverlayBodyBase(props: SearchOverlayBodyBaseProps) {
   const [keyboardOpen, setKeyboardOpen] = useState(false)
 
   useEffect(() => {

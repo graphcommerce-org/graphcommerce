@@ -1,4 +1,5 @@
 export * from './components/NavigationOverlay'
 export * from './components/NavigationFab'
+export * from './components/NavigationItem'
 export * from './hooks/useNavigation'
 export * from './components/NavigationProvider'
