@@ -24,7 +24,7 @@ const typographySizes = {
 export function GroupedProductActionCard(props: GroupedProductActionCardProps) {
   const { item, sx = [], size = 'large', index = 0, ...rest } = props
   const { product } = item
-  const { control, register } = useFormAddProductsToCart()
+  const { register } = useFormAddProductsToCart()
 
   if (!product?.sku) return null
 
@@ -85,6 +85,7 @@ export function GroupedProductActionCard(props: GroupedProductActionCardProps) {
             <Image
               layout='fill'
               src={small_image?.url}
+              quality='product'
               sx={{
                 width: actionCardImageSizes[size],
                 height: actionCardImageSizes[size],

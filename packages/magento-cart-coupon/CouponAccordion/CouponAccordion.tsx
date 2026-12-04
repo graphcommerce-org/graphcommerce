@@ -7,7 +7,7 @@ import {
   sxx,
 } from '@graphcommerce/next-ui'
 import { Trans } from '@lingui/react/macro'
-import type { AccordionProps, SxProps, Theme } from '@mui/material'
+import type { AccordionProps } from '@mui/material'
 import { Accordion, AccordionDetails, AccordionSummary, Box } from '@mui/material'
 import { useState } from 'react'
 import { ApplyCouponForm } from '../ApplyCouponForm/ApplyCouponForm'

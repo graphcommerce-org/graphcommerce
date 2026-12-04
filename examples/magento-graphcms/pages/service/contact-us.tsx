@@ -1,19 +1,16 @@
-import { PageOptions } from '@graphcommerce/framer-next-pages'
+import type { PageOptions } from '@graphcommerce/framer-next-pages'
 import { cacheFirst } from '@graphcommerce/graphql'
 import { revalidate } from '@graphcommerce/next-ui'
-import { hygraphPageContent, HygraphPagesQuery } from '@graphcommerce/hygraph-ui'
+import type { HygraphPagesQuery } from '@graphcommerce/hygraph-ui'
+import { hygraphPageContent } from '@graphcommerce/hygraph-ui'
 import { ContactForm } from '@graphcommerce/magento-customer'
 import { StoreConfigDocument } from '@graphcommerce/magento-store'
-import { PageMeta, GetStaticProps, LayoutOverlayHeader, LayoutTitle } from '@graphcommerce/next-ui'
+import type { GetStaticProps } from '@graphcommerce/next-ui'
+import { PageMeta, LayoutOverlayHeader, LayoutTitle } from '@graphcommerce/next-ui'
 import { t } from '@lingui/core/macro'
 import { Container, Typography } from '@mui/material'
-import {
-  LayoutDocument,
-  LayoutOverlay,
-  LayoutOverlayProps,
-  LayoutNavigationProps,
-  RowRenderer,
-} from '../../components'
+import type { LayoutOverlayProps, LayoutNavigationProps } from '../../components'
+import { LayoutDocument, LayoutOverlay, RowRenderer } from '../../components'
 import { graphqlSsrClient, graphqlSharedClient } from '../../lib/graphql/graphqlSsrClient'
 import { magentoVersion } from '@graphcommerce/next-config/config'
 
@@ -64,6 +61,7 @@ export default ContactUs
 export const getStaticProps: GetPageStaticProps = async (context) => {
   const url = 'service/contact-us'
   const client = graphqlSharedClient(context)
+  const up = { href: '/service', title: t`Customer Service` }
   const staticClient = graphqlSsrClient(context)
   const conf = client.query({ query: StoreConfigDocument })
   const page = hygraphPageContent(staticClient, url)
@@ -79,7 +77,7 @@ export const getStaticProps: GetPageStaticProps = async (context) => {
     props: {
       ...(await page).data,
       ...(await layout).data,
-      up: { href: '/service', title: t`Customer Service` },
+      up,
       apolloState: await conf.then(() => client.cache.extract()),
     },
     revalidate: revalidate(),

@@ -1,10 +1,9 @@
-import { execute, selectionSetTemplate, type Resolvers } from '@graphcommerce/graphql-mesh'
-import { filterNonNullableKeys } from '@graphcommerce/next-ui'
+import { selectionSetTemplate, type Resolvers } from '@graphcommerce/graphql-mesh'
 
 export const resolvers: Resolvers = {
   Customer: {
     orders: async (root, args, context, info) => {
-      const { currentPage, pageSize, filter, scope, sort } = args
+      const { currentPage, pageSize, filter, sort } = args
 
       let items =
         (

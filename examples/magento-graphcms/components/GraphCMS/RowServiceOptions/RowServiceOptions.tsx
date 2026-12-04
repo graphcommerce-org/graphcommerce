@@ -7,7 +7,7 @@ import {
   iconPhone,
   IconSvg,
 } from '@graphcommerce/next-ui'
-import { RowServiceOptionsFragment } from './RowServiceOptions.gql'
+import type { RowServiceOptionsFragment } from './RowServiceOptions.gql'
 
 type RowServiceOptionsProps = RowServiceOptionsFragment
 

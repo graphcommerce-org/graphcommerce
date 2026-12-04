@@ -1,6 +1,6 @@
 import { RichText } from '@graphcommerce/hygraph-ui'
 import { ColumnThree } from '@graphcommerce/next-ui'
-import { RowColumnThreeFragment } from './RowColumnThree.gql'
+import type { RowColumnThreeFragment } from './RowColumnThree.gql'
 
 export function RowColumnThree(props: RowColumnThreeFragment) {
   const { colOne, colTwo, colThree } = props

@@ -6,7 +6,7 @@ import { Button, extendableComponent, Form, FormRow } from '@graphcommerce/next-
 import { useFormGqlMutation } from '@graphcommerce/react-hook-form'
 import { Trans } from '@lingui/react/macro'
 import { Alert, Box } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { useSignInForm } from '../../hooks/useSignInForm'
 import { ValidatedPasswordElement } from '../ValidatedPasswordElement/ValidatedPasswordElement'
 import type { SignUpMutation, SignUpMutationVariables } from './SignUp.gql'

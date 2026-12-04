@@ -79,7 +79,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           spellCheck='false'
           autoComplete='off'
           sx={sxx(
-            (theme) => ({
+            () => ({
               '& .MuiInputBase-input': { ...inputSx },
             }),
             selected &&

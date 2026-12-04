@@ -4,7 +4,7 @@ import { googleRecaptchaKey } from '@graphcommerce/next-config/config'
 
 export const resolvers: Resolvers = {
   Query: {
-    recaptchaV3Config: (root, args, context, info) => {
+    recaptchaV3Config: (root, args, context) => {
       const config = storefrontFromContext(context)
       const key = config?.googleRecaptchaKey ?? googleRecaptchaKey
 

@@ -1,16 +1,7 @@
-import { Money } from '@graphcommerce/magento-store'
-import {
-  breakpointVal,
-  filterNonNullableKeys,
-  iconChevronRight,
-  IconSvg,
-  NextLink,
-  sxx,
-} from '@graphcommerce/next-ui'
+import { breakpointVal, iconChevronRight, IconSvg, NextLink, sxx } from '@graphcommerce/next-ui'
 import { Trans } from '@lingui/react/macro'
 import type { SxProps, Theme } from '@mui/material'
 import { Box } from '@mui/material'
-import { TrackingLink } from '../TrackingLink/TrackingLink'
 import type { ShipmentCardFragment } from './ShipmentCard.gql'
 
 export type ShipmentCardProps = {
