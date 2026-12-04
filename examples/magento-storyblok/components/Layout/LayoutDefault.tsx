@@ -1,5 +1,5 @@
 import { useScrollOffset } from '@graphcommerce/framer-next-pages'
-import { dvh } from '@graphcommerce/framer-utils'
+import { dvh, useMotionValueValue } from '@graphcommerce/framer-utils'
 import {
   Container,
   extendableComponent,
@@ -8,9 +8,10 @@ import {
   sxx,
   useFabSize,
 } from '@graphcommerce/next-ui'
+import type { NavigationPath, UseNavigationSelection } from '@graphcommerce/next-ui'
 import type { SxProps, Theme } from '@mui/material'
 import { Box } from '@mui/material'
-import { useScroll, useTransform } from 'motion/react'
+import { motionValue, useScroll, useTransform } from 'motion/react'
 
 export type LayoutDefaultProps = {
   className?: string
@@ -21,6 +22,7 @@ export type LayoutDefaultProps = {
   cartFab?: React.ReactNode
   children?: React.ReactNode
   noSticky?: boolean
+  selection?: UseNavigationSelection
   sx?: SxProps<Theme>
 } & OwnerState
 
@@ -33,6 +35,8 @@ const { withState } = extendableComponent<OwnerState, 'LayoutDefault', typeof pa
   parts,
 )
 
+const closedSelection = motionValue<NavigationPath | false>(false)
+
 export function LayoutDefault(props: LayoutDefaultProps) {
   const {
     children,
@@ -42,6 +46,7 @@ export function LayoutDefault(props: LayoutDefaultProps) {
     menuFab,
     cartFab,
     noSticky,
+    selection,
     className,
     sx = [],
   } = props
@@ -54,9 +59,11 @@ export function LayoutDefault(props: LayoutDefaultProps) {
 
   const classes = withState({ noSticky })
   const fabIconSize = useFabSize('responsive')
+  const inert = useMotionValueValue(selection ?? closedSelection, (s) => s !== false)
 
   return (
     <Box
+      inert={inert}
       className={`${classes.root} ${className ?? ''}`}
       sx={sxx(
         (theme) => ({

@@ -10,7 +10,7 @@ import { LayoutDefault, type LayoutDefaultProps } from './LayoutDefault'
 import { MenuOverlay } from './MenuOverlay'
 
 export type LayoutNavigationProps = LayoutQuery &
-  Omit<LayoutDefaultProps, 'footer' | 'header' | 'cartFab' | 'menuFab'> & {
+  Omit<LayoutDefaultProps, 'footer' | 'header' | 'cartFab' | 'menuFab' | 'selection'> & {
     globalConfig?: StoryblokGlobalConfig | null
   }
 
@@ -27,6 +27,7 @@ export function LayoutNavigation(props: LayoutNavigationProps) {
       <LayoutDefault
         {...uiProps}
         noSticky={router.asPath.split('?')[0] === '/'}
+        selection={selection}
         header={<Header menu={menu} selection={selection} />}
         footer={<Footer />}
         cartFab={<CartFab BadgeProps={{ color: 'secondary' }} />}
