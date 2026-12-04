@@ -1,5 +1,24 @@
 # Change Log
 
+## 11.0.0-canary.75
+
+### Patch Changes
+
+- [#2738](https://github.com/graphcommerce-org/graphcommerce/pull/2738) [`f8aae68`](https://github.com/graphcommerce-org/graphcommerce/commit/f8aae6870da623b6e576bffe7618ec6822859ed1) - On desktop, `StickyBelowHeader` aligns with the menu fab and the cart fab. A project without fabs sets the top in `components/theme.ts`:
+
+  ````ts
+  MuiContainer: {
+    styleOverrides: {
+      root: {
+        '&.StickyBelowHeader-root': {
+          [theme.breakpoints.up('md')]: { top: `${theme.page.vertical} !important` },
+        },
+      },
+    },
+  },
+  ``` ([@bramvanderholst](https://github.com/bramvanderholst))
+  ````
+
 ## 11.0.0-canary.74
 
 ## 11.0.0-canary.73
