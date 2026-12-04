@@ -136,7 +136,7 @@ const main = async () => {
       return path.relative(root, resolvePath(additionalTypeDef));
     return additionalTypeDef;
   });
-  conf.additionalTypeDefs.push("graphql/**/*.graphqls");
+  conf.additionalTypeDefs.push("graphql/**/*.graphqls", "!graphql/Config.graphqls");
   conf.additionalTypeDefs.push("components/**/*.graphqls");
   conf.additionalTypeDefs.push("lib/**/*.graphqls");
   conf.additionalTypeDefs.push("app/**/*.graphqls");
