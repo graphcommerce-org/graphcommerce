@@ -1,5 +1,13 @@
 # Change Log
 
+## 11.0.0
+
+### Patch Changes
+
+- [#2736](https://github.com/graphcommerce-org/graphcommerce/pull/2736) [`0fe03f6`](https://github.com/graphcommerce-org/graphcommerce/commit/0fe03f6206d40b93c335974f322828a878bc245b) - Added `ignoreRestSiblings` and `argsIgnorePattern: '^_'` to `@typescript-eslint/no-unused-vars`. A component can take a prop out of `...rest` without using it, and a parameter that starts with `_` can stay unused. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2623](https://github.com/graphcommerce-org/graphcommerce/pull/2623) [`241576a`](https://github.com/graphcommerce-org/graphcommerce/commit/241576a981fe97595000d74630a8ac8544a5e77f) - Bump Next.js from 16.1.1 to 16.2.6 across the framework and example storefronts. Also bumps the matching `@next/env` and `@next/eslint-plugin-next` pins. ([@paales](https://github.com/paales))
+
 ## 11.0.0-canary.75
 
 ## 11.0.0-canary.74

@@ -1,5 +1,7 @@
 # @graphcommerce/algolia-categories
 
+## 11.0.0
+
 ## 11.0.0-canary.75
 
 ## 11.0.0-canary.74
