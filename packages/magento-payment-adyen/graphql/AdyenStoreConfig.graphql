@@ -1,0 +1,8 @@
+fragment AdyenStoreConfig on StoreConfig @inject(into: ["StoreConfigFragment"]) {
+  adyen_demo_mode
+  adyen_client_key_test
+  adyen_client_key_live
+  adyen_checkout_frontend_region
+  adyen_has_holder_name
+  adyen_holder_name_required
+}

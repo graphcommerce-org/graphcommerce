@@ -5,15 +5,26 @@ import type { PluginConfig, PluginProps } from '@graphcommerce/next-config'
 import { filterNonNullableKeys } from '@graphcommerce/next-ui'
 import { useMemo } from 'react'
 import { AdyenPaymentHandler } from '../components/AdyenPaymentHandler/AdyenPaymentHandler'
-import { adyenRedirect } from '../index'
+import { adyenForm, adyenRedirect } from '../index'
 
 export const config: PluginConfig = {
   type: 'component',
   module: '@graphcommerce/magento-cart-payment-method',
 }
 
-/** Adyen methods that need a form or a terminal. */
-const withoutRedirect = ['adyen_cc', 'adyen_oneclick', 'adyen_giftcard', 'adyen_pos_cloud']
+/** Adyen methods with a form on the payment page. */
+const withForm = ['adyen_cc', 'adyen_sepadirectdebit']
+
+/** Adyen methods that need a wallet button, a different form or a terminal. */
+const disabled = [
+  'adyen_applepay',
+  'adyen_googlepay',
+  'adyen_paypal',
+  'adyen_amazonpay',
+  'adyen_oneclick',
+  'adyen_giftcard',
+  'adyen_pos_cloud',
+]
 
 export function PaymentMethodContextProvider(
   props: PluginProps<PaymentMethodContextProviderProps>,
@@ -30,11 +41,9 @@ export function PaymentMethodContextProvider(
         filterNonNullableKeys(available)
           .filter(
             ({ code }) =>
-              code.startsWith('adyen_') &&
-              !code.endsWith('_vault') &&
-              !withoutRedirect.includes(code),
+              code.startsWith('adyen_') && !code.endsWith('_vault') && !disabled.includes(code),
           )
-          .map(({ code }) => [code, adyenRedirect]),
+          .map(({ code }) => [code, withForm.includes(code) ? adyenForm : adyenRedirect]),
       ),
     }),
     [available, modules],

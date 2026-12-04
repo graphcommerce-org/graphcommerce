@@ -7,7 +7,7 @@ import {
 } from '@graphcommerce/magento-cart-payment-method'
 import { FormRow } from '@graphcommerce/next-ui'
 import { useRouter } from 'next/router'
-import { useAdyenCartLock } from '../../hooks/useAdyenCartLock'
+import { adyenReturnUrl, useAdyenCartLock } from '../../hooks/useAdyenCartLock'
 import { useAdyenPaymentMethod } from '../../hooks/useAdyenPaymentMethod'
 import type {
   AdyenPaymentOptionsAndPlaceOrderMutation,
@@ -28,29 +28,19 @@ export function AdyenPaymentOptionsAndPlaceOrder(props: PaymentOptionsProps) {
     AdyenPaymentOptionsAndPlaceOrderMutation,
     AdyenPaymentOptionsAndPlaceOrderMutationVariables & { issuer?: string }
   >(AdyenPaymentOptionsAndPlaceOrderDocument, {
-    onBeforeSubmit: (vars) => {
-      const returnUrl = new URL(window.location.href.replace(window.location.hash, ''))
-      returnUrl.searchParams.set('cart_id', vars.cartId)
-      returnUrl.searchParams.set('locked', '1')
-      returnUrl.searchParams.set('method', code)
-      returnUrl.searchParams.set('adyen', '1')
-      returnUrl.searchParams.set('merchantReference', 'MERCHANT_REFERENCE')
-
-      return {
-        ...vars,
-        code,
-        stateData: JSON.stringify({
-          paymentMethod: { type: child, issuer: vars.issuer },
-          clientStateDataIndicator: true,
-        }),
-        // Magento replaces :merchantReference with the order number.
-        returnUrl: returnUrl.toString().replace('MERCHANT_REFERENCE', ':merchantReference'),
-      }
-    },
+    onBeforeSubmit: (vars) => ({
+      ...vars,
+      code,
+      stateData: JSON.stringify({
+        paymentMethod: { type: child, issuer: vars.issuer },
+        clientStateDataIndicator: true,
+      }),
+      returnUrl: adyenReturnUrl(vars.cartId, code),
+    }),
     onComplete: async (result) => {
-      const status = result.data?.placeOrder?.order?.adyen_payment_status
       assertOrderPlaced(result)
-      const merchantReference = result.data.placeOrder.order.order_number
+      const { order_number: merchantReference, adyen_payment_status: status } =
+        result.data.placeOrder.order
 
       const url = status?.action ? (JSON.parse(status.action) as { url?: string }).url : undefined
 
