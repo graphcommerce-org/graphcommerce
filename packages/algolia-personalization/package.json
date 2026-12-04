@@ -2,7 +2,7 @@
   "name": "@graphcommerce/algolia-personalization",
   "homepage": "https://www.graphcommerce.org/",
   "repository": "github:graphcommerce-org/graphcommerce",
-  "version": "11.0.0-canary.73",
+  "version": "11.0.0-canary.74",
   "sideEffects": false,
   "prettier": "@graphcommerce/prettier-config-pwa",
   "eslintConfig": {
@@ -15,15 +15,15 @@
     "generate": "tsx scripts/generate-insights-spec.mts"
   },
   "peerDependencies": {
-    "@graphcommerce/algolia-insights": "^11.0.0-canary.73",
-    "@graphcommerce/algolia-products": "^11.0.0-canary.73",
-    "@graphcommerce/google-datalayer": "^11.0.0-canary.73",
-    "@graphcommerce/graphql": "^11.0.0-canary.73",
-    "@graphcommerce/graphql-mesh": "^11.0.0-canary.73",
-    "@graphcommerce/magento-customer": "^11.0.0-canary.73",
-    "@graphcommerce/magento-product": "^11.0.0-canary.73",
-    "@graphcommerce/next-config": "^11.0.0-canary.73",
-    "@graphcommerce/next-ui": "^11.0.0-canary.73",
+    "@graphcommerce/algolia-insights": "^11.0.0-canary.74",
+    "@graphcommerce/algolia-products": "^11.0.0-canary.74",
+    "@graphcommerce/google-datalayer": "^11.0.0-canary.74",
+    "@graphcommerce/graphql": "^11.0.0-canary.74",
+    "@graphcommerce/graphql-mesh": "^11.0.0-canary.74",
+    "@graphcommerce/magento-customer": "^11.0.0-canary.74",
+    "@graphcommerce/magento-product": "^11.0.0-canary.74",
+    "@graphcommerce/next-config": "^11.0.0-canary.74",
+    "@graphcommerce/next-ui": "^11.0.0-canary.74",
     "react": "^19.2.0"
   },
   "devDependencies": {

@@ -1,5 +1,11 @@
 # Change Log
 
+## 11.0.0-canary.74
+
+### Patch Changes
+
+- [#2742](https://github.com/graphcommerce-org/graphcommerce/pull/2742) [`c3f870c`](https://github.com/graphcommerce-org/graphcommerce/commit/c3f870c8b1803b4d8cfc7befa4c91760d71dd3b4) - The search field takes focus once: when the customer opens it, or when the search page loads. A field with `visible` keeps the focus where the customer puts it. ([@bramvanderholst](https://github.com/bramvanderholst))
+
 ## 11.0.0-canary.73
 
 ## 11.0.0-canary.72
