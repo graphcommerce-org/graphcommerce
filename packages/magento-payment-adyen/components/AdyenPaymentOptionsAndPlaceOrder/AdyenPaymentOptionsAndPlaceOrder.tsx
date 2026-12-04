@@ -43,7 +43,7 @@ export function HppOptions(props: PaymentOptionsProps) {
       brandCode,
     }),
     onComplete: async (result) => {
-      assertOrderPlaced(result.data?.placeOrder)
+      assertOrderPlaced(result)
       const merchantReference = result.data?.placeOrder?.order.order_number
       const action = result?.data?.placeOrder?.order.adyen_payment_status?.action
 
