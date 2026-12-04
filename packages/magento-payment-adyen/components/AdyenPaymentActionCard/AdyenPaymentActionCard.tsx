@@ -23,16 +23,12 @@ export function AdyenPaymentActionCard(props: PaymentMethodActionCardProps) {
             width={icon.width}
             height={icon.height}
             sx={{
-              width: `calc(${iconSize} / ${'var(--icon-height)'} *  ${'var(--icon-width)'})`,
+              width: `calc(${iconSize} / ${icon.height} * ${icon.width})`,
               height: iconSize,
             }}
             sizes={iconSize}
             unoptimized
             src={icon.url}
-            style={{
-              '--icon-height': icon.height,
-              '--icon-width': icon.width,
-            }}
           />
         )
       }

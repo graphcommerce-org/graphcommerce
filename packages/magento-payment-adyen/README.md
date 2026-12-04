@@ -1,41 +1,38 @@
 # Magento Payment Adyen
 
-Integrates https://github.com/Adyen/adyen-magento2 with GraphCommerce.
-
-We currently have 'Alternative Payment Methods' implemented, this means that it
-supports all off-site payment methods that Adyen supports. This includes CC,
-iDeal, Bancontact, Sofort, etc.
-
-We do not support on-site credit cards yet. Let us know if you want to have
-this.
+Integrates the [Adyen Magento module](https://github.com/Adyen/adyen-magento2)
+with GraphCommerce.
 
 ## Requirements
 
-- Magento Adyen module version 8.5.0 or later
+- Adyen Magento module 10.0.0 or later
 
 ## Installation
 
-1. Find current version of your `@graphcommerce/magento-cart-payment-method` in
-   your package.json.
+1. Find the version of `@graphcommerce/magento-cart-payment-method` in your
+   `package.json`.
 2. `yarn add @graphcommerce/magento-payment-adyen@1.2.3` (replace 1.2.3 with the
-   version of the step above)
-
-3. Configure the Adyen module in Magento Admin like you would normally do.
+   version of step 1)
+3. Configure the Adyen module in the Magento admin.
 4. Stores -> Configuration -> Sales -> Payment Methods -> Adyen Payment methods
    -> Headless integration -> Payment Origin URL: `https://www.yourdomain.com`
-5. Stores -> Configuration -> Sales -> Payment Methods -> Adyen Payment methods
-   -> Headless integration -> Payment Return URL:
-   `https://www.yourdomain.com/checkout/payment?locked=1&adyen=1` (make sure the
-   URL's match for your storeview)
 
-This package uses GraphCommerce plugin systems, so there is no code modification
-required.
+The plugin [`AddAdyenMethods`](plugins/AddAdyenMethods.tsx) registers the
+payment methods in the checkout.
 
-## Known issues
+## Supported payment methods
 
-- We don't need to configure the Payment URL's anymore since the 8.3.3 release
-  https://github.com/Adyen/adyen-magento2/releases/tag/8.3.3, but that isn't
-  integrated in the frontend yet.
+The package supports each Adyen payment method that redirects the customer to a
+payment page, such as iDEAL, Bancontact and Klarna. The storefront sends the
+return URL to Magento: `/checkout/payment` of the current storefront.
 
-- This package is currently untested inside the GraphCommerce repo, which it
-  should, but is used in production for multiple shops.
+The checkout shows these methods as disabled:
+
+- `adyen_cc`, `adyen_oneclick` and each `_vault` method: cards and stored
+  payment details
+- `adyen_giftcard`
+- `adyen_pos_cloud`
+
+A method that needs a form or a wallet in the browser, such as Apple Pay, Google
+Pay, PayPal or SEPA Direct Debit, returns an error when the customer places the
+order. Disable these methods in the Adyen Customer Area.

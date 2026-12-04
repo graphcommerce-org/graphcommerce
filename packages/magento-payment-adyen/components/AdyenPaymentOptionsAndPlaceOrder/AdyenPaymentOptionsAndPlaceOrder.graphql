@@ -1,14 +1,15 @@
 mutation AdyenPaymentOptionsAndPlaceOrder(
   $cartId: String!
-  $brandCode: String!
+  $code: String!
   $stateData: String!
+  $returnUrl: String!
 ) {
   setPaymentMethodOnCart(
     input: {
       cart_id: $cartId
       payment_method: {
-        code: "adyen_hpp"
-        adyen_additional_data_hpp: { brand_code: $brandCode, stateData: $stateData }
+        code: $code
+        adyen_additional_data: { stateData: $stateData, returnUrl: $returnUrl }
       }
     }
   ) {
