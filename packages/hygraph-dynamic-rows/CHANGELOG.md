@@ -1,5 +1,7 @@
 # @graphcommerce/hygraph-dynamic-rows
 
+## 11.0.0-canary.76
+
 ## 11.0.0-canary.75
 
 ## 11.0.0-canary.74

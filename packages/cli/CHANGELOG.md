@@ -1,5 +1,7 @@
 # @graphcommerce/cli
 
+## 11.0.0-canary.76
+
 ## 11.0.0-canary.75
 
 ### Patch Changes

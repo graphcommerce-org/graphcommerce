@@ -1,5 +1,11 @@
 # Change Log
 
+## 11.0.0-canary.76
+
+### Patch Changes
+
+- [#2744](https://github.com/graphcommerce-org/graphcommerce/pull/2744) [`becb93b`](https://github.com/graphcommerce-org/graphcommerce/commit/becb93b95c73a122bc69c38564392aaa68fdfafa) - The cart shows the image of the configurable product when the chosen variant has no image of its own. ([@bramvanderholst](https://github.com/bramvanderholst))
+
 ## 11.0.0-canary.75
 
 ## 11.0.0-canary.74
