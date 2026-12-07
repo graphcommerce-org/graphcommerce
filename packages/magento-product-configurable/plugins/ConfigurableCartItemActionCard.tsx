@@ -35,7 +35,9 @@ export function CartItemActionCard(props: PluginProps<CartItemActionCardProps>) 
           name: configurableVariantValues?.content
             ? rest.cartItem.configured_variant.name
             : rest.cartItem.product.name,
-          thumbnail: rest.cartItem.configured_variant.thumbnail,
+          thumbnail: rest.cartItem.configured_variant.thumbnail?.url?.includes('/placeholder/')
+            ? rest.cartItem.product.thumbnail
+            : rest.cartItem.configured_variant.thumbnail,
           // url_key: configurableVariantValues?.url
           //   ? rest.cartItem.configured_variant.url_key
           //   : rest.cartItem.product.url_key,
