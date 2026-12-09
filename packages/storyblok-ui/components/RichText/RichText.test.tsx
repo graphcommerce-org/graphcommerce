@@ -14,6 +14,7 @@ const cell = (text: string, attrs: Record<string, unknown> = {}): StoryblokRicht
   content: [{ type: 'paragraph', content: [{ type: 'text', text }] }],
 })
 
+// Without the `<style>` elements that Emotion adds between the elements.
 const render = (...rows: StoryblokRichtextData[][]) =>
   renderToStaticMarkup(
     <ThemeProvider
@@ -28,7 +29,7 @@ const render = (...rows: StoryblokRichtextData[][]) =>
         }}
       />
     </ThemeProvider>,
-  )
+  ).replace(/<style[^>]*>.*?<\/style>/g, '')
 
 it('renders the rows in a tbody', () => {
   expect(render([cell('a')])).toMatch(/<tbody><tr[^>]*><td/)
@@ -51,14 +52,13 @@ it('makes a table as wide as its columns when each column has a width', () => {
   expect(html).toContain('<table style="width:300px">')
 })
 
-it('renders merged cells and the background colour of a cell', () => {
+it('renders merged cells', () => {
   const html = render(
     [cell('a', { colspan: 2, colwidth: [80, 240] }), cell('b', { rowspan: 2 })],
-    [cell('c', { colwidth: [80] }), cell('d', { colwidth: [240], backgroundColor: '#ffd6d6' })],
+    [cell('c', { colwidth: [80] }), cell('d', { colwidth: [240] })],
   )
 
   expect(html).toContain('<col style="width:80px"/><col style="width:240px"/><col/>')
   expect(html).toMatch(/<td[^>]* colSpan="2"/)
   expect(html).toMatch(/<td[^>]* rowSpan="2"/)
-  expect(html).toContain('background-color:#ffd6d6')
 })

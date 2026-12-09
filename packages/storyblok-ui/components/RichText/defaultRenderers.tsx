@@ -2,7 +2,20 @@ import { sxx } from '@graphcommerce/next-ui'
 import { Box, Link, Typography } from '@mui/material'
 import { StoryblokComponent } from '@storyblok/react'
 import { Asset } from '../Asset'
-import type { Renderers } from './types'
+import type { Renderer, Renderers, TableCellAttrs } from './types'
+
+function TableCell(props: Parameters<Renderer<TableCellAttrs>>[0] & { component: 'td' | 'th' }) {
+  const { component, colspan, rowspan, colwidth, backgroundColor, align, sx, ...rest } = props
+  return (
+    <Box
+      component={component}
+      colSpan={colspan}
+      rowSpan={rowspan}
+      sx={sxx(sx, !!backgroundColor && { backgroundColor }, !!align && { textAlign: align })}
+      {...rest}
+    />
+  )
+}
 
 export const defaultRenderers: Renderers = {
   paragraph: (props) => <Typography variant='body1' gutterBottom {...props} />,
@@ -46,10 +59,30 @@ export const defaultRenderers: Renderers = {
       {body?.map((item) => <StoryblokComponent key={String(item._uid)} blok={item} />)}
     </Box>
   ),
-  table: (props) => <Box component='table' {...props} />,
+  table: ({ rows, sx, children }) => {
+    // The Storyblok editor sizes the columns from the cells of the first row.
+    const widths = (rows?.[0]?.content ?? []).flatMap(({ attrs }) => {
+      const { colspan = 1, colwidth } = (attrs ?? {}) as TableCellAttrs
+      return Array.from({ length: colspan }, (_, i) => colwidth?.[i] ?? 0)
+    })
+    // A column without a width is at least 25px wide in the editor.
+    const total = widths.reduce((sum, width) => sum + (width || 25), 0)
+    return (
+      <Box sx={sx}>
+        <table style={widths.every(Boolean) ? { width: total } : { minWidth: total }}>
+          <colgroup>
+            {widths.map((width, i) => (
+              <col key={i} style={{ width: width || undefined }} />
+            ))}
+          </colgroup>
+          <tbody>{children}</tbody>
+        </table>
+      </Box>
+    )
+  },
   tableRow: (props) => <Box component='tr' {...props} />,
-  tableHeader: (props) => <Box component='th' {...props} />,
-  tableCell: (props) => <Box component='td' {...props} />,
+  tableHeader: (props) => <TableCell component='th' {...props} />,
+  tableCell: (props) => <TableCell component='td' {...props} />,
   bold: (props) => <Box component='strong' {...props} sx={sxx({ fontWeight: 'bold' }, props.sx)} />,
   italic: (props) => <Box component='em' {...props} sx={sxx({ fontStyle: 'italic' }, props.sx)} />,
   underline: (props) => <Box component='span' {...props} />,
