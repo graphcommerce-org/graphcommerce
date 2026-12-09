@@ -1,7 +1,8 @@
 import { ContainerWithHeader } from '@graphcommerce/next-ui'
 import { Link } from '@mui/material'
-import { ProductListItems, ProductListItemsProps } from '../../../ProductListItems/ProductListItems'
-import { RowProductFragment } from '../RowProduct.gql'
+import type { ProductListItemsProps } from '../../../ProductListItems/ProductListItems'
+import { ProductListItems } from '../../../ProductListItems/ProductListItems'
+import type { RowProductFragment } from '../RowProduct.gql'
 
 type GridProps = RowProductFragment & ProductListItemsProps
 

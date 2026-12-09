@@ -4,7 +4,6 @@ import { ApolloCartErrorSnackbar, useFormGqlMutationCart } from '@graphcommerce/
 import type { UseFormGraphQlOptions } from '@graphcommerce/react-hook-form'
 import { FormAutoSubmit } from '@graphcommerce/react-hook-form'
 import type { SxProps, Theme } from '@mui/material'
-import React from 'react'
 import type {
   UpdateItemQuantityMutation,
   UpdateItemQuantityMutationVariables,

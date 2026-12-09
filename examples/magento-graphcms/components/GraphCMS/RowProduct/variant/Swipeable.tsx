@@ -1,14 +1,10 @@
-import { AddProductsToCartForm, ProductListItemsFragment } from '@graphcommerce/magento-product'
-import {
-  RenderType,
-  responsiveVal,
-  SidebarSlider,
-  SidebarSliderProps,
-  sxx,
-} from '@graphcommerce/next-ui'
+import type { ProductListItemsFragment } from '@graphcommerce/magento-product'
+import { AddProductsToCartForm } from '@graphcommerce/magento-product'
+import type { SidebarSliderProps } from '@graphcommerce/next-ui'
+import { RenderType, responsiveVal, SidebarSlider, sxx } from '@graphcommerce/next-ui'
 import { Typography } from '@mui/material'
 import { productListRenderer } from '../../../ProductListItems/productListRenderer'
-import { RowProductFragment } from '../RowProduct.gql'
+import type { RowProductFragment } from '../RowProduct.gql'
 
 type SwipeableProps = RowProductFragment & ProductListItemsFragment & Pick<SidebarSliderProps, 'sx'>
 

@@ -2,7 +2,7 @@ import { Asset } from '@graphcommerce/hygraph-ui'
 import { BlogListItem } from '@graphcommerce/next-ui'
 import { Trans } from '@lingui/react/macro'
 import { Typography, useTheme } from '@mui/material'
-import { BlogItemFragment } from './BlogItem.gql'
+import type { BlogItemFragment } from './BlogItem.gql'
 
 type BlogItemProps = BlogItemFragment
 

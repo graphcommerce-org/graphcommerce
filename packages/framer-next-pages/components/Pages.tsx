@@ -169,7 +169,7 @@ export function FramerNextPages(props: PagesProps) {
         }
 
         cancel = requestIdleCallback(() => setFallback(fbItem))
-      } catch (e) {
+      } catch {
         if (process.env.NODE_ENV !== 'production') {
           // eslint-disable-next-line no-console
           console.log(

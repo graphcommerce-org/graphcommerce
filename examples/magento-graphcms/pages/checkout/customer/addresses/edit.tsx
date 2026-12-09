@@ -1,4 +1,4 @@
-import { PageOptions } from '@graphcommerce/framer-next-pages'
+import type { PageOptions } from '@graphcommerce/framer-next-pages'
 import { getCartDisabled } from '@graphcommerce/magento-cart'
 import {
   ApolloCustomerErrorFullPage,
@@ -9,8 +9,8 @@ import {
 } from '@graphcommerce/magento-customer'
 import { PageMeta, preloadAttributesForm, StoreConfigDocument } from '@graphcommerce/magento-store'
 import { magentoVersion } from '@graphcommerce/next-config/config'
+import type { GetStaticProps } from '@graphcommerce/next-ui'
 import {
-  GetStaticProps,
   iconAddresses,
   IconHeader,
   SectionContainer,
@@ -22,7 +22,8 @@ import { t } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import { Box, CircularProgress, Container, Skeleton } from '@mui/material'
 import { useRouter } from 'next/router'
-import { LayoutOverlay, LayoutOverlayProps } from '../../../../components'
+import type { LayoutOverlayProps } from '../../../../components'
+import { LayoutOverlay } from '../../../../components'
 import { graphqlSharedClient } from '../../../../lib/graphql/graphqlSsrClient'
 
 type GetPageStaticProps = GetStaticProps<LayoutOverlayProps>

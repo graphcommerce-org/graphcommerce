@@ -3,7 +3,7 @@ import { GraphQLProvider } from '@graphcommerce/graphql'
 import { GlobalHead } from '@graphcommerce/magento-store'
 import { CssAndFramerMotionProvider, PageLoadIndicator } from '@graphcommerce/next-ui'
 import { CssBaseline, ThemeProvider } from '@mui/material'
-import { AppProps } from 'next/app'
+import type { AppProps } from 'next/app'
 import { theme } from '../components/theme'
 import { I18nProvider } from '../lib/i18n/I18nProvider'
 

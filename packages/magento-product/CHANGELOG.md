@@ -1,5 +1,17 @@
 # Change Log
 
+## 11.0.0-canary.76
+
+## 11.0.0-canary.75
+
+### Minor Changes
+
+- [#2738](https://github.com/graphcommerce-org/graphcommerce/pull/2738) [`8a38041`](https://github.com/graphcommerce-org/graphcommerce/commit/8a3804109e7fb375f080b3411fee4991b3061d53) - `ProductListFiltersContainer` limits its width from `md` up to the space between the menu fab and the cart fab, so the sticky filters do not go under the fabs. Pass `betweenFabs={false}` when the layout has no fabs. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+## 11.0.0-canary.74
+
+## 11.0.0-canary.73
+
 ## 11.0.0-canary.72
 
 ## 11.0.0-canary.71

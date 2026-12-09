@@ -98,7 +98,7 @@ function isJSON(str) {
   if (!str) return true;
   try {
     JSON.parse(str);
-  } catch (e) {
+  } catch {
     return false;
   }
   return true;

@@ -1,5 +1,4 @@
 import { Box, ButtonBase, type SxProps, type Theme } from '@mui/material'
-import { useTheme } from '@mui/material/styles'
 import { forwardRef } from 'react'
 import { extendableComponent } from '../Styles/extendableComponent'
 import { responsiveVal } from '../Styles/responsiveVal'

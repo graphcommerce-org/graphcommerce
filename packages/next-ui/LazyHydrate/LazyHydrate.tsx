@@ -3,7 +3,8 @@ import type { BoxProps } from '@mui/material'
 import { Box } from '@mui/material'
 import { cancelIdleCallback, requestIdleCallback } from 'next/dist/client/request-idle-callback'
 import type { CSSProperties } from 'react'
-import React, { startTransition, useRef, useState } from 'react'
+import type React from 'react'
+import { startTransition, useRef, useState } from 'react'
 
 export type LazyHydrateProps = BoxProps<'div'> & {
   /**

@@ -20,8 +20,8 @@ export type AlgoliaCategoryHitAddiotonalProperties = AlgoliaProductHitAdditional
 }
 
 function assertAdditional(
-  additional: unknown,
-): additional is AlgoliaCategoryHitAddiotonalProperties {
+  _additional: unknown,
+): _additional is AlgoliaCategoryHitAddiotonalProperties {
   return true
 }
 

@@ -1,5 +1,17 @@
 # Change Log
 
+## 11.0.0-canary.76
+
+## 11.0.0-canary.75
+
+## 11.0.0-canary.74
+
+## 11.0.0-canary.73
+
+### Patch Changes
+
+- [#2736](https://github.com/graphcommerce-org/graphcommerce/pull/2736) [`0fe03f6`](https://github.com/graphcommerce-org/graphcommerce/commit/0fe03f6206d40b93c335974f322828a878bc245b) - Added `ignoreRestSiblings` and `argsIgnorePattern: '^_'` to `@typescript-eslint/no-unused-vars`. A component can take a prop out of `...rest` without using it, and a parameter that starts with `_` can stay unused. ([@bramvanderholst](https://github.com/bramvanderholst))
+
 ## 11.0.0-canary.72
 
 ## 11.0.0-canary.71

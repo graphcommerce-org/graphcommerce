@@ -1,6 +1,6 @@
 import type { ContainerProps, SxProps, Theme } from '@mui/material'
 import { Box } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { extendableComponent, responsiveVal } from '../../Styles'
 import { Row } from '../Row'
 

@@ -1,7 +1,7 @@
 import { Pagination, sxx } from '@graphcommerce/next-ui'
 import type { SxProps, Theme } from '@mui/material'
 import { Box, Link } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { NoOrdersFound } from '../NoOrdersFound/NoOrdersFound'
 import { OrderCard } from '../Order'
 import type { AccountOrdersFragment } from './AccountOrders.gql'

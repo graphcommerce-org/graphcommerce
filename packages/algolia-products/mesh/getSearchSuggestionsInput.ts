@@ -8,7 +8,7 @@ export function isSuggestionsEnabled() {
 // eslint-disable-next-line @typescript-eslint/require-await
 export async function getSearchSuggestionsInput(
   search: string,
-  context: MeshContext,
+  _context: MeshContext,
 ): Promise<Queryalgolia_searchSingleIndexArgs['input']> {
   return {
     query: search,

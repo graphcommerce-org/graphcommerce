@@ -2,7 +2,7 @@ import type { AssetProps } from '@graphcommerce/hygraph-ui'
 import { Asset, RichText } from '@graphcommerce/hygraph-ui'
 import { breakpointVal, HeroBanner } from '@graphcommerce/next-ui'
 import { Button } from '@mui/material'
-import { RowHeroBannerFragment } from './RowHeroBanner.gql'
+import type { RowHeroBannerFragment } from './RowHeroBanner.gql'
 
 export type RowHeroBannerProps = RowHeroBannerFragment & {
   /**

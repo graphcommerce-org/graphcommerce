@@ -6,6 +6,6 @@ import { NextResponse } from 'next/server'
  *
  * Extend this via function plugins to add authentication checks, redirects, etc.
  */
-export function proxy(request: NextRequest): Response | NextResponse {
+export function proxy(_request: NextRequest): Response | NextResponse {
   return NextResponse.next()
 }

@@ -1,5 +1,17 @@
 # @graphcommerce/cli
 
+## 11.0.0-canary.76
+
+## 11.0.0-canary.75
+
+### Patch Changes
+
+- [#2741](https://github.com/graphcommerce-org/graphcommerce/pull/2741) [`376e68d`](https://github.com/graphcommerce-org/graphcommerce/commit/376e68d705a3c02729e0f06f4470e40fc52f36cb) - Keep `graphql/Config.graphqls` of a project out of the mesh, so the mesh build works when a project extends the config. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+## 11.0.0-canary.74
+
+## 11.0.0-canary.73
+
 ## 11.0.0-canary.72
 
 ## 11.0.0-canary.71

@@ -1,7 +1,6 @@
 import { sxx } from '@graphcommerce/next-ui'
 import { Overlay } from '../Overlay/components/Overlay'
 import type { OverlayProps } from '../Overlay/components/OverlaySsr'
-import { nonNullable } from '../RenderType/nonNullable'
 import { OverlayPanelActions } from './OverlayPanelActions'
 import type { PanelProps } from './types'
 

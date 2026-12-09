@@ -5,16 +5,23 @@ import {
   iconChevronRight,
   IconSvg,
   sxx,
+  useFabSize,
   useScrollY,
 } from '@graphcommerce/next-ui'
 import type { SxProps, Theme } from '@mui/material'
 import { Box, styled } from '@mui/material'
 import { m, useTransform } from 'motion/react'
-import React, { useEffect, useRef, useState } from 'react'
+import type React from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const MotionDiv = styled(m.div)({})
 
-export type ProductListFiltersContainerProps = { children: React.ReactNode; sx?: SxProps<Theme> }
+export type ProductListFiltersContainerProps = {
+  children: React.ReactNode
+  sx?: SxProps<Theme>
+  /** Limits the width from `md` up to the space between the menu fab and the cart fab. */
+  betweenFabs?: boolean
+}
 
 type OwnerState = {
   isSticky: boolean
@@ -34,8 +41,9 @@ const parts = [
 const { withState } = extendableComponent<OwnerState, typeof name, typeof parts>(name, parts)
 
 export function ProductListFiltersContainer(props: ProductListFiltersContainerProps) {
-  const { children, sx = [] } = props
+  const { children, sx = [], betweenFabs = true } = props
   const scrollY = useScrollY()
+  const fabSize = useFabSize('responsive')
 
   const [isSticky, setIsSticky] = useState<boolean>(false)
   const [startPosition, setStartPosition] = useState<number>(100)
@@ -105,6 +113,12 @@ export function ProductListFiltersContainer(props: ProductListFiltersContainerPr
             margin: `0 calc(${theme.page.horizontal} * -1)`,
           },
         }),
+        betweenFabs &&
+          ((theme) => ({
+            [theme.breakpoints.up('md')]: {
+              maxWidth: `calc(100% - (${fabSize} + ${theme.spacings.sm}) * 2)`,
+            },
+          })),
         sx,
       )}
     >

@@ -1,6 +1,6 @@
 import { RichText } from '@graphcommerce/hygraph-ui'
 import { BlogContent } from '@graphcommerce/next-ui'
-import { RowBlogContentFragment } from './RowBlogContent.gql'
+import type { RowBlogContentFragment } from './RowBlogContent.gql'
 
 type RowBlogContentProps = RowBlogContentFragment
 

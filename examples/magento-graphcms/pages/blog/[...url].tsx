@@ -1,12 +1,13 @@
-import { PageOptions } from '@graphcommerce/framer-next-pages'
+import type { PageOptions } from '@graphcommerce/framer-next-pages'
 import { cacheFirst } from '@graphcommerce/graphql'
 import { revalidate } from '@graphcommerce/next-ui'
-import { hygraphPageContent, HygraphPagesQuery } from '@graphcommerce/hygraph-ui'
+import type { HygraphPagesQuery } from '@graphcommerce/hygraph-ui'
+import { hygraphPageContent } from '@graphcommerce/hygraph-ui'
 import { redirectOrNotFound, StoreConfigDocument } from '@graphcommerce/magento-store'
+import type { GetStaticProps } from '@graphcommerce/next-ui'
 import {
   PageMeta,
   BlogTitle,
-  GetStaticProps,
   Row,
   LayoutTitle,
   LayoutHeader,
@@ -14,18 +15,17 @@ import {
 } from '@graphcommerce/next-ui'
 import { t } from '@lingui/core/macro'
 import { Container } from '@mui/material'
-import { GetStaticPaths } from 'next'
+import type { GetStaticPaths } from 'next'
+import type { BlogListQuery, LayoutNavigationProps } from '../../components'
 import {
   BlogAuthor,
   BlogHeader,
   BlogList,
   BlogListDocument,
-  BlogListQuery,
   BlogPostPathsDocument,
   BlogTags,
   LayoutDocument,
   LayoutNavigation,
-  LayoutNavigationProps,
   RowRenderer,
 } from '../../components'
 import { graphqlSharedClient, graphqlSsrClient } from '../../lib/graphql/graphqlSsrClient'

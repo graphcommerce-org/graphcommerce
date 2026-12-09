@@ -4,7 +4,6 @@ import { createTheme, CssBaseline, StyledEngineProvider, ThemeProvider } from '@
 import { domMax, LazyMotion } from 'motion/react'
 import type { AppPropsType } from 'next/dist/shared/lib/utils'
 import type { Router } from 'next/router'
-import React from 'react'
 
 const theme = createTheme({
   shape: {

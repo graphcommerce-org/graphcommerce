@@ -1,7 +1,8 @@
-import { PageOptions } from '@graphcommerce/framer-next-pages'
+import type { PageOptions } from '@graphcommerce/framer-next-pages'
 import { cacheFirst, flushMeasurePerf, PrivateQueryMaskProvider } from '@graphcommerce/graphql'
 import { revalidate } from '@graphcommerce/next-ui'
-import { Asset, hygraphPageContent, HygraphPagesQuery } from '@graphcommerce/hygraph-ui'
+import type { HygraphPagesQuery } from '@graphcommerce/hygraph-ui'
+import { Asset, hygraphPageContent } from '@graphcommerce/hygraph-ui'
 import {
   appendSiblingsAsChildren,
   CategoryBreadcrumbs,
@@ -11,43 +12,41 @@ import {
   findParentBreadcrumbItem,
   getCategoryStaticPaths,
 } from '@graphcommerce/magento-category'
+import type {
+  FilterTypes,
+  ProductFiltersQuery,
+  ProductListParams,
+  ProductListQuery,
+} from '@graphcommerce/magento-product'
 import {
   extractUrlQuery,
-  FilterTypes,
   getFilterTypes,
   parseParams,
   ProductFiltersDocument,
-  ProductFiltersQuery,
   productListApplyCategoryDefaults,
   ProductListDocument,
-  ProductListParams,
-  ProductListQuery,
   categoryDefaultsToProductListFilters,
   useProductList,
   productListLink,
   hasUserFilterActive,
 } from '@graphcommerce/magento-product'
 import { redirectOrNotFound, redirectTo, StoreConfigDocument } from '@graphcommerce/magento-store'
-import {
-  Container,
-  GetStaticProps,
-  LayoutHeader,
-  LayoutTitle,
-  MetaRobots,
-} from '@graphcommerce/next-ui'
+import type { GetStaticProps, MetaRobots } from '@graphcommerce/next-ui'
+import { Container, LayoutHeader, LayoutTitle } from '@graphcommerce/next-ui'
 import { t } from '@lingui/core/macro'
-import { GetStaticPaths } from 'next'
+import type { GetStaticPaths } from 'next'
+import type { LayoutNavigationProps } from '../components'
 import {
   ProductListLayoutClassic,
   ProductListLayoutDefault,
   ProductListLayoutSidebar,
   LayoutDocument,
   LayoutNavigation,
-  LayoutNavigationProps,
   RowProduct,
   RowRenderer,
 } from '../components'
-import { CategoryPageDocument, CategoryPageQuery } from '../graphql/CategoryPage.gql'
+import type { CategoryPageQuery } from '../graphql/CategoryPage.gql'
+import { CategoryPageDocument } from '../graphql/CategoryPage.gql'
 import { graphqlSharedClient, graphqlSsrClient } from '../lib/graphql/graphqlSsrClient'
 import {
   breadcrumbs,

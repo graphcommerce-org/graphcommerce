@@ -18,7 +18,6 @@ export function Footer(props: FooterProps) {
   const cartEnabled = useCheckoutGuestEnabled()
   const config = useQuery(StoreConfigDocument).data?.storeConfig
 
-  const websiteName = config?.website_name
   const year = <DateFormat dateStyle={undefined} year='numeric' date={new Date()} />
 
   return (

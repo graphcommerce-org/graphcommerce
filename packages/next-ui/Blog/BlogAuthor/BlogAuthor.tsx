@@ -11,7 +11,7 @@ export type BlogAuthorProps = {
 }
 
 export function BlogAuthor(props: BlogAuthorProps) {
-  const { author, date, sx = [] } = props
+  const { author, date } = props
 
   return (
     <Box

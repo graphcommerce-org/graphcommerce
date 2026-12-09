@@ -14,8 +14,8 @@ import type {
 import type { GetStoreConfigReturn } from './getStoreConfig'
 
 function assertAdditional(
-  additional: unknown,
-): additional is AlgoliaProductHitAdditionalProperties {
+  _additional: unknown,
+): _additional is AlgoliaProductHitAdditionalProperties {
   return true
 }
 

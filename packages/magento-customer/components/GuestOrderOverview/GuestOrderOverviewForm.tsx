@@ -31,16 +31,7 @@ export function GuestOrderOverviewForm() {
     },
   })
 
-  const {
-    control,
-    data: orderData,
-    required,
-    handleSubmit,
-    formState,
-    error,
-    reset,
-    getValues,
-  } = form
+  const { control, data: orderData, handleSubmit, formState, error, reset, getValues } = form
 
   useMemo(() => {
     if (Object.keys(getValues()).length > 0 && Object.keys(urlQuery).length === 0) reset()

@@ -2,7 +2,8 @@ import { canonicalBaseUrl } from '@graphcommerce/next-config/config'
 import type { LinkProps as NextLinkProps } from 'next/link'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import React, { forwardRef } from 'react'
+import type React from 'react'
+import { forwardRef } from 'react'
 import { useStorefrontConfig } from '../hooks/useStorefrontConfig'
 
 export type NextLinkPropsBase = Omit<NextLinkProps, 'legacyBehavior' | 'passHref' | 'as'>

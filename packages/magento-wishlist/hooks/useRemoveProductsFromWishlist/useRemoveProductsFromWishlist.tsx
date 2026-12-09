@@ -1,6 +1,6 @@
 import { useApolloClient } from '@graphcommerce/graphql'
 import { useCustomerSession } from '@graphcommerce/magento-customer'
-import { filterNonNullableKeys, nonNullable } from '@graphcommerce/next-ui'
+import { nonNullable } from '@graphcommerce/next-ui'
 import { useEventCallback } from '@mui/material'
 import { UseWishlistCustomerDocument, UseWishlistGuestDocument } from '../useWishlistitems'
 import type { UseRemoveProductsFromWishlistMutationVariables } from './UseRemoveProductsFromWishlist.gql'

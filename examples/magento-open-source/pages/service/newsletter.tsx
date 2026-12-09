@@ -15,7 +15,7 @@ type Props = Record<string, unknown>
 type RouteProps = { url: string[] }
 type GetPageStaticProps = GetStaticProps<LayoutNavigationProps, Props, RouteProps>
 
-function NewsletterSubscribe(props: Props) {
+function NewsletterSubscribe() {
   const title = t`Newsletter`
 
   return (
