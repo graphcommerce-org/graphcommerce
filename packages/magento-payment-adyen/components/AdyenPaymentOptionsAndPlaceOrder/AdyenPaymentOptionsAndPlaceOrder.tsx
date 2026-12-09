@@ -9,6 +9,7 @@ import { FormRow } from '@graphcommerce/next-ui'
 import { useRouter } from 'next/router'
 import { adyenReturnUrl, useAdyenCartLock } from '../../hooks/useAdyenCartLock'
 import { useAdyenPaymentMethod } from '../../hooks/useAdyenPaymentMethod'
+import { adyenFailedResultCode } from '../AdyenPaymentHandler/AdyenPaymentHandler'
 import type {
   AdyenPaymentOptionsAndPlaceOrderMutation,
   AdyenPaymentOptionsAndPlaceOrderMutationVariables,
@@ -28,15 +29,20 @@ export function AdyenPaymentOptionsAndPlaceOrder(props: PaymentOptionsProps) {
     AdyenPaymentOptionsAndPlaceOrderMutation,
     AdyenPaymentOptionsAndPlaceOrderMutationVariables & { issuer?: string }
   >(AdyenPaymentOptionsAndPlaceOrderDocument, {
-    onBeforeSubmit: (vars) => ({
-      ...vars,
-      code,
-      stateData: JSON.stringify({
-        paymentMethod: { type: child, issuer: vars.issuer },
-        clientStateDataIndicator: true,
-      }),
-      returnUrl: adyenReturnUrl(vars.cartId, code),
-    }),
+    onBeforeSubmit: (vars) => {
+      adyenFailedResultCode(undefined)
+      return {
+        ...vars,
+        stateData: JSON.stringify({
+          paymentMethod: { type: child, issuer: vars.issuer },
+          clientStateDataIndicator: true,
+        }),
+        paymentMethod: {
+          code,
+          adyen_additional_data: { returnUrl: adyenReturnUrl(vars.cartId, code) },
+        },
+      }
+    },
     onComplete: async (result) => {
       assertOrderPlaced(result)
       const { order_number: merchantReference, adyen_payment_status: status } =

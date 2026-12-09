@@ -1,4 +1,12 @@
 query UseAdyenPaymentMethods($cartId: String!) {
+  cart(cart_id: $cartId) {
+    id
+    prices {
+      grand_total {
+        value
+      }
+    }
+  }
   adyenPaymentMethods(cart_id: $cartId) {
     paymentMethodsExtraDetails {
       type
@@ -7,10 +15,21 @@ query UseAdyenPaymentMethods($cartId: String!) {
         url
         width
       }
+      configuration {
+        amount {
+          value
+          currency
+        }
+      }
     }
     paymentMethodsResponse {
       paymentMethods {
         brands
+        configuration {
+          merchantId
+          merchantName
+          gatewayMerchantId
+        }
         issuers {
           id
           name

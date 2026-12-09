@@ -45,6 +45,9 @@ msgstr "Cart ({quantity})"
 msgid "{0, plural, one {<0>{addedItems}</0> has been added to your shopping cart} two {<1>{addedItems}</1> have been added to your shopping cart!} other {# products have been added to your shopping cart!}}"
 msgstr "{0, plural, one {<0>{addedItems}</0> has been added to your shopping cart} two {<1>{addedItems}</1> have been added to your shopping cart!} other {# products have been added to your shopping cart!}}"
 
+msgid "This payment method is not available, please select a different payment method."
+msgstr "This payment method is not available, please select a different payment method."
+
 msgid "Payment information"
 msgstr "Payment information"
 
@@ -176,6 +179,9 @@ msgstr "Confirmation + Track & trace"
 
 msgid "Name"
 msgstr "Name"
+
+msgid "Use the PayPal button to pay."
+msgstr "Use the PayPal button to pay."
 
 msgid "Are you sure you want to delete your account?"
 msgstr "Are you sure you want to delete your account?"

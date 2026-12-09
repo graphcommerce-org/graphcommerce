@@ -1,5 +1,8 @@
 import type { PaymentModule } from '@graphcommerce/magento-cart-payment-method'
-import { AdyenFormPaymentOptionsAndPlaceOrder } from './components/AdyenFormPaymentOptionsAndPlaceOrder/AdyenFormPaymentOptionsAndPlaceOrder'
+import {
+  AdyenComponentPaymentButton,
+  AdyenComponentPaymentOptionsAndPlaceOrder,
+} from './components/AdyenComponentPaymentOptionsAndPlaceOrder/AdyenComponentPaymentOptionsAndPlaceOrder'
 import { AdyenPaymentActionCard } from './components/AdyenPaymentActionCard/AdyenPaymentActionCard'
 import { AdyenPaymentOptionsAndPlaceOrder } from './components/AdyenPaymentOptionsAndPlaceOrder/AdyenPaymentOptionsAndPlaceOrder'
 
@@ -12,16 +15,29 @@ export const adyenRedirect: PaymentModule = {
   expandMethods: (available) => [{ ...available, child: available.code.replace('adyen_', '') }],
 }
 
-/** The payment module for each Adyen method with a form on the payment page, such as `adyen_cc`. */
-export const adyenForm: PaymentModule = {
-  PaymentOptions: AdyenFormPaymentOptionsAndPlaceOrder,
+/**
+ * The payment module for each Adyen method with a component on the payment page: a card, SEPA
+ * Direct Debit, Apple Pay, Google Pay and PayPal.
+ */
+export const adyenComponent: PaymentModule = {
+  PaymentOptions: AdyenComponentPaymentOptionsAndPlaceOrder,
   PaymentPlaceOrder: () => null,
+  PaymentButton: AdyenComponentPaymentButton,
   PaymentActionCard: AdyenPaymentActionCard,
-  // The Adyen type of a card payment is `scheme`.
-  expandMethods: (available) => [
-    {
-      ...available,
-      child: available.code === 'adyen_cc' ? 'scheme' : available.code.replace('adyen_', ''),
-    },
-  ],
+  expandMethods: (available) => {
+    // Apple Pay needs a secure page and a browser with Apple Pay.
+    if (
+      available.code === 'adyen_applepay' &&
+      !(
+        window.location.protocol === 'https:' &&
+        typeof ApplePaySession !== 'undefined' &&
+        ApplePaySession.canMakePayments()
+      )
+    )
+      return []
+
+    // The Adyen type of a card payment is `scheme`.
+    const child = available.code === 'adyen_cc' ? 'scheme' : available.code.replace('adyen_', '')
+    return [{ ...available, child }]
+  },
 }
