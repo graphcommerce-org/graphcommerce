@@ -474,36 +474,11 @@ const Image = React.forwardRef<HTMLImageElement, ImageProps>(
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs
     if (src?.startsWith('data:') || src?.startsWith('blob:')) unoptimized = true
 
-    const srcSet3x = generateSrcSet({
-      config,
-      src,
-      layout,
-      loader,
-      quality,
-      sizes,
-      width,
-      scale: 2,
-    })
-    const srcSet2x = generateSrcSet({
-      config,
-      src,
-      layout,
-      loader,
-      quality,
-      sizes,
-      width,
-      scale: 1.333,
-    })
-    const srcSet1x = generateSrcSet({
-      config,
-      src,
-      layout,
-      loader,
-      quality,
-      sizes,
-      width,
-      scale: 0.667,
-    })
+    const [srcSet3x, srcSet2x, srcSet1x] = unoptimized
+      ? []
+      : [2, 1.333, 0.667].map((scale) =>
+          generateSrcSet({ config, src, layout, loader, quality, sizes, width, scale }),
+        )
 
     if (layout !== 'fixed' && !style) style = {}
     if (layout === 'responsive') style = { ...style, width: '100%', height: 'auto' }
