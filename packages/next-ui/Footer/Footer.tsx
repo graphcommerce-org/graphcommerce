@@ -34,7 +34,7 @@ export function Footer(props: FooterProps) {
   } = props
 
   return (
-    <LazyHydrate height={300}>
+    <LazyHydrate>
       <Container
         maxWidth={false}
         sizing='shell'

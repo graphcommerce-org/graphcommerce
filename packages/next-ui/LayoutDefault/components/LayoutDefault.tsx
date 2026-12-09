@@ -1,4 +1,4 @@
-import { useScrollOffset } from '@graphcommerce/framer-next-pages'
+import { usePageContext, useScrollOffset } from '@graphcommerce/framer-next-pages'
 import { dvh } from '@graphcommerce/framer-utils'
 import { sxx } from '@graphcommerce/next-ui'
 import type { SxProps, Theme } from '@mui/material'
@@ -60,6 +60,7 @@ export function LayoutDefault(props: LayoutDefaultProps) {
 
   const classes = withState({ noSticky })
   const fabIconSize = useFabSize('responsive')
+  const { routerKey } = usePageContext()
 
   return (
     <Box
@@ -164,7 +165,9 @@ export function LayoutDefault(props: LayoutDefaultProps) {
           <div id='skip-nav' tabIndex={-1} />
           {children}
         </div>
-        <div className={classes.footer}>{footer}</div>
+        <div key={routerKey} className={classes.footer}>
+          {footer}
+        </div>
       </LayoutProvider>
     </Box>
   )
