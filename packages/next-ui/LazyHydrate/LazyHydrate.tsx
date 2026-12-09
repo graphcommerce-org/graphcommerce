@@ -1,3 +1,5 @@
+import type { PageContext } from '@graphcommerce/framer-next-pages'
+import { usePageContext } from '@graphcommerce/framer-next-pages'
 import { useIsomorphicLayoutEffect } from '@graphcommerce/framer-utils'
 import type { BoxProps } from '@mui/material'
 import { Box } from '@mui/material'
@@ -46,8 +48,14 @@ const keepServerHtml = { __html: '' }
 export function LazyHydrate(props: LazyHydrateProps) {
   const { hydrated, children, height, ...elementProps } = props
   const rootRef = useRef<HTMLDivElement>(null)
+  const page: PageContext | undefined = usePageContext()
 
-  const [isHydrated, setIsHydrated] = useState(hydrated || false)
+  // On back and forward Next.js scrolls to the saved position right after the first render,
+  // so the content must be in that render to give the page its full height
+  const restoresScroll =
+    !!page?.direction && !!globalThis.sessionStorage?.getItem(`__next_scroll_${page.routerKey}`)
+
+  const [isHydrated, setIsHydrated] = useState(hydrated ?? restoresScroll)
   if (!isHydrated && hydrated) setIsHydrated(true)
 
   useIsomorphicLayoutEffect(() => {
