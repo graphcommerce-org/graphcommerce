@@ -22,12 +22,7 @@ export function AdyenPaymentActionCard(props: PaymentMethodActionCardProps) {
             width={icon.width}
             height={icon.height}
             unoptimized
-            // The Adyen Magento module has the card icon as a PNG, the CDN of Adyen has the SVG.
-            src={
-              child === 'scheme'
-                ? 'https://checkoutshopper-live.adyen.com/checkoutshopper/images/logos/card.svg'
-                : icon.url
-            }
+            src={icon.url}
           />
         )
       }
