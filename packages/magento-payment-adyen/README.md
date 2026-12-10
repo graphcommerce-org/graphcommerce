@@ -94,3 +94,8 @@ payment method.
 
 - A customer who comes back from the payment page in a browser without the cart
   sees an empty cart page. Magento confirms the order by email.
+- With the `Klarna_Kp` module of Magento active, the checkout shows
+  `adyen_klarna` and Magento does not return `adyen_klarna_paynow` and
+  `adyen_klarna_account`. `Klarna_Kp` takes each payment method code that
+  contains `klarna_`. The payment page of Klarna offers pay now, pay later and
+  pay in parts for `adyen_klarna`.
