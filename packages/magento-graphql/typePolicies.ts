@@ -47,8 +47,11 @@ export const magentoTypePolicies: TypedTypePolicies = {
   ...Object.fromEntries(
     fragments.possibleTypes.CartItemInterface.map((type) => [
       type,
-      // A mutation returns a part of a cart item and a part of its product.
-      { keyFields: ['uid'], fields: { product: { merge: true } } },
+      // A mutation returns a part of a cart item, of its product and of its configured variant.
+      {
+        keyFields: ['uid'],
+        fields: { product: { merge: true }, configured_variant: { merge: true } },
+      },
     ]),
   ),
   // CartItemPrices: { keyFields: false },
