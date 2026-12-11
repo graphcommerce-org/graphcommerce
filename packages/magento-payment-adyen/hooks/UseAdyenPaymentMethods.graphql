@@ -1,37 +1,34 @@
 query UseAdyenPaymentMethods($cartId: String!) {
+  cart(cart_id: $cartId) {
+    id
+    prices {
+      grand_total {
+        value
+      }
+    }
+  }
   adyenPaymentMethods(cart_id: $cartId) {
     paymentMethodsExtraDetails {
       type
-      isOpenInvoice
-      configuration {
-        currency
-        amount {
-          ...Money
-        }
-      }
       icon {
         height
         url
         width
       }
+      configuration {
+        amount {
+          value
+          currency
+        }
+      }
     }
     paymentMethodsResponse {
       paymentMethods {
-        brand
         brands
         configuration {
           merchantId
           merchantName
-        }
-        details {
-          items {
-            id
-            name
-          }
-          key
-          optional
-          type
-          value
+          gatewayMerchantId
         }
         issuers {
           id

@@ -15,6 +15,9 @@
     ".": "./index.ts",
     "./plugins/AddAdyenMethods": "./plugins/AddAdyenMethods.tsx"
   },
+  "dependencies": {
+    "@adyen/adyen-web": "^6.49.0"
+  },
   "peerDependencies": {
     "@graphcommerce/ecommerce-ui": "^11.0.0-canary.76",
     "@graphcommerce/eslint-config-pwa": "^11.0.0-canary.76",

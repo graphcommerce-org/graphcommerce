@@ -1,17 +1,13 @@
 mutation AdyenPaymentOptionsAndPlaceOrder(
   $cartId: String!
-  $brandCode: String!
   $stateData: String!
+  $paymentMethod: PaymentMethodInput!
 ) {
-  setPaymentMethodOnCart(
-    input: {
-      cart_id: $cartId
-      payment_method: {
-        code: "adyen_hpp"
-        adyen_additional_data_hpp: { brand_code: $brandCode, stateData: $stateData }
-      }
-    }
-  ) {
+  # Magento reads the saved state data when it places the order.
+  adyenSaveStateData(stateData: $stateData, cartId: $cartId) {
+    stateDataId
+  }
+  setPaymentMethodOnCart(input: { cart_id: $cartId, payment_method: $paymentMethod }) {
     cart {
       ...PaymentMethodUpdated
     }

@@ -1,13 +1,43 @@
 import type { PaymentModule } from '@graphcommerce/magento-cart-payment-method'
+import {
+  AdyenComponentPaymentButton,
+  AdyenComponentPaymentOptionsAndPlaceOrder,
+} from './components/AdyenComponentPaymentOptionsAndPlaceOrder/AdyenComponentPaymentOptionsAndPlaceOrder'
 import { AdyenPaymentActionCard } from './components/AdyenPaymentActionCard/AdyenPaymentActionCard'
-import { AdyenPaymentHandler } from './components/AdyenPaymentHandler/AdyenPaymentHandler'
-import { HppOptions } from './components/AdyenPaymentOptionsAndPlaceOrder/AdyenPaymentOptionsAndPlaceOrder'
-import { adyenHppExpandMethods } from './hooks/adyenHppExpandMethods'
+import { AdyenPaymentOptionsAndPlaceOrder } from './components/AdyenPaymentOptionsAndPlaceOrder/AdyenPaymentOptionsAndPlaceOrder'
 
-export const adyen_hpp: PaymentModule = {
-  PaymentOptions: HppOptions,
+/** The payment module for each Adyen method that redirects the customer, such as `adyen_ideal`. */
+export const adyenRedirect: PaymentModule = {
+  PaymentOptions: AdyenPaymentOptionsAndPlaceOrder,
   PaymentPlaceOrder: () => null,
-  PaymentHandler: AdyenPaymentHandler,
   PaymentActionCard: AdyenPaymentActionCard,
-  expandMethods: adyenHppExpandMethods,
+  // The Adyen type of a method is the Magento code without the prefix.
+  expandMethods: (available) => [{ ...available, child: available.code.replace('adyen_', '') }],
+}
+
+/**
+ * The payment module for each Adyen method with a component on the payment page: a card, SEPA
+ * Direct Debit, Apple Pay, Google Pay and PayPal.
+ */
+export const adyenComponent: PaymentModule = {
+  PaymentOptions: AdyenComponentPaymentOptionsAndPlaceOrder,
+  PaymentPlaceOrder: () => null,
+  PaymentButton: AdyenComponentPaymentButton,
+  PaymentActionCard: AdyenPaymentActionCard,
+  expandMethods: (available) => {
+    // Apple Pay needs a secure page and a browser with Apple Pay.
+    if (
+      available.code === 'adyen_applepay' &&
+      !(
+        window.location.protocol === 'https:' &&
+        typeof ApplePaySession !== 'undefined' &&
+        ApplePaySession.canMakePayments()
+      )
+    )
+      return []
+
+    // The Adyen type of a card payment is `scheme`.
+    const child = available.code === 'adyen_cc' ? 'scheme' : available.code.replace('adyen_', '')
+    return [{ ...available, child }]
+  },
 }

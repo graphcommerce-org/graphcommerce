@@ -44,7 +44,16 @@ export const magentoTypePolicies: TypedTypePolicies = {
   // CartAddressRegion: { keyFields: false },
   // CartDiscount: { keyFields: false },
   // CartItemInterface: { keyFields: ['uid'] },
-  ...Object.fromEntries(fragments.possibleTypes.CartItemInterface.map((type) => [type, ['uid']])),
+  ...Object.fromEntries(
+    fragments.possibleTypes.CartItemInterface.map((type) => [
+      type,
+      // A mutation returns a part of a cart item, of its product and of its configured variant.
+      {
+        keyFields: ['uid'],
+        fields: { product: { merge: true }, configured_variant: { merge: true } },
+      },
+    ]),
+  ),
   // CartItemPrices: { keyFields: false },
   CartItemQuantity: { keyFields: ['cart_item_id'] },
   // CartItemSelectedOptionValuePrice: { keyFields: false },
