@@ -34,7 +34,9 @@ export function Pagination(props: PagePaginationProps) {
     ...paginationProps,
   })
 
-  const prevBtnProps = items[0]
+  const max = Math.max(1, count)
+  const prevPage = Math.min(page - 1, max)
+  const prevBtnProps = { ...items[0], page: prevPage }
   const nextBtnProps = items[items.length - 1]
 
   const chevronLeft = (
@@ -52,7 +54,7 @@ export function Pagination(props: PagePaginationProps) {
   const chevronRight = (
     <IconButton
       size='medium'
-      disabled={page === count}
+      disabled={page >= max}
       color='inherit'
       aria-label='Next page'
       className={classes.button}
@@ -60,7 +62,6 @@ export function Pagination(props: PagePaginationProps) {
       <IconSvg src={iconChevronRight} className={classes.icon} size='medium' />
     </IconButton>
   )
-  const max = Math.max(1, count)
 
   return (
     <Box
@@ -81,7 +82,7 @@ export function Pagination(props: PagePaginationProps) {
         sx,
       )}
     >
-      {page === 1 ? chevronLeft : renderLink(page - 1, chevronLeft, prevBtnProps)}
+      {page === 1 ? chevronLeft : renderLink(prevPage, chevronLeft, prevBtnProps)}
       <Box
         sx={{
           typography: 'body1',
@@ -91,7 +92,7 @@ export function Pagination(props: PagePaginationProps) {
           Page {page} of {max}
         </Trans>
       </Box>
-      {page === count ? chevronRight : renderLink(page + 1, chevronRight, nextBtnProps)}
+      {page >= max ? chevronRight : renderLink(page + 1, chevronRight, nextBtnProps)}
     </Box>
   )
 }
