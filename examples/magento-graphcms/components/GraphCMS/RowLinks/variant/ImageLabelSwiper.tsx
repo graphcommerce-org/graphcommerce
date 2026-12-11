@@ -1,7 +1,7 @@
 import { Asset, RichText } from '@graphcommerce/hygraph-ui'
 import { responsiveVal, VariantImageLabelSwiper } from '@graphcommerce/next-ui'
 import { Box, ButtonBase, Typography } from '@mui/material'
-import { RowLinksFragment } from '../RowLinks.gql'
+import type { RowLinksFragment } from '../RowLinks.gql'
 
 export function ImageLabelSwiper(props: RowLinksFragment) {
   const { title, rowLinksCopy, pageLinks } = props

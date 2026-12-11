@@ -2,7 +2,7 @@ import { iconStar, IconSvg } from '@graphcommerce/next-ui'
 import { t } from '@lingui/core/macro'
 import type { ChipProps } from '@mui/material'
 import { Chip } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 
 export type ProductReviewChipProps = {
   rating?: number

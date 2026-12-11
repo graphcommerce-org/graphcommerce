@@ -1,10 +1,4 @@
-import {
-  breakpointVal,
-  DateTimeFormat,
-  extendableComponent,
-  SectionContainer,
-  sxx,
-} from '@graphcommerce/next-ui'
+import { breakpointVal, extendableComponent, SectionContainer, sxx } from '@graphcommerce/next-ui'
 import { Trans } from '@lingui/react/macro'
 import type { SxProps, Theme } from '@mui/material'
 import { Box, Typography } from '@mui/material'
@@ -26,7 +20,7 @@ const { classes } = extendableComponent(componentName, parts)
 
 export function InvoiceDetails(props: InvoiceDetailsProps) {
   const { invoice, sx = [] } = props
-  const { number, id } = invoice
+  const { number } = invoice
 
   return (
     <SectionContainer

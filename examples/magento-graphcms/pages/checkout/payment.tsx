@@ -1,5 +1,5 @@
 import { ComposedForm, WaitForQueries } from '@graphcommerce/ecommerce-ui'
-import { PageOptions } from '@graphcommerce/framer-next-pages'
+import type { PageOptions } from '@graphcommerce/framer-next-pages'
 import { cacheFirst } from '@graphcommerce/graphql'
 import {
   ApolloCartErrorFullPage,
@@ -21,10 +21,10 @@ import {
 } from '@graphcommerce/magento-cart-payment-method'
 import { SubscribeToNewsletter } from '@graphcommerce/magento-newsletter'
 import { PageMeta, StoreConfigDocument } from '@graphcommerce/magento-store'
+import type { GetStaticProps } from '@graphcommerce/next-ui'
 import {
   FormActions,
   FullPageMessage,
-  GetStaticProps,
   iconChevronRight,
   iconId,
   LayoutHeader,
@@ -35,7 +35,8 @@ import {
 import { t } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import { CircularProgress, Container, Dialog, Typography } from '@mui/material'
-import { LayoutDocument, LayoutMinimal, LayoutMinimalProps } from '../../components'
+import type { LayoutMinimalProps } from '../../components'
+import { LayoutDocument, LayoutMinimal } from '../../components'
 import { graphqlSsrClient, graphqlSharedClient } from '../../lib/graphql/graphqlSsrClient'
 
 type GetPageStaticProps = GetStaticProps<LayoutMinimalProps>
@@ -158,6 +159,7 @@ export const getStaticProps: GetPageStaticProps = async (context) => {
   if (getCheckoutIsDisabled(context.locale)) return { notFound: true }
 
   const client = graphqlSharedClient(context)
+  const up = { href: '/checkout', title: t`Shipping` }
   const staticClient = graphqlSsrClient(context)
 
   const conf = client.query({ query: StoreConfigDocument })
@@ -169,7 +171,7 @@ export const getStaticProps: GetPageStaticProps = async (context) => {
   return {
     props: {
       ...(await layout).data,
-      up: { href: '/checkout', title: t`Shipping` },
+      up,
       apolloState: await conf.then(() => client.cache.extract()),
     },
   }

@@ -52,7 +52,7 @@ async function cleanup() {
       if (r.isFile()) return fs.unlink(tmpMeshLocation)
       return undefined
     })
-  } catch (e) {
+  } catch {
     // ignore
   }
   return undefined
@@ -115,8 +115,8 @@ const main = async () => {
     return additionalTypeDef
   })
 
-  // Scan the current working directory to also read all graphqls files.
-  conf.additionalTypeDefs.push('graphql/**/*.graphqls')
+  // Scan the current working directory to also read the graphqls files, except the config schema.
+  conf.additionalTypeDefs.push('graphql/**/*.graphqls', '!graphql/Config.graphqls')
   conf.additionalTypeDefs.push('components/**/*.graphqls')
   conf.additionalTypeDefs.push('lib/**/*.graphqls')
   conf.additionalTypeDefs.push('app/**/*.graphqls')

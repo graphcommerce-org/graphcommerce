@@ -10,7 +10,7 @@ import {
   FormHelperText, // eslint-disable-next-line @typescript-eslint/no-restricted-imports
   Switch,
 } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { GetCustomerNewsletterToggleDocument } from './GetCustomerNewsLetterToggle.gql'
 import { UpdateNewsletterSubscriptionDocument } from './UpdateNewsletterSubscription.gql'
 

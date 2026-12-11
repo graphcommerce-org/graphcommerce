@@ -31,7 +31,7 @@ export function sig() {
       let decrypted = decipher.update(l.split(':')[1], 'hex', 'utf-8')
       decrypted += decipher.final('utf-8')
       globalThis.gcl = JSON.parse(decrypted) // Parse and return the decoded data
-    } catch (error) {
+    } catch {
       // Silent
     }
 }

@@ -63,7 +63,7 @@ export function HppOptions(props: PaymentOptionsProps) {
     },
   })
 
-  const { handleSubmit, control, formState, required } = form
+  const { handleSubmit, control, formState } = form
 
   const submit = handleSubmit(() => {})
 

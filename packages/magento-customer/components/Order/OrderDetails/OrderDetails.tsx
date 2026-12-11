@@ -37,7 +37,6 @@ export function OrderDetails(props: OrderDetailsProps) {
     payment_methods,
     shipments,
     shipping_method,
-    invoices,
   } = order
 
   return (

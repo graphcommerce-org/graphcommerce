@@ -1,6 +1,6 @@
 import { dvh } from '@graphcommerce/framer-utils'
-import { m, useIsPresent } from 'framer-motion'
-import React from 'react'
+import { m, useIsPresent } from 'motion/react'
+import type React from 'react'
 import type { PageItem } from '../types'
 
 export type PageProps = Pick<PageItem, 'routerKey'> & {

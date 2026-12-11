@@ -1,7 +1,7 @@
 import type { ApolloClient } from '@graphcommerce/graphql'
 import type { AddProductsToCartFormProps } from '@graphcommerce/magento-product'
 import { configurableVariantForSimple } from '@graphcommerce/next-config/config'
-import { filterNonNullableKeys, findByTypename, nonNullable } from '@graphcommerce/next-ui'
+import { findByTypename, nonNullable } from '@graphcommerce/next-ui'
 import { GetConfigurableOptionsSelectionDocument } from '../graphql'
 import type { DefaultConfigurableOptionsSelectionFragment } from './DefaultConfigurableOptionsSelection.gql'
 

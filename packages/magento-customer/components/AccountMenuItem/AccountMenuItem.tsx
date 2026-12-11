@@ -10,7 +10,7 @@ import {
 } from '@graphcommerce/next-ui'
 import type { SxProps, Theme } from '@mui/material'
 import { ListItem, ListItemIcon, ListItemText } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 
 export type AccountMenuItemProps = {
   iconSrc: ImageProps['src']

@@ -1,16 +1,18 @@
-import { PageOptions } from '@graphcommerce/framer-next-pages'
+import type { PageOptions } from '@graphcommerce/framer-next-pages'
 import { PrivateQueryMaskProvider, cacheFirst, flushMeasurePerf } from '@graphcommerce/graphql'
-import { MenuQueryFragment } from '@graphcommerce/magento-category'
+import type { MenuQueryFragment } from '@graphcommerce/magento-category'
+import type {
+  FilterTypes,
+  ProductListParams,
+  ProductListQuery,
+  ProductFiltersQuery,
+} from '@graphcommerce/magento-product'
 import {
   ProductListDocument,
   extractUrlQuery,
   parseParams,
-  FilterTypes,
-  ProductListParams,
   getFilterTypes,
   ProductFiltersDocument,
-  ProductListQuery,
-  ProductFiltersQuery,
   hasUserFilterActive,
 } from '@graphcommerce/magento-product'
 import {
@@ -20,15 +22,16 @@ import {
   useProductList,
 } from '@graphcommerce/magento-search'
 import { PageMeta, StoreConfigDocument } from '@graphcommerce/magento-store'
-import { GetStaticProps, LayoutHeader } from '@graphcommerce/next-ui'
+import type { GetStaticProps } from '@graphcommerce/next-ui'
+import { LayoutHeader } from '@graphcommerce/next-ui'
 import { t } from '@lingui/core/macro'
+import type { LayoutNavigationProps } from '../../components'
 import {
   ProductListLayoutClassic,
   ProductListLayoutDefault,
   ProductListLayoutSidebar,
   LayoutDocument,
   LayoutNavigation,
-  LayoutNavigationProps,
 } from '../../components'
 import { graphqlSharedClient, graphqlSsrClient } from '../../lib/graphql/graphqlSsrClient'
 import { productFiltersPro, productFiltersLayout } from '@graphcommerce/next-config/config'
@@ -86,6 +89,7 @@ export const getServerSideProps: GetPageStaticProps = async (context) => {
   const search = searchShort.length >= 3 ? searchShort : ''
 
   const client = graphqlSharedClient(context)
+  const up = { href: '/', title: t`Home` }
   const conf = client.query({ query: StoreConfigDocument })
   const filterTypes = getFilterTypes(client, true)
 
@@ -125,7 +129,7 @@ export const getServerSideProps: GetPageStaticProps = async (context) => {
       ...(await layout)?.data,
       filterTypes: await filterTypes,
       params: productListParams,
-      up: { href: '/', title: t`Home` },
+      up,
       apolloState: await conf.then(() => client.cache.extract()),
     },
   }

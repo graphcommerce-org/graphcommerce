@@ -1,7 +1,6 @@
 import { RichText } from '@graphcommerce/hygraph-ui'
 import { Quote } from '@graphcommerce/next-ui'
-import React from 'react'
-import { RowQuoteFragment } from './RowQuote.gql'
+import type { RowQuoteFragment } from './RowQuote.gql'
 
 type RowQuoteProps = RowQuoteFragment
 

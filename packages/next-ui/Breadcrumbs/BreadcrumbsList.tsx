@@ -1,5 +1,5 @@
 import { Trans } from '@lingui/react/macro'
-import { Box, Link, useTheme } from '@mui/material'
+import { Box, Link } from '@mui/material'
 import type { KeyboardEvent } from 'react'
 import { useEffect, useRef } from 'react'
 import type { BreadcrumbsType } from './types'
@@ -15,7 +15,6 @@ export type PopperBreadcrumbsListProps = {
 export function BreadcrumbsList(props: PopperBreadcrumbsListProps) {
   const { autoFocus, breadcrumbs, showDesktopAmount = 4, showMobileAmount = 3, onClose } = props
   const listRef = useRef<HTMLDivElement | null>(null)
-  const theme = useTheme()
 
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Escape') {

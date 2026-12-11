@@ -32,7 +32,7 @@ export function OrderStateLabel(props: OrderStateLabelProps) {
     <Box
       className={classes.status}
       component='span'
-      sx={(theme) => ({
+      sx={() => ({
         '&.orderStatePending': { color: 'text.disabled' },
         '&.orderStateProcessing': { color: 'info.main' },
         '&.orderStateComplete': { color: 'success.main' },

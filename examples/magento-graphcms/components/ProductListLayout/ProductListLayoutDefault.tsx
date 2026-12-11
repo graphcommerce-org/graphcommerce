@@ -22,7 +22,8 @@ import { Container, LayoutTitle, memoDeep, StickyBelowHeader } from '@graphcomme
 import { Trans } from '@lingui/react/macro'
 import { Typography } from '@mui/material'
 import { ProductListItems, productListRenderer } from '../ProductListItems'
-import { ProductListLayoutProps, useLayoutConfiguration } from './types'
+import type { ProductListLayoutProps } from './types'
+import { useLayoutConfiguration } from './types'
 
 export const ProductListLayoutDefault = memoDeep(function ProductListLayoutDefault(
   props: ProductListLayoutProps,

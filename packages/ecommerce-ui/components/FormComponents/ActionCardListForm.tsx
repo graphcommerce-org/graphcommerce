@@ -3,7 +3,8 @@ import { ActionCardList } from '@graphcommerce/next-ui'
 import type { ControllerProps, FieldValues } from '@graphcommerce/react-hook-form'
 import { useController } from '@graphcommerce/react-hook-form'
 import type { MouseEventHandler } from 'react'
-import React, { useCallback } from 'react'
+import type React from 'react'
+import { useCallback } from 'react'
 
 export type ActionCardItemBase = Pick<ActionCardProps, 'value'>
 
@@ -54,7 +55,7 @@ export function ActionCardListForm<
   )
 
   const {
-    field: { onChange, value, ref, onBlur },
+    field: { onChange, value, ref },
     fieldState,
     formState,
   } = useController({

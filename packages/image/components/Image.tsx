@@ -8,7 +8,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 /* eslint-disable jsx-a11y/alt-text */
-import { sxx } from '@graphcommerce/next-ui'
+import { imageQuality } from '@graphcommerce/next-config/config'
 import type { SxProps, Theme } from '@mui/material'
 import { styled, useForkRef } from '@mui/material'
 import type { ImageConfigComplete, LoaderValue } from 'next/dist/shared/lib/image-config'
@@ -146,7 +146,7 @@ type GenImgAttrsData = {
   layout: LayoutValue
   loader?: ImageLoaderWithConfig
   width?: number
-  quality?: number
+  quality?: ImageProps['quality']
   sizes: string
   scale: number
   config?: ImageConfig
@@ -162,7 +162,7 @@ export function generateSrcSet(props: GenImgAttrsData): string {
     src,
     layout,
     width,
-    quality = 52,
+    quality = 'content',
     sizes,
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
     loader = defaultImageLoader,
@@ -170,11 +170,12 @@ export function generateSrcSet(props: GenImgAttrsData): string {
     config = defaultConfig,
   } = props
   const { widths, kind } = getWidths(config, width, layout, sizes)
+  const q = typeof quality === 'number' ? quality : imageQuality[quality]
 
   return `${widths
     .map(
       (w, i) =>
-        `${loader({ config, src, quality, width: w })} ${
+        `${loader({ config, src, quality: q, width: w })} ${
           kind === 'w' ? Math.round(w * scale) : i + 1
         }${kind}`,
     )
@@ -237,7 +238,8 @@ export type ImageProps = IntrisincImage & {
   src: StaticImport | string
   blurDataURL?: string
   loader?: ImageLoader
-  quality?: number
+  /** A number, or a key of `imageQuality` in `graphcommerce.config.ts`. */
+  quality?: number | keyof typeof imageQuality
   unoptimized?: boolean
   dontReportWronglySizedImages?: boolean
   width?: number
@@ -518,7 +520,7 @@ const Image = React.forwardRef<HTMLImageElement, ImageProps>(
             width={width}
             height={height}
             data-nimg
-            sx={sxx(style, sx)}
+            sx={[style, ...(Array.isArray(sx) ? sx : [sx])]}
           />
         ) : (
           <Picture {...pictureProps}>
@@ -536,7 +538,7 @@ const Image = React.forwardRef<HTMLImageElement, ImageProps>(
               loading={loading ?? 'lazy'}
               width={width}
               height={height}
-              sx={sxx(style, sx)}
+              sx={[style, ...(Array.isArray(sx) ? sx : [sx])]}
               sizes={sizes}
               data-nimg
               decoding='async'

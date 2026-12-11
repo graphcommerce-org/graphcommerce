@@ -1,28 +1,15 @@
-import { PageOptions } from '@graphcommerce/framer-next-pages'
+import type { PageOptions } from '@graphcommerce/framer-next-pages'
 import { cacheFirst } from '@graphcommerce/graphql'
-import {
-  PagesStaticPathsDocument,
-  hygraphPageContent,
-  HygraphPagesQuery,
-} from '@graphcommerce/hygraph-ui'
+import type { HygraphPagesQuery } from '@graphcommerce/hygraph-ui'
+import { PagesStaticPathsDocument, hygraphPageContent } from '@graphcommerce/hygraph-ui'
 import { StoreConfigDocument, redirectOrNotFound } from '@graphcommerce/magento-store'
-import {
-  PageMeta,
-  GetStaticProps,
-  LayoutOverlayHeader,
-  LayoutTitle,
-  revalidate,
-} from '@graphcommerce/next-ui'
+import type { GetStaticProps } from '@graphcommerce/next-ui'
+import { PageMeta, LayoutOverlayHeader, LayoutTitle, revalidate } from '@graphcommerce/next-ui'
 import { t } from '@lingui/core/macro'
 import { Container } from '@mui/material'
-import { GetStaticPaths } from 'next'
-import {
-  LayoutDocument,
-  LayoutOverlay,
-  LayoutOverlayProps,
-  LayoutNavigationProps,
-  RowRenderer,
-} from '../../components'
+import type { GetStaticPaths } from 'next'
+import type { LayoutOverlayProps, LayoutNavigationProps } from '../../components'
+import { LayoutDocument, LayoutOverlay, RowRenderer } from '../../components'
 import { graphqlSsrClient, graphqlSharedClient } from '../../lib/graphql/graphqlSsrClient'
 import { limitSsg } from '@graphcommerce/next-config/config'
 
@@ -90,6 +77,7 @@ export const getStaticProps: GetPageStaticProps = async (context) => {
   const { locale, params } = context
   const url = params?.url ? `service/${params?.url.join('/')}` : 'service'
   const client = graphqlSharedClient(context)
+  const up = url === 'service' ? null : { href: '/service', title: t`Customer Service` }
   const staticClient = graphqlSsrClient(context)
   const conf = client.query({ query: StoreConfigDocument })
   const page = hygraphPageContent(staticClient, url)
@@ -100,13 +88,11 @@ export const getStaticProps: GetPageStaticProps = async (context) => {
 
   if (!(await page).data.pages?.[0]) return redirectOrNotFound(staticClient, conf, { url }, locale)
 
-  const isRoot = url === 'service'
-
   return {
     props: {
       ...(await page).data,
       ...(await layout).data,
-      up: isRoot ? null : { href: '/service', title: t`Customer Service` },
+      up,
       apolloState: await conf.then(() => client.cache.extract()),
     },
     revalidate: revalidate(),

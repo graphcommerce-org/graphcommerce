@@ -2,7 +2,7 @@ import { iconPerson, IconSvg, MenuFabSecondaryItem } from '@graphcommerce/next-u
 import type { SxProps, Theme } from '@mui/material'
 import { Badge } from '@mui/material'
 import type { MouseEventHandler } from 'react'
-import React from 'react'
+import type React from 'react'
 import { useCustomerAccountCanSignIn } from '../../hooks'
 import type { UseCustomerSessionReturn } from '../../hooks/useCustomerSession'
 import { useCustomerSession } from '../../hooks/useCustomerSession'

@@ -12,15 +12,7 @@ export type CreditMemoItemProps = Omit<ActionCardProps, 'value' | 'image' | 'tit
 
 export function CreditMemoItem(props: CreditMemoItemProps) {
   const { item, priceModifiers, size = 'responsive', ...rest } = props
-  const {
-    product_name,
-    product_sku,
-    quantity_refunded,
-    product_sale_price,
-    discounts,
-    id,
-    order_item,
-  } = item
+  const { product_name, quantity_refunded, product_sale_price, id, order_item } = item
 
   return (
     <ActionCard
@@ -66,6 +58,7 @@ export function CreditMemoItem(props: CreditMemoItemProps) {
           <Image
             layout='fill'
             src={order_item.product.thumbnail.url}
+            quality='product'
             alt={order_item?.product.thumbnail?.label ?? ''}
             sx={{
               width: actionCardImageSizes[size],

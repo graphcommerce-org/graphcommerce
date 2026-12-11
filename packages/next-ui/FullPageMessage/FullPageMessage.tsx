@@ -1,7 +1,7 @@
 import { sxx } from '@graphcommerce/next-ui'
 import type { SxProps, Theme } from '@mui/material'
 import { Box, Container, Typography } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { extendableComponent } from '../Styles'
 import { responsiveVal } from '../Styles/responsiveVal'
 
@@ -52,7 +52,7 @@ export function FullPageMessage(props: FullPageMessageProps) {
           justifyItems: 'center',
         }}
       >
-        <Box className={classes.iconWrapper}>{icon}</Box>
+        <Box className={classes.iconWrapper} aria-hidden='true'>{icon}</Box>
 
         <Box
           className={classes.subject}

@@ -13,7 +13,7 @@ type Props = Record<string, unknown>
 type RouteProps = { url: string[] }
 type GetPageStaticProps = GetStaticProps<LayoutNavigationProps, Props, RouteProps>
 
-function ServicePage(props: Props) {
+function ServicePage() {
   const title = t`Customer Service`
 
   return (

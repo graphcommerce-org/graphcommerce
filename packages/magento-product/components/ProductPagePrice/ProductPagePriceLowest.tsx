@@ -13,7 +13,7 @@ export type ProductPagePriceLowestProps = {
   UseCustomizableOptionPriceProps
 
 export function ProductPagePriceLowest(props: ProductPagePriceLowestProps) {
-  const { product, sx, index = 0 } = props
+  const { product, sx } = props
   const priceTiers = filterNonNullableKeys(product.price_tiers, ['quantity', 'final_price'])
   const lastTier = priceTiers[priceTiers.length - 1]
 
