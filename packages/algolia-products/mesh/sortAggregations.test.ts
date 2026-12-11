@@ -12,6 +12,18 @@ const color: Aggregation = {
   ],
 }
 
+const price: Aggregation = {
+  attribute_code: 'price',
+  label: 'Price',
+  options: [{ label: '10-90', value: '10_90', count: 23 }],
+}
+
+const category: Aggregation = {
+  attribute_code: 'category_uid',
+  label: 'Category',
+  options: [{ label: 'Men', value: 'Mw==', count: 12 }],
+}
+
 const labels = (aggregations: Aggregation[], value: Algoliavalue_entry) =>
   sortAggregations(aggregations, {
     facetOrdering: { values: { additionalProperties: [value] } },
@@ -58,17 +70,6 @@ describe('sortAggregations', () => {
   })
 
   it('keeps the options of price and category_uid', () => {
-    const price: Aggregation = {
-      attribute_code: 'price',
-      label: 'Price',
-      options: [{ label: '10-90', value: '10_90', count: 23 }],
-    }
-    const category: Aggregation = {
-      attribute_code: 'category_uid',
-      label: 'Category',
-      options: [{ label: 'Men', value: 'Mw==', count: 12 }],
-    }
-
     expect(labels([price], { key: 'price', value: { sortRemainingBy: 'hidden' } })).toEqual([
       ['10-90'],
     ])
@@ -85,5 +86,13 @@ describe('sortAggregations', () => {
         facetOrdering: { facets: { order: ['size', 'color'] } },
       }).map((aggregation) => aggregation.attribute_code),
     ).toEqual(['size', 'color'])
+  })
+
+  it('finds the price and the category facet by their Algolia names', () => {
+    expect(
+      sortAggregations([category, color, price], {
+        facetOrdering: { facets: { order: ['price.USD.default', 'color', 'categoryIds'] } },
+      }).map((aggregation) => aggregation.attribute_code),
+    ).toEqual(['price', 'color', 'category_uid'])
   })
 })
