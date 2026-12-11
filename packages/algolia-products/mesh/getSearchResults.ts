@@ -32,6 +32,16 @@ export async function getSearchResults(
             facets {
               order
             }
+            values {
+              additionalProperties {
+                key
+                value {
+                  order
+                  sortRemainingBy
+                  hide
+                }
+              }
+            }
           }
         }
       }
