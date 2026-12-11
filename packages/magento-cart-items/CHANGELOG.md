@@ -1,5 +1,19 @@
 # Change Log
 
+## 11.0.0
+
+### Major Changes
+
+- [#2708](https://github.com/graphcommerce-org/graphcommerce/pull/2708) [`28aa653`](https://github.com/graphcommerce-org/graphcommerce/commit/28aa653188ed5dc4a0cc5401ee5149b31858e01d) - **Breaking change:** GraphCommerce imports `motion/react` and requires the `motion` package. In your project, replace the `framer-motion` dependency with `motion` 14 and change the imports from `framer-motion` to `motion/react`. ([@paales](https://github.com/paales))
+
+- [#2708](https://github.com/graphcommerce-org/graphcommerce/pull/2708) [`cb36d6c`](https://github.com/graphcommerce-org/graphcommerce/commit/cb36d6c219e067ffe2fb2e847a8ff84e8f87a5e8) - **Breaking change:** GraphCommerce requires Lingui 6 and Node.js 22.19 or later. Lingui 6 has no `@lingui/macro` package: import the JSX macros from `@lingui/react/macro`. The `lingui-next` config excludes `.d.ts` files and `node_modules` outside the working directory too. ([@paales](https://github.com/paales))
+
+### Patch Changes
+
+- [#2747](https://github.com/graphcommerce-org/graphcommerce/pull/2747) [`472321a`](https://github.com/graphcommerce-org/graphcommerce/commit/472321aa6c9a3c1e909b68c72808f9a3da9a6ca0) - Fixed a client-side exception on the success page, caused by cart items without `customizable_options` in the cache. `google-datalayer` adds `CartItems` to the `setPaymentMethodOnCart` response, so the cache holds each cart item with all its data. As a fallback, `CartItemActionCard` treats missing `customizable_options` as an empty list. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2732](https://github.com/graphcommerce-org/graphcommerce/pull/2732) [`cba75a0`](https://github.com/graphcommerce-org/graphcommerce/commit/cba75a006d4efface5d1149e9cc6ebe3a9b5b9f8) - Added `imageQuality` to `graphcommerce.config.ts`. Choose the kind (`content` or `product`) with `quality` on `<Image>` or `imageUrl()`. `quality='content'` is for content images, such as CMS images, and is the default when no quality is given, with quality 75 in place of the previous 52. `quality='product'` is for product images from the Magento catalog, with quality 52. ([@bramvanderholst](https://github.com/bramvanderholst))
+
 ## 11.0.0-canary.77
 
 ### Patch Changes
