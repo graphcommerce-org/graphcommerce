@@ -21,8 +21,9 @@
     "./mesh/customAttributeV2Resolver.ts": "./mesh/customAttributeV2Resolver.ts",
     "./mesh/attributeValueResolver.ts": "./mesh/attributeValueResolver.ts",
     "./mesh/scopedUidResolver.ts": "./mesh/scopedUidResolver.ts",
-    "./mesh/magentoOrdersResolver.ts": "./mesh/magentoOrdersResolver.ts",
-    "./mesh/magentoOrderItemResolvers.ts": "./mesh/magentoOrderItemResolvers.ts"
+    "./mesh/magentoOrdersResolvers.ts": "./mesh/magentoOrdersResolvers.ts",
+    "./mesh/magentoOrderItemResolvers.ts": "./mesh/magentoOrderItemResolvers.ts",
+    "./mesh/customAttributeMetadataV2": "./mesh/customAttributeMetadataV2.ts"
   },
   "peerDependencies": {
     "@graphcommerce/eslint-config-pwa": "^11.0.0-canary.76",

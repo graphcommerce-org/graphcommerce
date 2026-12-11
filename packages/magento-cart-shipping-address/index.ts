@@ -1,5 +1,6 @@
 export * from './Api/BillingAddress.gql'
 export * from './Api/ShippingAddress.gql'
+export * from './components/CustomerAddressForm/CustomerAddressActionCard'
 export * from './components/CustomerAddressForm/CustomerAddressForm'
 export * from './components/CustomerAddressForm/SetCustomerBillingAddressOnCart.gql'
 export * from './components/CustomerAddressForm/SetCustomerShippingAddressOnCart.gql'
