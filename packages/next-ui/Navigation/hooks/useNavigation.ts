@@ -1,5 +1,5 @@
 import type { MotionValue } from 'motion/react'
-import { useMotionValue } from 'motion/react'
+import { motionValue } from 'motion/react'
 import type React from 'react'
 import { createContext, useContext } from 'react'
 
@@ -75,9 +75,13 @@ export function useNavigation() {
   return useContext(NavigationContext)
 }
 
+const navigationSelection: UseNavigationSelection = motionValue<NavigationPath | false>(false)
+
 /**
  * To prevent excessive rerenders we're not using plain React useState, but we're using a reactive
  * motion value (could easily be any other reactive variable like Zustand, MobX, etc).
+ *
+ * Every call returns the same selection, so any component can read or change the open menu.
  *
  * Usage:
  *
@@ -99,5 +103,5 @@ export function useNavigation() {
  */
 
 export function useNavigationSelection(): UseNavigationSelection {
-  return useMotionValue<NavigationPath | false>(false)
+  return navigationSelection
 }

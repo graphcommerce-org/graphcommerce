@@ -1,5 +1,5 @@
 import { useScrollOffset } from '@graphcommerce/framer-next-pages'
-import { dvh } from '@graphcommerce/framer-utils'
+import { dvh, useMotionValueValue } from '@graphcommerce/framer-utils'
 import {
   Container,
   extendableComponent,
@@ -7,6 +7,7 @@ import {
   SkipLink,
   sxx,
   useFabSize,
+  useNavigationSelection,
 } from '@graphcommerce/next-ui'
 import type { SxProps, Theme } from '@mui/material'
 import { Box } from '@mui/material'
@@ -54,9 +55,11 @@ export function LayoutDefault(props: LayoutDefaultProps) {
 
   const classes = withState({ noSticky })
   const fabIconSize = useFabSize('responsive')
+  const inert = useMotionValueValue(useNavigationSelection(), (s) => s !== false)
 
   return (
     <Box
+      inert={inert}
       className={`${classes.root} ${className ?? ''}`}
       sx={sxx(
         (theme) => ({
