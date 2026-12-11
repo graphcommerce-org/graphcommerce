@@ -1,5 +1,11 @@
 # @graphcommerce/google-datalayer
 
+## 11.0.0-canary.77
+
+### Patch Changes
+
+- [#2747](https://github.com/graphcommerce-org/graphcommerce/pull/2747) [`472321a`](https://github.com/graphcommerce-org/graphcommerce/commit/472321aa6c9a3c1e909b68c72808f9a3da9a6ca0) - Fixed a client-side exception on the success page, caused by cart items without `customizable_options` in the cache. `google-datalayer` adds `CartItems` to the `setPaymentMethodOnCart` response, so the cache holds each cart item with all its data. As a fallback, `CartItemActionCard` treats missing `customizable_options` as an empty list. ([@bramvanderholst](https://github.com/bramvanderholst))
+
 ## 11.0.0-canary.76
 
 ## 11.0.0-canary.75
