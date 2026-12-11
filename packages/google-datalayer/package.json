@@ -14,6 +14,7 @@
   "peerDependencies": {
     "@graphcommerce/eslint-config-pwa": "^11.0.0-canary.76",
     "@graphcommerce/magento-cart": "^11.0.0-canary.76",
+    "@graphcommerce/magento-cart-items": "^11.0.0-canary.76",
     "@graphcommerce/magento-cart-payment-method": "^11.0.0-canary.76",
     "@graphcommerce/magento-cart-shipping-method": "^11.0.0-canary.76",
     "@graphcommerce/magento-product": "^11.0.0-canary.76",
@@ -28,6 +29,9 @@
   },
   "peerDependenciesMeta": {
     "@graphcommerce/magento-cart": {
+      "optional": true
+    },
+    "@graphcommerce/magento-cart-items": {
       "optional": true
     },
     "@graphcommerce/magento-cart-payment-method": {
