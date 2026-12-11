@@ -5,7 +5,12 @@ export function sortAggregations(
   aggregations: Aggregation[],
   renderingContent: AlgoliasearchResponse['renderingContent'],
 ) {
-  const order = renderingContent?.facetOrdering?.facets?.order
+  // @see algoliaFacetsToAggregations for the attribute codes of the Algolia facets.
+  const order = renderingContent?.facetOrdering?.facets?.order?.map((facet) => {
+    if (facet === 'categoryIds') return 'category_uid'
+    if (facet?.startsWith('price.')) return 'price'
+    return facet
+  })
   const values = renderingContent?.facetOrdering?.values?.additionalProperties
 
   const sorted = order
