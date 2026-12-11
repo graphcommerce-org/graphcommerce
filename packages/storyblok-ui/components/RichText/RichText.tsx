@@ -94,7 +94,7 @@ function RenderNode(props: { node: StoryblokRichtextData } & AdditionalProps): R
   ) : null
 
   return (
-    <NodeRenderer sx={sx} {...attrs}>
+    <NodeRenderer sx={sx} {...attrs} {...(type === 'table' && { rows: node.content })}>
       {children}
     </NodeRenderer>
   )

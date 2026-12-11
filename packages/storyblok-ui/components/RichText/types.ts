@@ -1,5 +1,6 @@
 import type { SxProps, Theme } from '@mui/material'
 import type { ReactElement, ReactNode } from 'react'
+import type { StoryblokRichtextData } from '../../types'
 
 export type RichTextBlockType =
   | 'paragraph'
@@ -70,6 +71,16 @@ export type HighlightAttrs = { color?: string }
 
 export type AnchorAttrs = { id?: string }
 
+export type TableAttrs = { rows?: StoryblokRichtextData[] }
+
+export type TableCellAttrs = {
+  colspan?: number
+  rowspan?: number
+  colwidth?: number[] | null
+  backgroundColor?: string | null
+  align?: string | null
+}
+
 export type BlokAttrs = {
   id?: string
   body?: { component?: string; _uid?: string; [k: string]: unknown }[]
@@ -97,10 +108,10 @@ export type Renderers = {
   image: Renderer<ImageAttrs>
   emoji: Renderer<EmojiAttrs>
   blok: Renderer<BlokAttrs>
-  table: Renderer
+  table: Renderer<TableAttrs>
   tableRow: Renderer
-  tableHeader: Renderer
-  tableCell: Renderer
+  tableHeader: Renderer<TableCellAttrs>
+  tableCell: Renderer<TableCellAttrs>
   bold: Renderer
   italic: Renderer
   underline: Renderer
