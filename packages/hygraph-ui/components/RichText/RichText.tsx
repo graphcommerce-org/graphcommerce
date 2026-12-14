@@ -50,7 +50,9 @@ function LineBreakToBr(props: { text: string }) {
 
 function RenderText(props: TextNode & AdditionalProps) {
   const { text, renderers, sxRenderer, first, last, ...textProps } = props
-  const type = (['bold', 'italic', 'underlined', 'code'] as const).find((markup) => textProps[markup])
+  const type = (['bold', 'italic', 'underline', 'code', 'superscript', 'subscript'] as const).find(
+    (markup) => textProps[markup],
+  )
 
   const sx = useRenderProps({ first, last, sxRenderer }, type)
   // Actually render the text, no marks are left anymore
