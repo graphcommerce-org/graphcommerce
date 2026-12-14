@@ -132,7 +132,12 @@ export function AccountSignInUpForm(props: AccountSignInUpFormProps) {
             </Typography>
 
             <FormActions>
-              <Button onClick={() => router.back()} variant='pill' color='secondary' size='large'>
+              <Button
+                onClick={() => router.push('/')}
+                variant='pill'
+                color='secondary'
+                size='large'
+              >
                 <Trans>Continue shopping</Trans>
               </Button>
             </FormActions>
