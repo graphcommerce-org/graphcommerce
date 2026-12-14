@@ -1,5 +1,11 @@
 # @graphcommerce/storyblok-ui
 
+## 11.0.0-canary.81
+
+### Patch Changes
+
+- [#2745](https://github.com/graphcommerce-org/graphcommerce/pull/2745) [`8607231`](https://github.com/graphcommerce-org/graphcommerce/commit/8607231f87ea74367219f8921678060a46cb3ac1) - Fix the hydration error on pages with a Storyblok table in `RichText`. A wide table scrolls, and the table shows the column widths, merged cells, cell colours and header cells of the Storyblok editor. ([@Giovanni-Schroevers](https://github.com/Giovanni-Schroevers))
+
 ## 11.0.0-canary.80
 
 ## 11.0.0-canary.79
