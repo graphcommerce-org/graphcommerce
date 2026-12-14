@@ -2,5 +2,6 @@ fragment Discount on Discount {
   amount {
     ...Money
   }
+  applied_to
   label
 }

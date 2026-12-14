@@ -80,6 +80,16 @@ it('divides the discount without tax over the discounts', () => {
   expect(renderDiscounts(prices, discounts)).toEqual(['-10.00', '-5.00'])
 })
 
+it('shows a shipping discount on prices including tax without tax', () => {
+  // 10% off 121.00 and off the shipping of 12.10 (10.00 without tax)
+  const prices = { subtotal: 100, subtotalInclTax: 121, subtotalWithDiscount: 88.79 }
+  const discounts: Discount[] = [
+    { label: '10% off', value: 12.1, applied_to: 'ITEM' },
+    { label: '10% off shipping', value: 1.21, applied_to: 'SHIPPING' },
+  ]
+  expect(renderDiscounts(prices, discounts)).toEqual(['-10.00', '-1.00'])
+})
+
 it('shows the discount as Magento sends it without subtotal_with_discount_excluding_tax', () => {
   const prices = { subtotal: 100, subtotalInclTax: 121, subtotalWithDiscount: null }
   expect(renderDiscounts(prices, [{ label: '10% off', value: 12.1 }])).toEqual(['-12.10'])

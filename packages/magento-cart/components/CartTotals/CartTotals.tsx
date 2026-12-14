@@ -60,13 +60,19 @@ export function CartTotals(props: CartTotalsProps) {
             avail?.method_code === shippingMethod?.method_code,
         )
 
-  // Magento subtracts the discount without tax in subtotal_with_discount_excluding_tax.
-  const discountTotal = prices?.discounts?.reduce((sum, d) => sum + (d?.amount.value ?? 0), 0)
+  // subtotal_with_discount_excluding_tax subtracts the item discounts without tax and the shipping
+  // discounts as Magento sends them. The ratio of the item discounts also applies to the shipping.
+  const sumDiscounts = (shipping: boolean) =>
+    (prices?.discounts ?? [])
+      .filter((d) => (d?.applied_to === 'SHIPPING') === shipping)
+      .reduce((sum, d) => sum + (d?.amount.value ?? 0), 0)
+  const itemDiscount = sumDiscounts(false)
+  const subtotal = prices?.subtotal_excluding_tax?.value
   const subtotalWithDiscount = prices?.subtotal_with_discount_excluding_tax?.value
   const discountRatio =
-    inclTax || !discountTotal || subtotalWithDiscount == null
+    inclTax || !itemDiscount || subtotal == null || subtotalWithDiscount == null
       ? 1
-      : ((prices?.subtotal_excluding_tax?.value ?? 0) - subtotalWithDiscount) / discountTotal
+      : (subtotal - subtotalWithDiscount - sumDiscounts(true)) / itemDiscount
 
   return (
     <Box
