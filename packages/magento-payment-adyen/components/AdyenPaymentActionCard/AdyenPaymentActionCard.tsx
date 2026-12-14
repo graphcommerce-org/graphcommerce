@@ -1,19 +1,18 @@
 import { Image } from '@graphcommerce/image'
 import type { PaymentMethodActionCardProps } from '@graphcommerce/magento-cart-payment-method'
-import { ActionCard, useIconSvgSize } from '@graphcommerce/next-ui'
-import { Trans } from '@lingui/react/macro'
+import { ActionCard, sxx } from '@graphcommerce/next-ui'
 import { useAdyenPaymentMethod } from '../../hooks/useAdyenPaymentMethod'
 
 export function AdyenPaymentActionCard(props: PaymentMethodActionCardProps) {
-  const { child } = props
-  const iconSize = useIconSvgSize('large')
+  const { child, sx } = props
 
   const icon = useAdyenPaymentMethod(child)?.icon
 
   return (
     <ActionCard
       {...props}
-      details={child === 'ideal' && <Trans>Pay with iDEAL</Trans>}
+      // The checkout gives each icon a square box. An Adyen icon is wider than its height.
+      sx={sxx(sx, { '& .ActionCard-image img': { width: 'auto' } })}
       image={
         !!icon?.url &&
         !!icon?.width &&
@@ -22,17 +21,8 @@ export function AdyenPaymentActionCard(props: PaymentMethodActionCardProps) {
             layout='fixed'
             width={icon.width}
             height={icon.height}
-            sx={{
-              width: `calc(${iconSize} / ${'var(--icon-height)'} *  ${'var(--icon-width)'})`,
-              height: iconSize,
-            }}
-            sizes={iconSize}
             unoptimized
             src={icon.url}
-            style={{
-              '--icon-height': icon.height,
-              '--icon-width': icon.width,
-            }}
           />
         )
       }

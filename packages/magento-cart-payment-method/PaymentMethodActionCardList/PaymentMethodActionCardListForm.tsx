@@ -35,6 +35,13 @@ function PaymentMethodActionCard(
         {
           '& .ActionCard-title': { typography: 'h6' },
           '& .ActionCard-details': { lineHeight: 1.5 },
+          // Each title starts after an icon column of 50px, also in a card without an icon.
+          '& .ActionCard-image': {
+            boxSizing: 'content-box',
+            width: '50px',
+            justifyContent: 'center',
+          },
+          '& .ActionCard-rootInner:not(.image)': { pl: '65px' },
           '& .ActionCard-image svg, .ActionCard-image img': { width: '32px', height: '32px' },
         },
         sx,

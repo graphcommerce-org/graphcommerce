@@ -26,7 +26,9 @@ export function throwGenericPlaceOrderError(): never {
 }
 
 /** Assert that the order was place successfully. */
-export function assertOrderPlaced(result: PlaceOrderResult): asserts result is AssertedOrderPlaced {
+export function assertOrderPlaced<T extends PlaceOrderResult>(
+  result: T,
+): asserts result is T & AssertedOrderPlaced {
   // Check for GraphQL errors in the result
   if (result.errors && result.errors.length > 0) {
     throw new CombinedGraphQLErrors(result)
