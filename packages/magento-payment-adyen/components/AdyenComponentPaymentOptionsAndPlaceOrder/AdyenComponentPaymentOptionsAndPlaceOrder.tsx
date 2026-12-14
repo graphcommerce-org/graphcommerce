@@ -354,15 +354,20 @@ export function AdyenComponentPaymentOptionsAndPlaceOrder(props: PaymentOptionsP
       const { order_number, adyen_payment_status: status } = result.data.placeOrder.order
       payment.current.orderNumber = order_number
 
-      // The Adyen component handles an action, such as 3D Secure or the popup of PayPal.
-      const resultCode = await new Promise<string>((resolve) => {
-        payment.current.finish = resolve
-        payment.current.actions?.resolve({
-          resultCode: status?.resultCode,
-          action: status?.action ? JSON.parse(status.action) : undefined,
-        } as Parameters<SubmitActions['resolve']>[0])
-        payment.current.actions = undefined
-      })
+      const { actions } = payment.current
+      payment.current.actions = undefined
+
+      // The Adyen component handles an action, such as 3D Secure or the popup of PayPal. A reset
+      // during placeOrder removes `actions`: the result code of Magento is then the final result.
+      const resultCode = actions
+        ? await new Promise<string>((resolve) => {
+            payment.current.finish = resolve
+            actions.resolve({
+              resultCode: status?.resultCode,
+              action: status?.action ? JSON.parse(status.action) : undefined,
+            } as Parameters<SubmitActions['resolve']>[0])
+          })
+        : (status?.resultCode ?? 'Error')
 
       // Adyen confirms a Pending or Received payment later with a webhook.
       if (!['Authorised', 'Pending', 'Received'].includes(resultCode)) {

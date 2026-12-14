@@ -26,15 +26,19 @@ export const adyenComponent: PaymentModule = {
   PaymentActionCard: AdyenPaymentActionCard,
   expandMethods: (available) => {
     // Apple Pay needs a secure page and a browser with Apple Pay.
-    if (
-      available.code === 'adyen_applepay' &&
-      !(
-        window.location.protocol === 'https:' &&
-        typeof ApplePaySession !== 'undefined' &&
-        ApplePaySession.canMakePayments()
-      )
-    )
-      return []
+    if (available.code === 'adyen_applepay') {
+      try {
+        if (
+          window.location.protocol !== 'https:' ||
+          typeof ApplePaySession === 'undefined' ||
+          !ApplePaySession.canMakePayments()
+        )
+          return []
+      } catch {
+        // Safari throws in an iframe of a different origin without `allow="payment"`.
+        return []
+      }
+    }
 
     // The Adyen type of a card payment is `scheme`.
     const child = available.code === 'adyen_cc' ? 'scheme' : available.code.replace('adyen_', '')
