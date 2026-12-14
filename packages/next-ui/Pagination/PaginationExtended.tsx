@@ -85,17 +85,20 @@ export function PaginationExtended(props: PaginationExtendedProps) {
         size={size ?? 'large'}
         renderItem={
           renderItem ??
-          ((item) => (
-            <PaginationItem
-              {...(!item.disabled && {
-                component: NextLink,
-                href: paginationHref(item),
-                onNavigate: onNavigate?.(item),
-              })}
-              slots={{ previous: Prev, next: Next }}
-              {...item}
-            />
-          ))
+          ((item) => {
+            const target = { ...item, page: item.page && Math.min(item.page, count) }
+            return (
+              <PaginationItem
+                {...(!item.disabled && {
+                  component: NextLink,
+                  href: paginationHref(target),
+                  onNavigate: onNavigate?.(target),
+                })}
+                slots={{ previous: Prev, next: Next }}
+                {...item}
+              />
+            )
+          })
         }
       />
     </Box>
