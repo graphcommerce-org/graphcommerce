@@ -1,5 +1,7 @@
 # @graphcommerce/storyblok-ui
 
+## 11.0.0-canary.79
+
 ## 11.0.0-canary.78
 
 ## 11.0.0-canary.77

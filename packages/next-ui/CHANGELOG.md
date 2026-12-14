@@ -1,5 +1,11 @@
 # Change Log
 
+## 11.0.0-canary.79
+
+### Patch Changes
+
+- [#2749](https://github.com/graphcommerce-org/graphcommerce/pull/2749) [`be6c470`](https://github.com/graphcommerce-org/graphcommerce/commit/be6c4704e1b14e1a94d5994c0288239d7c6358e0) - Prevent crawlers from requesting non-existing pages indefinitely through the pagination, caused by the next and previous page buttons on a page past the last page. ([@Giovanni-Schroevers](https://github.com/Giovanni-Schroevers))
+
 ## 11.0.0-canary.78
 
 ## 11.0.0-canary.77
