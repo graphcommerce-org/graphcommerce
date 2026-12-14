@@ -42,14 +42,21 @@ it('gives a column the width of the Storyblok editor', () => {
   )
 
   expect(html).toContain('<colgroup><col/><col style="width:103px"/><col/></colgroup>')
-  expect(html).toMatch(/<table [^>]*style="min-width:153px"/)
+  expect(html).toMatch(/<table [^>]*style="table-layout:fixed;min-width:153px"/)
   expect(html).not.toContain('colwidth')
 })
 
 it('makes a table as wide as its columns when each column has a width', () => {
   const html = render([cell('a', { colwidth: [100] }), cell('b', { colwidth: [200] })])
 
-  expect(html).toMatch(/<table [^>]*style="width:300px"/)
+  expect(html).toMatch(/<table [^>]*style="table-layout:fixed;width:300px"/)
+})
+
+it('lets the content size the columns of a table without column widths', () => {
+  const html = render([cell('a'), cell('b')])
+
+  expect(html).not.toContain('<colgroup>')
+  expect(html).not.toMatch(/<table [^>]*style=/)
 })
 
 it('renders merged cells', () => {

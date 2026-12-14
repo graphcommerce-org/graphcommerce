@@ -41,13 +41,14 @@ export const defaultSxRenderer: SxRenderer = {
   },
   table: (theme) => ({
     width: '100%',
-    tableLayout: 'fixed',
     borderCollapse: 'collapse',
     marginBottom: '1em',
     '& td, & th': {
       padding: '4px 8px',
       border: `1px solid ${theme.vars.palette.divider}`,
       verticalAlign: 'top',
+      // Whole words set the minimum column width.
+      '& > *': { wordBreak: 'normal', overflowWrap: 'break-word' },
       '& > :last-child': { marginBottom: 0 },
     },
     '& th': {

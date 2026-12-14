@@ -65,20 +65,30 @@ export const defaultRenderers: Renderers = {
       const { colspan = 1, colwidth } = (attrs ?? {}) as TableCellAttrs
       return Array.from({ length: colspan }, (_, i) => colwidth?.[i] ?? 0)
     })
+    const hasWidths = widths.some(Boolean)
     // A column without a width is at least 25px wide in the editor.
     const total = widths.reduce((sum, width) => sum + (width || 25), 0)
     return (
       <Box className='RichText-tableWrapper' sx={{ overflowX: 'auto' }}>
         <Box
           component='table'
-          style={widths.every(Boolean) ? { width: total } : { minWidth: total }}
+          style={
+            hasWidths
+              ? {
+                  tableLayout: 'fixed',
+                  ...(widths.every(Boolean) ? { width: total } : { minWidth: total }),
+                }
+              : undefined
+          }
           {...props}
         >
-          <colgroup>
-            {widths.map((width, i) => (
-              <col key={i} style={{ width: width || undefined }} />
-            ))}
-          </colgroup>
+          {hasWidths && (
+            <colgroup>
+              {widths.map((width, i) => (
+                <col key={i} style={{ width: width || undefined }} />
+              ))}
+            </colgroup>
+          )}
           <tbody>{children}</tbody>
         </Box>
       </Box>
