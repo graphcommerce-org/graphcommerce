@@ -40,9 +40,10 @@ export const defaultSxRenderer: SxRenderer = {
     fontSize: '0.9em',
   },
   table: (theme) => ({
-    overflowX: 'auto',
+    width: '100%',
+    tableLayout: 'fixed',
+    borderCollapse: 'collapse',
     marginBottom: '1em',
-    '& table': { width: '100%', tableLayout: 'fixed', borderCollapse: 'collapse' },
     '& td, & th': {
       padding: '4px 8px',
       border: `1px solid ${theme.vars.palette.divider}`,

@@ -59,7 +59,7 @@ export const defaultRenderers: Renderers = {
       {body?.map((item) => <StoryblokComponent key={String(item._uid)} blok={item} />)}
     </Box>
   ),
-  table: ({ rows, sx, children }) => {
+  table: ({ rows, children, ...props }) => {
     // The Storyblok editor sizes the columns from the cells of the first row.
     const widths = (rows?.[0]?.content ?? []).flatMap(({ attrs }) => {
       const { colspan = 1, colwidth } = (attrs ?? {}) as TableCellAttrs
@@ -68,15 +68,19 @@ export const defaultRenderers: Renderers = {
     // A column without a width is at least 25px wide in the editor.
     const total = widths.reduce((sum, width) => sum + (width || 25), 0)
     return (
-      <Box sx={sx}>
-        <table style={widths.every(Boolean) ? { width: total } : { minWidth: total }}>
+      <Box className='RichText-tableWrapper' sx={{ overflowX: 'auto' }}>
+        <Box
+          component='table'
+          style={widths.every(Boolean) ? { width: total } : { minWidth: total }}
+          {...props}
+        >
           <colgroup>
             {widths.map((width, i) => (
               <col key={i} style={{ width: width || undefined }} />
             ))}
           </colgroup>
           <tbody>{children}</tbody>
-        </table>
+        </Box>
       </Box>
     )
   },

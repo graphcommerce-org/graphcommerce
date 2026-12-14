@@ -2,4 +2,4 @@
 '@graphcommerce/storyblok-ui': patch
 ---
 
-`RichText` renders a table as the Storyblok editor shows it: the rows are in a `tbody`, the columns have the widths of the editor, and merged cells, cell background colours and header cells have their styling. The `table` key of `sxRenderer` styles the box around the table, which scrolls when the table is wider than the page.
+Fix the hydration error on pages with a Storyblok table in `RichText`. A wide table scrolls, and the table shows the column widths, merged cells, cell colours and header cells of the Storyblok editor.
