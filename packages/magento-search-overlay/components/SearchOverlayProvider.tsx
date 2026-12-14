@@ -15,6 +15,7 @@ type SearchOverlayContextType = {
   setParams: React.Dispatch<React.SetStateAction<ProductListParams>>
   products: ProductListQuery['products']
   setSelectedIndex: (index: number) => void
+  searchWait: number
 }
 
 type SearchOverlaySelectionContextType = {
@@ -38,12 +39,16 @@ export function useSearchOverlay() {
   return context
 }
 
-type SearchOverlayProviderProps = {
+export type SearchOverlayProviderProps = {
   children: ReactNode
+  /** Milliseconds between the last keystroke and the search. */
+  searchWait?: number
+  /** Number of characters from which a typed term starts a search. */
+  searchMinLength?: number
 }
 
 export function SearchOverlayProvider(props: SearchOverlayProviderProps) {
-  const { children } = props
+  const { children, searchWait = 400, searchMinLength = 3 } = props
   const router = useRouter()
   const [params, setParams] = useState<ProductListParams>({
     filters: {},
@@ -66,8 +71,9 @@ export function SearchOverlayProvider(props: SearchOverlayProviderProps) {
       setParams,
       products,
       setSelectedIndex,
+      searchWait,
     }),
-    [params, setParams, products, setSelectedIndex],
+    [params, setParams, products, setSelectedIndex, searchWait],
   )
 
   const searchOverlaySelectionContext: SearchOverlaySelectionContextType = useMemo(
@@ -153,12 +159,19 @@ export function SearchOverlayProvider(props: SearchOverlayProviderProps) {
           params={params}
           filterTypes={{}}
           autoSubmitMd
-          handleSubmit={(formValues) =>
-            // eslint-disable-next-line @typescript-eslint/require-await
-            handleSubmit(formValues, async () => {
-              setParams(toProductListParams(formValues))
+          handleSubmit={(formValues) => {
+            const submitted = toProductListParams(formValues)
+
+            // The sections show their state without a term until the term is long enough.
+            if ((submitted.search?.trim().length ?? 0) < searchMinLength) {
+              setParams({ ...submitted, search: '' })
+              return undefined
+            }
+
+            return handleSubmit(formValues, async () => {
+              setParams(submitted)
             })
-          }
+          }}
         >
           {children}
         </ProductFiltersPro>

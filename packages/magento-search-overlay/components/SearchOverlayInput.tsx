@@ -9,7 +9,7 @@ import type { BoxProps, InputBaseProps, SxProps, Theme } from '@mui/material'
 import { Box } from '@mui/material'
 import React from 'react'
 import { useRecentSearches } from '../hooks/useRecentSearches'
-import { useSearchInput } from './SearchOverlayProvider'
+import { useSearchInput, useSearchOverlay } from './SearchOverlayProvider'
 
 function SearchInputShadow(
   props: BoxProps<'div'> & { params: ProductListParams; inputSx?: SxProps<Theme> },
@@ -64,6 +64,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
     const { getRootProps } = useSearchInput({ rootRef })
     const { ref, selected, ...rootProps } = getRootProps()
     const { updateRecentSearches } = useRecentSearches()
+    const { searchWait } = useSearchOverlay()
 
     return (
       <Box sx={{ display: 'grid', '& > *': { gridArea: '1 / 1' }, height: '100%' }}>
@@ -96,7 +97,12 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           }, 1000)}
         />
         <SearchInputShadow params={params} sx={sx} inputSx={inputSx} />
-        <FormAutoSubmit control={form.control} name={['search']} submit={submit} leading />
+        <FormAutoSubmit
+          control={form.control}
+          name={['search']}
+          submit={submit}
+          wait={searchWait}
+        />
       </Box>
     )
   },

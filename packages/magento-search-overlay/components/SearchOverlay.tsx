@@ -6,6 +6,7 @@ import { SearchOverlayBodyBase } from './SearchOverlayBodyBase'
 import { SearchOverlayCategories } from './SearchOverlayCategories'
 import { SearchOverlayHeader } from './SearchOverlayHeader'
 import { SearchOverlayProducts } from './SearchOverlayProducts'
+import type { SearchOverlayProviderProps } from './SearchOverlayProvider'
 import { searchOverlayIsOpen, SearchOverlayProvider } from './SearchOverlayProvider'
 import { SearchOverlaySuggestions } from './SearchOverlaySuggestions'
 
@@ -19,10 +20,10 @@ export type SearchOverlayProps = {
     categories?: Partial<React.ComponentProps<typeof SearchOverlayCategories>>
     products?: Partial<React.ComponentProps<typeof SearchOverlayProducts>>
   }
-}
+} & Pick<SearchOverlayProviderProps, 'searchWait' | 'searchMinLength'>
 
 export function SearchOverlay(props: SearchOverlayProps) {
-  const { productListRenderer, slotProps } = props
+  const { productListRenderer, slotProps, searchWait, searchMinLength } = props
   const open = useMotionValueValue(searchOverlayIsOpen, (v) => v)
   const theme = useTheme()
 
@@ -42,7 +43,7 @@ export function SearchOverlay(props: SearchOverlayProps) {
       className='SearchOverlay-root'
       {...slotProps?.overlay}
     >
-      <SearchOverlayProvider>
+      <SearchOverlayProvider searchWait={searchWait} searchMinLength={searchMinLength}>
         <SearchOverlayHeader {...slotProps?.header} />
         <SearchOverlayBodyBase {...slotProps?.body}>
           <SearchOverlaySuggestions {...slotProps?.suggestions} />
