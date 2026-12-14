@@ -25,6 +25,8 @@ type BaseElementTypes =
   | 'bold'
   | 'italic'
   | 'underline'
+  | 'superscript'
+  | 'subscript'
 
 export type SimpleElement = {
   children: ElementOrTextNode[]
@@ -36,6 +38,8 @@ export type TextNode = {
   bold?: true
   italic?: true
   underline?: true
+  superscript?: true
+  subscript?: true
   [key: string]: unknown
 }
 

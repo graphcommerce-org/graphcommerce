@@ -52,6 +52,8 @@ export const defaultRenderers: Renderers = {
   bold: (props) => <Box component='strong' {...props} sx={sxx({ fontWeight: 'bold' }, props.sx)} />,
   italic: (props) => <Box component='em' {...props} sx={sxx({ fontStyle: 'italic' }, props.sx)} />,
   underline: (props) => <Box component='span' {...props} />,
+  superscript: (props) => <Box component='sup' {...props} />,
+  subscript: (props) => <Box component='sub' {...props} />,
   class: (props) => <Box component='div' {...props} />,
   'code-block': (props) => (
     <Box component='pre'>
