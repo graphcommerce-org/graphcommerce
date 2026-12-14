@@ -24,7 +24,7 @@ type BaseElementTypes =
   | 'code-block'
   | 'bold'
   | 'italic'
-  | 'underlined'
+  | 'underline'
 
 export type SimpleElement = {
   children: ElementOrTextNode[]
@@ -35,7 +35,7 @@ export type TextNode = {
   text: string
   bold?: true
   italic?: true
-  underlined?: true
+  underline?: true
   [key: string]: unknown
 }
 
