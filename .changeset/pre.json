@@ -153,6 +153,8 @@
     "hydration-tbt",
     "hygraph-cli-remove-unused-root-index",
     "hygraph-dynamic-rows-count",
+    "hygraph-rich-text-superscript-subscript",
+    "hygraph-rich-text-underline",
     "image-no-next-ui",
     "image-quality",
     "import-type",

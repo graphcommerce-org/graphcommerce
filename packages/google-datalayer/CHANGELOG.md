@@ -1,5 +1,7 @@
 # @graphcommerce/google-datalayer
 
+## 11.0.0-canary.78
+
 ## 11.0.0-canary.77
 
 ### Patch Changes

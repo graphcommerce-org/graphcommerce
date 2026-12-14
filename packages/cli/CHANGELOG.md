@@ -1,5 +1,7 @@
 # @graphcommerce/cli
 
+## 11.0.0-canary.78
+
 ## 11.0.0-canary.77
 
 ## 11.0.0-canary.76

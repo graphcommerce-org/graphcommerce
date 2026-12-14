@@ -1,5 +1,13 @@
 # Change Log
 
+## 11.0.0-canary.78
+
+### Patch Changes
+
+- [#2750](https://github.com/graphcommerce-org/graphcommerce/pull/2750) [`72be92e`](https://github.com/graphcommerce-org/graphcommerce/commit/72be92e128260f69e5395619e24be0b82daaffd6) - `RichText` renders the `superscript` and `subscript` marks of Hygraph as `sup` and `sub`. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2750](https://github.com/graphcommerce-org/graphcommerce/pull/2750) [`fc6375e`](https://github.com/graphcommerce-org/graphcommerce/commit/fc6375ecff0f2384ed0c7ba96d2bf458254edb93) - Fix underlined text of a Hygraph rich text field showing as plain text: `RichText` reads the `underline` mark that Hygraph sends. If your project sets `underlined` in `renderers` or `sxRenderer`, rename the key to `underline`. ([@bramvanderholst](https://github.com/bramvanderholst))
+
 ## 11.0.0-canary.77
 
 ## 11.0.0-canary.76
