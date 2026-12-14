@@ -40,29 +40,22 @@ export const defaultSxRenderer: SxRenderer = {
     fontSize: '0.9em',
   },
   table: (theme) => ({
-    display: 'table',
     width: '100%',
-    borderSpacing: '2px',
     borderCollapse: 'collapse',
-    marginTop: theme.spacings.md,
-    marginBottom: theme.spacings.sm,
-    '& thead, tbody': {
-      '& td': { padding: '10px 20px' },
+    marginBottom: '1em',
+    '& td, & th': {
+      padding: '4px 8px',
+      border: `1px solid ${theme.vars.palette.divider}`,
+      verticalAlign: 'top',
+      // Whole words set the minimum column width.
+      '& > *': { wordBreak: 'normal', overflowWrap: 'break-word' },
+      '& > :last-child': { marginBottom: 0 },
     },
-    '& thead tr td p': {
-      fontWeight: theme.typography.fontWeightBold,
-    },
-    '& tbody': {
-      display: 'table-row-group',
-      verticalAlign: 'center',
-      borderColor: 'inherit',
-      '& tr:nth-of-type(odd)': {
-        background: theme.vars.palette.background.paper,
-      },
-      '& td': {
-        [theme.breakpoints.up('sm')]: { minWidth: 150 },
-      },
-    },
+  }),
+  tableHeader: (theme) => ({
+    textAlign: 'left',
+    background: theme.vars.palette.action.hover,
+    '& > *': { fontWeight: theme.typography.fontWeightBold },
   }),
   link: { wordBreak: 'break-word' },
   underline: { textDecoration: 'underline' },
