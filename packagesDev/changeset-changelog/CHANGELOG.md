@@ -1,5 +1,7 @@
 # @graphcommerce/changeset-changelog
 
+## 11.0.0-canary.80
+
 ## 11.0.0-canary.79
 
 ## 11.0.0-canary.78
