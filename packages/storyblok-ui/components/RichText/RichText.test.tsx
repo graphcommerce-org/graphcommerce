@@ -14,8 +14,7 @@ const cell = (text: string, attrs: Record<string, unknown> = {}): StoryblokRicht
   content: [{ type: 'paragraph', content: [{ type: 'text', text }] }],
 })
 
-// Without the `<style>` elements that Emotion adds between the elements.
-const render = (...rows: StoryblokRichtextData[][]) =>
+const markup = (...rows: StoryblokRichtextData[][]) =>
   renderToStaticMarkup(
     <ThemeProvider
       theme={createTheme({ cssVariables: true, spacings: { sm: '1px', md: '1px' } } as object)}
@@ -29,7 +28,11 @@ const render = (...rows: StoryblokRichtextData[][]) =>
         }}
       />
     </ThemeProvider>,
-  ).replace(/<style[^>]*>.*?<\/style>/g, '')
+  )
+
+// Without the `<style>` elements that Emotion adds between the elements.
+const render = (...rows: StoryblokRichtextData[][]) =>
+  markup(...rows).replace(/<style[^>]*>.*?<\/style>/g, '')
 
 it('renders the rows in a tbody', () => {
   expect(render([cell('a')])).toMatch(/<tbody><tr[^>]*><td/)
@@ -68,4 +71,11 @@ it('renders merged cells', () => {
   expect(html).toContain('<col style="width:80px"/><col style="width:240px"/><col/>')
   expect(html).toMatch(/<td[^>]* colSpan="2"/)
   expect(html).toMatch(/<td[^>]* rowSpan="2"/)
+})
+
+it('gives a header cell the alignment of the Storyblok editor', () => {
+  const header = { ...cell('a', { align: 'center' }), type: 'tableHeader' }
+
+  // The editor value comes after the default header style in the same CSS rule.
+  expect(markup([header])).toMatch(/text-align:left;[^}]*text-align:center/)
 })

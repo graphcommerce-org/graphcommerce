@@ -51,11 +51,11 @@ export const defaultSxRenderer: SxRenderer = {
       '& > *': { wordBreak: 'normal', overflowWrap: 'break-word' },
       '& > :last-child': { marginBottom: 0 },
     },
-    '& th': {
-      textAlign: 'left',
-      background: theme.vars.palette.action.hover,
-      '& > *': { fontWeight: theme.typography.fontWeightBold },
-    },
+  }),
+  tableHeader: (theme) => ({
+    textAlign: 'left',
+    background: theme.vars.palette.action.hover,
+    '& > *': { fontWeight: theme.typography.fontWeightBold },
   }),
   link: { wordBreak: 'break-word' },
   underline: { textDecoration: 'underline' },
