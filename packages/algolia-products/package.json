@@ -31,10 +31,11 @@
   },
   "exports": {
     ".": "./index.ts",
-    "./mesh/resolvers.ts": "./mesh/resolvers.ts",
     "./algolia-spec.yaml": "./algolia-spec.yaml",
+    "./mesh/resolvers.ts": "./mesh/resolvers.ts",
     "./plugins/GraphQLProviderAlgoliaCustomerGroupId": "./plugins/GraphQLProviderAlgoliaCustomerGroupId.tsx",
     "./plugins/ProductListItemsBaseAlgolia": "./plugins/ProductListItemsBaseAlgolia.tsx",
+    "./plugins/customFetchAlgoliaMultiIndex": "./plugins/customFetchAlgoliaMultiIndex.ts",
     "./plugins/magentoProductApplyAlgoliaEngine": "./plugins/magentoProductApplyAlgoliaEngine.ts",
     "./plugins/magentoSearchApplyAlgoliaEngine": "./plugins/magentoSearchApplyAlgoliaEngine.ts",
     "./plugins/meshConfigAlgolia": "./plugins/meshConfigAlgolia.ts"

@@ -61,12 +61,15 @@ function toServerEndpoint(
 /**
  * @param {RequestInfo | URL} url
  * @param {FetchInit | undefined} options
+ * @param {object | undefined} context The mesh context of the GraphQL operation, for plugins.
  * @returns {Promise<Response>}
  * @public
  */
 export const fetch = (
   url: RequestInfo | URL,
   options: FetchInit | undefined,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  context?: object,
 ): Promise<Response> => {
   const [serverUrl, serverOptions] = toServerEndpoint(url, options)
 
