@@ -22,9 +22,8 @@ import {
   extractUrlQuery,
   getFilterTypes,
   parseParams,
-  ProductFiltersDocument,
   productListApplyCategoryDefaults,
-  ProductListDocument,
+  ProductListWithFiltersDocument,
   categoryDefaultsToProductListFilters,
   useProductList,
   productListLink,
@@ -219,24 +218,19 @@ export const getStaticProps: GetPageStaticProps = async (context) => {
   const pages = hygraphPageContent(staticClient, url, category)
   const hasCategory = !!productListParams && categoryUid
 
-  const filters =
-    hasCategory && hasUserFilterActive(productListParams)
-      ? staticClient.query({
-          query: ProductFiltersDocument,
-          variables: categoryDefaultsToProductListFilters(
-            await productListApplyCategoryDefaults(productListParams, (await conf).data, category),
-          ),
-        })
-      : undefined
+  const listVariables = hasCategory
+    ? await productListApplyCategoryDefaults(productListParams, (await conf).data, category)
+    : undefined
 
-  const products = hasCategory
+  const products = listVariables
     ? staticClient.query({
-        query: ProductListDocument,
-        variables: await productListApplyCategoryDefaults(
-          productListParams,
-          (await conf).data,
-          category,
-        ),
+        query: ProductListWithFiltersDocument,
+        variables: {
+          ...listVariables,
+          withFilters: hasUserFilterActive(productListParams),
+          baseFilters: categoryDefaultsToProductListFilters(listVariables).filters,
+          baseSearch: listVariables.search,
+        },
       })
     : undefined
 
@@ -245,7 +239,7 @@ export const getStaticProps: GetPageStaticProps = async (context) => {
     return redirectOrNotFound(staticClient, conf, params, locale)
 
   if ((await products)?.error) {
-    const totalPages = (await filters)?.data?.filters?.page_info?.total_pages ?? 0
+    const totalPages = (await products)?.data?.filters?.page_info?.total_pages ?? 0
     if (productListParams?.currentPage && productListParams.currentPage > totalPages) {
       const to = productListLink({ ...productListParams, currentPage: totalPages })
       return redirectTo(to, false, locale)
@@ -267,7 +261,6 @@ export const getStaticProps: GetPageStaticProps = async (context) => {
       ...(await categoryPage).data,
       ...(await products)?.data,
       ...(await pages).data,
-      ...(await filters)?.data,
       ...(await layout).data,
       filterTypes: await filterTypes,
       params: productListParams,

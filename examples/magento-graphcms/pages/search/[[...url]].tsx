@@ -8,11 +8,10 @@ import type {
   ProductFiltersQuery,
 } from '@graphcommerce/magento-product'
 import {
-  ProductListDocument,
+  ProductListWithFiltersDocument,
   extractUrlQuery,
   parseParams,
   getFilterTypes,
-  ProductFiltersDocument,
   hasUserFilterActive,
 } from '@graphcommerce/magento-product'
 import {
@@ -108,24 +107,20 @@ export const getServerSideProps: GetPageStaticProps = async (context) => {
 
   if (!productListParams) return { notFound: true }
 
-  const filters = hasUserFilterActive(productListParams)
-    ? staticClient.query({
-        query: ProductFiltersDocument,
-        variables: searchDefaultsToProductListFilters(
-          productListApplySearchDefaults(productListParams, (await conf).data),
-        ),
-      })
-    : undefined
-
+  const listVariables = productListApplySearchDefaults(productListParams, (await conf).data)
   const products = staticClient.query({
-    query: ProductListDocument,
-    variables: productListApplySearchDefaults(productListParams, (await conf).data),
+    query: ProductListWithFiltersDocument,
+    variables: {
+      ...listVariables,
+      withFilters: hasUserFilterActive(productListParams),
+      baseFilters: searchDefaultsToProductListFilters(listVariables).filters,
+      baseSearch: listVariables.search,
+    },
   })
 
   const result = {
     props: {
       ...(await products).data,
-      ...(await filters)?.data,
       ...(await layout)?.data,
       filterTypes: await filterTypes,
       params: productListParams,
