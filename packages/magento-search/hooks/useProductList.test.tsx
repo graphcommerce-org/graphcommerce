@@ -136,16 +136,21 @@ function renderList(list: keyof typeof lists, colors?: string) {
     hook,
     operations,
     renders,
-    /** Submits the filter form with the given color, and follows the route change. */
-    filter: async (color?: string) => {
+    /** Submits the filter form with the given colors, and follows the route change. */
+    filter: async (...selected: string[]) => {
+      const formValues = toFilterParams(paramsFor(selected[0]))
       await act(() =>
-        hook.result.current.handleSubmit(toFilterParams(paramsFor(color)), async () => {
-          router.asPath = pathFor(color)
-          hook.rerender()
-        }),
+        hook.result.current.handleSubmit(
+          // The form keeps a filter of which the visitor deselects each value.
+          { ...formValues, filters: { ...formValues.filters, colors: { in: selected } } },
+          async () => {
+            router.asPath = pathFor(selected[0])
+            hook.rerender()
+          },
+        ),
       )
       // The submit of the form is debounced.
-      await waitFor(() => expect(router.asPath).toBe(pathFor(color)))
+      await waitFor(() => expect(router.asPath).toBe(pathFor(selected[0])))
       await act(() => new Promise((resolve) => setTimeout(resolve, 10)))
     },
   }
