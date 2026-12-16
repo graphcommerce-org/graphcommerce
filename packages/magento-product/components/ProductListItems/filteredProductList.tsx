@@ -15,11 +15,13 @@ export function parseParams(
   filterTypes: FilterTypes,
   search: string | null = null,
 ): ProductListParams | undefined {
+  const term = search ? decodeURIComponent(search) : null
   const productListParams: ProductListParams = {
-    url,
+    // The route params of the server hold the decoded term, the path in the browser the encoded term.
+    url: term ? `search/${term}` : url,
     filters: {},
     sort: {},
-    search: search ? decodeURIComponent(search) : null,
+    search: term,
   }
 
   const typeMap = filterTypes
