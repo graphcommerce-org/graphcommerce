@@ -146,6 +146,14 @@ it('finds plugins', () => {
       },
       {
         "enabled": true,
+        "sourceExport": "fetch",
+        "sourceModule": "@graphcommerce/algolia-products/plugins/customFetchAlgoliaMultiIndex",
+        "targetExport": "fetch",
+        "targetModule": "@graphcommerce/graphql-mesh/customFetch",
+        "type": "function",
+      },
+      {
+        "enabled": true,
         "sourceExport": "ProductListItemsBase",
         "sourceModule": "@graphcommerce/algolia-products/plugins/ProductListItemsBaseAlgolia",
         "targetExport": "ProductListItemsBase",
