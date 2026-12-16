@@ -9,13 +9,13 @@ import { ProductListDocument, toProductListParams } from '@graphcommerce/magento
 import {
   categoriesApplySearchDefaults,
   productListApplySearchDefaults,
+  SearchOverlayDocument,
   useProductListApplySearchDefaults,
 } from '@graphcommerce/magento-search'
 import { StoreConfigDocument } from '@graphcommerce/magento-store'
 import { showPageLoadIndicator } from '@graphcommerce/next-ui'
 import { useEventCallback } from '@mui/material'
 import { useRef } from 'react'
-import { SearchOverlayDocument } from '../graphql/SearchOverlay.gql'
 
 /**
  * - Loads the products and the categories of a term in one operation
