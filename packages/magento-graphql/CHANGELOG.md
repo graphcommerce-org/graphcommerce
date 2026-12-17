@@ -1,5 +1,11 @@
 # Change Log
 
+## 11.0.0-canary.82
+
+### Patch Changes
+
+- [#2755](https://github.com/graphcommerce-org/graphcommerce/pull/2755) [`0ec9c71`](https://github.com/graphcommerce-org/graphcommerce/commit/0ec9c71f0a8f19bebe07680e29fbb16883863d20) - Fix repeated GraphQL requests on the product page, the cart item edit page and the shipping step: the Apollo cache keys each product, category and cart item by its `uid`, so each store and customer group has its own product prices. ([@bramvanderholst](https://github.com/bramvanderholst))
+
 ## 11.0.0-canary.81
 
 ## 11.0.0-canary.80

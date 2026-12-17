@@ -1,5 +1,7 @@
 # @graphcommerce/storyblok-ui
 
+## 11.0.0-canary.82
+
 ## 11.0.0-canary.81
 
 ### Patch Changes

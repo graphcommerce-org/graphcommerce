@@ -1,5 +1,7 @@
 # @graphcommerce/ecommerce-ui
 
+## 11.0.0-canary.82
+
 ## 11.0.0-canary.81
 
 ## 11.0.0-canary.80

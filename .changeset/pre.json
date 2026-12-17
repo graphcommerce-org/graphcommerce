@@ -102,6 +102,7 @@
     "algolia-facet-order-category-price",
     "algolia-facet-value-ordering",
     "align-node-supported-versions",
+    "apollo-uid-key-fields",
     "attribute-metadata-cache-per-store",
     "attribute-value-inputs-allow-clearing",
     "blog-list-item-single-link",
