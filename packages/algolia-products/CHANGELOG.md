@@ -1,5 +1,15 @@
 # @graphcommerce/algolia-products
 
+## 11.0.0
+
+### Patch Changes
+
+- [#2748](https://github.com/graphcommerce-org/graphcommerce/pull/2748) [`9fe58d0`](https://github.com/graphcommerce-org/graphcommerce/commit/9fe58d026a992be40973be5e4dd51adfd239dc86) - Show the category filter and the price filter when the facet ordering of Algolia contains `categoryIds` or a `price.<currency>.<group>` facet. ([@Giovanni-Schroevers](https://github.com/Giovanni-Schroevers))
+
+- [#2748](https://github.com/graphcommerce-org/graphcommerce/pull/2748) [`bc425bf`](https://github.com/graphcommerce-org/graphcommerce/commit/bc425bf610744ed1ed74aa4c20ad3f1936e7f207) - Order and hide the options of a filter as the facet value ordering of Algolia says: pinned values, hidden values and the sort of the remaining values by count or by name. ([@Giovanni-Schroevers](https://github.com/Giovanni-Schroevers))
+
+- [#2707](https://github.com/graphcommerce-org/graphcommerce/pull/2707) [`abcfce1`](https://github.com/graphcommerce-org/graphcommerce/commit/abcfce130beaf5544a6ceec794fdeb99e4b3e3ba) - **Breaking change:** configuration fields are server-only, unless their definition in `Config.graphqls` has `@public`. In the browser, `@graphcommerce/next-config/config` resolves to a file with only the `@public` fields, so secrets such as `previewSecret` and `hygraphSecret` stay out of the client JavaScript and its source maps. Turbopack stops the build on a browser import of a server-only field. See [docs/upgrading/graphcommerce-10-to-11.md](docs/upgrading/graphcommerce-10-to-11.md). ([@paales](https://github.com/paales))
+
 ## 11.0.0-canary.88
 
 ## 11.0.0-canary.87

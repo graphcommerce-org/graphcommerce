@@ -1,5 +1,7 @@
 # @graphcommerce/algolia-recommend
 
+## 11.0.0
+
 ## 11.0.0-canary.88
 
 ## 11.0.0-canary.87

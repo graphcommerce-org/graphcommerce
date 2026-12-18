@@ -1,5 +1,31 @@
 # Change Log
 
+## 11.0.0
+
+### Minor Changes
+
+- [#2699](https://github.com/graphcommerce-org/graphcommerce/pull/2699) [`f28586b`](https://github.com/graphcommerce-org/graphcommerce/commit/f28586b061f48cce3f3a70f7ec2c57f13868f8e1) - The packages export the modules that shops import from the package root: the types of `RichText`, `GetAddressesDocument`, `isSameAddress`, `isCartAddressACustomerAddress`, `AvailableShippingMethodFragment`, `AccountAddressFragment`, `CreateCustomerAddressDocument`, `UpdateCustomerAddressDocument`, `ValidatedPasswordElement`, `useCustomizableOptionPrice`, `UseAddProductsToCartActionFragment`, `useProductFiltersProSearchInput`, `useSearchPageAndParam`, `AddWishlistItemToCartProps` and `safeJsonLdReplacer`. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2759](https://github.com/graphcommerce-org/graphcommerce/pull/2759) [`d1fc266`](https://github.com/graphcommerce-org/graphcommerce/commit/d1fc2663aefed92bca5d3966588c2de98071ffd4) - `Asset` accepts `videoProps` to set the attributes of a video, such as `controls`, `poster` or `loop`. They override the default attributes. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+### Patch Changes
+
+- [#2759](https://github.com/graphcommerce-org/graphcommerce/pull/2759) [`5789acb`](https://github.com/graphcommerce-org/graphcommerce/commit/5789acb4c07ca094d2b4635338984783d29133e0) - Fix broken SVG images from Hygraph. `Asset` sent SVG files to the Next.js image optimizer, which refuses them. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2759](https://github.com/graphcommerce-org/graphcommerce/pull/2759) [`93d9d2c`](https://github.com/graphcommerce-org/graphcommerce/commit/93d9d2cfc14e9fb300b21020dc26ee24b10f33d8) - Fix missing SVG images from Hygraph that have no width and height. `Asset` only rendered an image when Hygraph returned both. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2759](https://github.com/graphcommerce-org/graphcommerce/pull/2759) [`a27d867`](https://github.com/graphcommerce-org/graphcommerce/commit/a27d867afbaf397e2219f1d07fb248600a49d9a9) - Fix Hygraph videos that start from the beginning each time `Asset` renders again. `Asset` created a new video component on each render. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2750](https://github.com/graphcommerce-org/graphcommerce/pull/2750) [`72be92e`](https://github.com/graphcommerce-org/graphcommerce/commit/72be92e128260f69e5395619e24be0b82daaffd6) - `RichText` renders the `superscript` and `subscript` marks of Hygraph as `sup` and `sub`. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2750](https://github.com/graphcommerce-org/graphcommerce/pull/2750) [`fc6375e`](https://github.com/graphcommerce-org/graphcommerce/commit/fc6375ecff0f2384ed0c7ba96d2bf458254edb93) - Fix underlined text of a Hygraph rich text field showing as plain text: `RichText` reads the `underline` mark that Hygraph sends. If your project sets `underlined` in `renderers` or `sxRenderer`, rename the key to `underline`. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2740](https://github.com/graphcommerce-org/graphcommerce/pull/2740) [`4f1b6ea`](https://github.com/graphcommerce-org/graphcommerce/commit/4f1b6ea995b43e7d0ead95f9151226ec1134f575) - Add missing exports. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2707](https://github.com/graphcommerce-org/graphcommerce/pull/2707) [`abcfce1`](https://github.com/graphcommerce-org/graphcommerce/commit/abcfce130beaf5544a6ceec794fdeb99e4b3e3ba) - **Breaking change:** configuration fields are server-only, unless their definition in `Config.graphqls` has `@public`. In the browser, `@graphcommerce/next-config/config` resolves to a file with only the `@public` fields, so secrets such as `previewSecret` and `hygraphSecret` stay out of the client JavaScript and its source maps. Turbopack stops the build on a browser import of a server-only field. See [docs/upgrading/graphcommerce-10-to-11.md](docs/upgrading/graphcommerce-10-to-11.md). ([@paales](https://github.com/paales))
+
+- [#2722](https://github.com/graphcommerce-org/graphcommerce/pull/2722) [`218478d`](https://github.com/graphcommerce-org/graphcommerce/commit/218478df4ebd9a8e5b89ff24cc2f45c2a0369d4a) - `RichText` renders all marks of a text together: a text that is bold, italic and underlined gets all three styles. Before, only one mark was rendered. ([@DivaniNL](https://github.com/DivaniNL))
+
 ## 11.0.0-canary.88
 
 ## 11.0.0-canary.87
