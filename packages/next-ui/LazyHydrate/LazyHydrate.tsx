@@ -5,6 +5,7 @@ import { cancelIdleCallback, requestIdleCallback } from 'next/dist/client/reques
 import type { CSSProperties } from 'react'
 import type React from 'react'
 import { startTransition, useRef, useState } from 'react'
+import { extendableComponent } from '../Styles/extendableComponent'
 
 export type LazyHydrateProps = BoxProps<'div'> & {
   /**
@@ -39,12 +40,15 @@ export type LazyHydrateProps = BoxProps<'div'> & {
 // React sets innerHTML again when this object changes, which removes the server-rendered HTML
 const keepServerHtml = { __html: '' }
 
+const { classes } = extendableComponent('LazyHydrate', ['root'])
+
 /**
  * LazyHydrate can defer the hydration of a component until it becomes visible. OR manually by using
  * the hydrated prop. This can be a way to improve the TBT of a page.
  */
 export function LazyHydrate(props: LazyHydrateProps) {
-  const { hydrated, children, height, ...elementProps } = props
+  const { hydrated, children, height, className, ...rest } = props
+  const elementProps = { ...rest, className: `${classes.root} ${className ?? ''}` }
   const rootRef = useRef<HTMLDivElement>(null)
 
   const [isHydrated, setIsHydrated] = useState(hydrated || false)
