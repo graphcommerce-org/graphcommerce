@@ -14,7 +14,7 @@ import {
 import type { ChangeEvent } from 'react'
 import type { BaseControllerProps } from './types'
 
-type OptionBase = { id: string | number; label: string | number }
+type OptionBase = { id: string | number; label: string | number; disabled?: boolean }
 
 type AdditionalProps<TOption extends OptionBase = OptionBase> = {
   options: TOption[]
@@ -22,7 +22,7 @@ type AdditionalProps<TOption extends OptionBase = OptionBase> = {
   required?: boolean
   label?: string
   labelKey?: keyof TOption
-  valueKey?: keyof TOption
+  valueKey?: Exclude<keyof TOption, 'disabled'>
   onChange?: (value: string | number) => void
   disabled?: boolean
   row?: boolean
@@ -113,7 +113,7 @@ function RadioButtonGroupBase(props: RadioButtonGroupProps): React.ReactNode {
             <FormControlLabel
               control={
                 <Radio
-                  disabled={disabled}
+                  disabled={disabled || option.disabled}
                   sx={sxx(
                     invalid
                       ? {

@@ -12,7 +12,8 @@ import type React from 'react'
 export type EmptyCartProps = {
   children?: React.ReactNode
   sx?: SxProps<Theme>
-} & Pick<FullPageMessageProps, 'button' | 'disableMargin'>
+} & Pick<FullPageMessageProps, 'button' | 'disableMargin'> &
+  Partial<Pick<FullPageMessageProps, 'title'>>
 
 export function EmptyCart(props: EmptyCartProps) {
   const { children, button, ...rest } = props

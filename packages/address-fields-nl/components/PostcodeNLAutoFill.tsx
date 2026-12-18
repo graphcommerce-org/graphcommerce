@@ -35,11 +35,11 @@ export function PostcodeNLAutoFill<
 
     const { street, city } = result.data?.postcodeNL ?? {}
     if (street && city) {
-      setValue(name.street, street as PathValue<TFieldValues, TName>)
-      setValue(name.city, city as PathValue<TFieldValues, TName>)
+      setValue(name.street, street as PathValue<TFieldValues, TName>, { shouldValidate: true })
+      setValue(name.city, city as PathValue<TFieldValues, TName>, { shouldValidate: true })
     } else {
-      setValue(name.street, '' as PathValue<TFieldValues, TName>)
-      setValue(name.city, '' as PathValue<TFieldValues, TName>)
+      setValue(name.street, '' as PathValue<TFieldValues, TName>, { shouldValidate: true })
+      setValue(name.city, '' as PathValue<TFieldValues, TName>, { shouldValidate: true })
     }
   })
 

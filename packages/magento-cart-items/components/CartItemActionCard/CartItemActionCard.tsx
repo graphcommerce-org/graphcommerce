@@ -6,6 +6,7 @@ import type { ActionCardProps } from '@graphcommerce/next-ui'
 import {
   ActionCard,
   actionCardImageSizes,
+  extendableComponent,
   filterNonNullableKeys,
   sxx,
 } from '@graphcommerce/next-ui'
@@ -20,6 +21,8 @@ export type CartItemActionCardProps = {
   readOnly?: boolean
   priceModifiers?: PriceModifier[]
 } & Omit<ActionCardProps, 'value' | 'image' | 'title'>
+
+const { classes } = extendableComponent('CartItemActionCard', ['error'] as const)
 
 export function CartItemActionCard(props: CartItemActionCardProps) {
   const {
@@ -50,7 +53,8 @@ export function CartItemActionCard(props: CartItemActionCardProps) {
   const hasOptions = !(
     (cartItem.__typename === 'SimpleCartItem' || cartItem.__typename === 'VirtualCartItem') &&
     // The success page renders the cart from the cache, which can hold the item without its options.
-    !cartItem.customizable_options?.length
+    !cartItem.customizable_options?.length &&
+    !('options' in cartItem.product && cartItem.product.options?.length)
   )
 
   return (
@@ -184,7 +188,11 @@ export function CartItemActionCard(props: CartItemActionCardProps) {
           {rest.secondaryAction}
 
           {filterNonNullableKeys(errors).map((error) => (
-            <Box sx={{ color: 'error.main', typography: 'body2' }} key={error.message}>
+            <Box
+              className={classes.error}
+              sx={{ color: 'error.main', typography: 'body2' }}
+              key={error.message}
+            >
               {error.message}
             </Box>
           ))}

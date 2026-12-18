@@ -64,6 +64,7 @@ export const multisafepay: Record<string, PaymentModule> = {
   multisafepay_alipayplus: mspModule,
   // multisafepay_directbanktransfer: mspModule,
   multisafepay_banktransfer: mspModule,
+  multisafepay_billink: mspModule,
   multisafepay_santander: mspModule,
   multisafepay_cbc: mspModule,
   // multisafepay_directdebit: mspModule,

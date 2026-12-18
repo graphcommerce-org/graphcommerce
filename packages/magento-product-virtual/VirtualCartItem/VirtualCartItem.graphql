@@ -2,4 +2,11 @@ fragment VirtualCartItem on VirtualCartItem @inject(into: ["CartItem"]) {
   customizable_options {
     ...SelectedCustomizableOption
   }
+  product {
+    ... on CustomizableProductInterface {
+      options {
+        uid
+      }
+    }
+  }
 }

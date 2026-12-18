@@ -110,6 +110,7 @@ export function CartTotals(props: CartTotalsProps) {
 
         return (
           <Box
+            className={`${classes.costsRow} ${classes.costsDiscountSub}`}
             key={discount?.label}
             sx={{
               display: 'flex',

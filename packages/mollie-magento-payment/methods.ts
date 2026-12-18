@@ -1,5 +1,5 @@
 import type { PaymentModule } from '@graphcommerce/magento-cart-payment-method'
-import { PaymentMethodOptionsNoop } from '@graphcommerce/magento-cart-payment-method'
+import { PaymentMethodOptionsNoop } from '@graphcommerce/magento-cart-payment-method/PaymentMethodOptionsNoop/PaymentMethodOptionsNoop'
 import { MollieActionCard } from './components/MollieActionCard/MollieActionCard'
 import { MolliePaymentHandler } from './components/MolliePaymentHandler/MolliePaymentHandler'
 import { MolliePlaceOrder } from './components/MolliePlaceOrder/MolliePlaceOrder'
@@ -24,9 +24,11 @@ export const molliepayments: Record<string, PaymentModule> = {
   mollie_methods_eps: mollieModule,
   mollie_methods_giftcard: mollieModule,
   mollie_methods_giropay: mollieModule,
+  mollie_methods_googlepay: mollieModule,
   mollie_methods_ideal: mollieModule,
   mollie_methods_in3: mollieModule,
   mollie_methods_kbc: mollieModule,
+  mollie_methods_klarna: mollieModule,
   mollie_methods_klarnapaylater: mollieModule,
   mollie_methods_klarnapaynow: mollieModule,
   mollie_methods_klarnasliceit: mollieModule,
