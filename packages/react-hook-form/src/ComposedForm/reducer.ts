@@ -86,6 +86,12 @@ export const composedFormReducer: ComposedFormReducer = (state, action) => {
           isSubmitSuccessful: action.isSubmitSuccessful,
         },
       }
+    case 'RESET':
+      return {
+        ...state,
+        isCompleting: false,
+        buttonState: { isSubmitting: false, isSubmitted: false, isSubmitSuccessful: false },
+      }
     case 'FORMSTATE':
       return updateFormStateIfNecessary(state)
   }

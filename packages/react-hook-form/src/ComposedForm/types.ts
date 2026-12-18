@@ -72,6 +72,7 @@ export type FormStateAction = { type: 'FORMSTATE' }
 export type SubmitAction = { type: 'SUBMIT' }
 export type SubmittingAction = { type: 'SUBMITTING' }
 export type SubmittedAction = { type: 'SUBMITTED'; isSubmitSuccessful: boolean }
+export type ResetAction = { type: 'RESET' }
 
 export type Actions =
   | AssignAction
@@ -81,6 +82,7 @@ export type Actions =
   | SubmitAction
   | SubmittingAction
   | SubmittedAction
+  | ResetAction
 
 export type ComposedFormReducer = React.Reducer<ComposedFormState, Actions>
 

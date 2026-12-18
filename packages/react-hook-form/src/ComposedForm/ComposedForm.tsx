@@ -1,5 +1,5 @@
 import type React from 'react'
-import { useMemo, useReducer } from 'react'
+import { useEffect, useMemo, useReducer } from 'react'
 import { composedFormContext } from './context'
 import { composedFormReducer } from './reducer'
 
@@ -24,6 +24,15 @@ export function ComposedForm(props: ComposedFormProps) {
     },
     submitted: false,
   })
+
+  // The bfcache restores a page with a loading button after a redirect to a payment provider
+  useEffect(() => {
+    const pageshow = (e: PageTransitionEvent) => {
+      if (e.persisted) dispatch({ type: 'RESET' })
+    }
+    window.addEventListener('pageshow', pageshow)
+    return () => window.removeEventListener('pageshow', pageshow)
+  }, [])
 
   return (
     <composedFormContext.Provider value={useMemo(() => [state, dispatch], [state])}>
