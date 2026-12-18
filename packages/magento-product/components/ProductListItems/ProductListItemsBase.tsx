@@ -1,3 +1,4 @@
+import type { LazyHydrateProps } from '@graphcommerce/next-ui'
 import {
   extendableComponent,
   LazyHydrate,
@@ -46,6 +47,12 @@ export type ProductItemsGridProps = ProductListItemsFragment & {
   containerRef?: React.Ref<HTMLDivElement>
   children?: React.ReactNode
   maxWidth?: string
+  /**
+   * Height of a product until it hydrates. Set it to the height of a rendered product.
+   *
+   * @default responsiveVal(250, 500)
+   */
+  itemHeight?: LazyHydrateProps['height']
 } & Pick<ProductListItemProps, 'onClick' | 'titleComponent'> &
   ComponentState
 
@@ -67,6 +74,7 @@ export function ProductListItemsBase(props: ProductItemsGridProps) {
     columns,
     children,
     maxWidth: maxWidthProp,
+    itemHeight = responsiveVal(250, 500),
   } = props
 
   const theme = useTheme()
@@ -116,7 +124,7 @@ export function ProductListItemsBase(props: ProductItemsGridProps) {
             <LazyHydrate
               key={item.uid ?? ''}
               hydrated={loadingEager > idx ? true : undefined}
-              height={responsiveVal(250, 500)}
+              height={itemHeight}
             >
               <RenderType
                 renderer={renderers}
