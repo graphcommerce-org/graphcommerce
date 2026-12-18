@@ -125,7 +125,8 @@ export function useProductList<
         category,
       )
 
-      const shallowNow = hasUserFilterActive(params) === hasUserFilterActive(vars)
+      const shallowNow =
+        params?.url === formValues.url && hasUserFilterActive(params) === hasUserFilterActive(vars)
 
       await prefetchProductList(
         vars,
