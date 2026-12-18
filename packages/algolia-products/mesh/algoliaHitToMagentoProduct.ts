@@ -46,11 +46,17 @@ function mapPriceRange(
   const itemPrice = price?.[key] ?? price?.[storeConfig.default_display_currency_code]
   const currency = (price?.[key] ? key : storeConfig.default_display_currency_code) as CurrencyEnum
 
-  const maxRegular = itemPrice?.default_max ?? 0
-  const maxFinal = itemPrice?.[`group_${customerGroup}_max`] ?? itemPrice?.default_max ?? 0
+  const defaultPrice = itemPrice?.default ?? 0
 
-  const minRegular = itemPrice?.default_max ?? 0
-  const minFinal = itemPrice?.[`group_${customerGroup}`] ?? itemPrice?.default
+  const maxRegular = itemPrice?.default_max ?? defaultPrice
+  const maxFinal =
+    itemPrice?.[`group_${customerGroup}_max`] ??
+    itemPrice?.default_max ??
+    itemPrice?.[`group_${customerGroup}`] ??
+    defaultPrice
+
+  const minRegular = defaultPrice
+  const minFinal = itemPrice?.[`group_${customerGroup}`] ?? defaultPrice
 
   return {
     maximum_price: {
@@ -64,7 +70,9 @@ function mapPriceRange(
       },
       discount: {
         percent_off:
-          maxRegular !== maxFinal && maxRegular > 0 ? 1 - (maxFinal / maxRegular) * 100 : 0,
+          maxRegular !== maxFinal && maxRegular > 0
+            ? ((maxRegular - maxFinal) / maxRegular) * 100
+            : 0,
         amount_off: maxRegular - maxFinal,
       },
       // fixed_product_taxes
@@ -80,7 +88,9 @@ function mapPriceRange(
       },
       discount: {
         percent_off:
-          minRegular !== minFinal && minRegular > 0 ? 1 - (minFinal / minRegular) * 100 : 0,
+          minRegular !== minFinal && minRegular > 0
+            ? ((minRegular - minFinal) / minRegular) * 100
+            : 0,
         amount_off: minRegular - minFinal,
       },
       // fixed_product_taxes
