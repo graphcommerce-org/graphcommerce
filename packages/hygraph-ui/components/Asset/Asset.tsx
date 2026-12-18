@@ -22,7 +22,7 @@ export type AssetProps = {
 } & Omit<ImageProps, 'src' | 'width' | 'height' | 'alt' | 'sx'>
 
 export const Asset = memo<AssetProps>((props) => {
-  const { asset, sx = [], unoptimized = false, ...imgProps } = props
+  const { asset, sx = [], unoptimized, ...imgProps } = props
 
   if (isImage(asset)) {
     const { url, height, mimeType, size, width, alt, ...assetProps } = asset
@@ -34,7 +34,7 @@ export const Asset = memo<AssetProps>((props) => {
         alt={alt ?? undefined}
         {...imgProps}
         {...assetProps}
-        unoptimized={typeof unoptimized === 'boolean' ? unoptimized : mimeType === 'image/svg+xml'}
+        unoptimized={unoptimized ?? mimeType === 'image/svg+xml'}
         sx={sx}
       />
     )
