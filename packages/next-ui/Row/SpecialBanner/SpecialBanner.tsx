@@ -1,11 +1,11 @@
-import type { ContainerProps } from '@mui/material'
 import { Box, Typography } from '@mui/material'
+import type { ContainerSizingProps } from '../../Container/Container'
 import { extendableComponent } from '../../Styles'
 import { breakpointVal } from '../../Styles/breakpointVal'
 import { responsiveVal } from '../../Styles/responsiveVal'
 import { Row } from '../Row'
 
-export type SpecialBannerProps = ContainerProps & {
+export type SpecialBannerProps = ContainerSizingProps & {
   asset?: React.ReactNode
   pageLinks?: React.ReactNode
   topic: React.ReactNode

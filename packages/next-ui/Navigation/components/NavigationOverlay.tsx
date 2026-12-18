@@ -85,12 +85,15 @@ export const NavigationOverlay = React.memo((props: NavigationOverlayProps) => {
 
   useEffect(() => {
     animating.set(true)
+    // onLayoutAnimationComplete only resets animating when the layout changes
+    const timeout = setTimeout(() => animating.set(false), animationDuration * 1000)
 
     if (activeAndNotClosing) {
       // A scrolling focus() puts the overlay in its open position before OverlayBase animates it
       a11yFocusRef.current?.focus({ preventScroll: true })
     }
-  }, [activeAndNotClosing, animating])
+    return () => clearTimeout(timeout)
+  }, [activeAndNotClosing, animating, animationDuration])
 
   const afterClose = useEventCallback(() => {
     if (!closing.get()) return

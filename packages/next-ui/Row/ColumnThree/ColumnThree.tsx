@@ -1,7 +1,7 @@
 import { sxx } from '@graphcommerce/next-ui'
-import type { ContainerProps } from '@mui/material'
 import { Box } from '@mui/material'
 import type React from 'react'
+import type { ContainerSizingProps } from '../../Container/Container'
 import { extendableComponent } from '../../Styles'
 import { Row } from '../Row'
 
@@ -9,7 +9,7 @@ const compName = 'ColumnThree'
 const parts = ['root', 'colOne', 'colTwo', 'colThree'] as const
 const { classes } = extendableComponent(compName, parts)
 
-export type ColumnThreeProps = Omit<ContainerProps, 'children'> & {
+export type ColumnThreeProps = Omit<ContainerSizingProps, 'children'> & {
   colOneContent: React.ReactNode
   colTwoContent: React.ReactNode
   colThreeContent: React.ReactNode

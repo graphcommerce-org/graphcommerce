@@ -1,11 +1,11 @@
 import { sxx } from '@graphcommerce/next-ui'
-import type { SxProps, Theme } from '@mui/material'
+import type { ContainerProps, SxProps, Theme } from '@mui/material'
 import { Container } from '@mui/material'
 import type React from 'react'
 import { extendableComponent } from '../Styles'
 import { useFabSize } from '../Theme'
 
-export type StickyBelowHeaderProps = {
+export type StickyBelowHeaderProps = ContainerProps & {
   children: React.ReactNode
   sx?: SxProps<Theme>
 }

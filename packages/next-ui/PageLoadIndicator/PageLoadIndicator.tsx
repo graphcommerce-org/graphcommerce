@@ -1,14 +1,14 @@
 import type { LinearProgressProps } from '@mui/material'
-import { LinearProgress } from '@mui/material'
 import { m, motionValue, useTransform } from 'motion/react'
 import { useRouter } from 'next/router'
 import { forwardRef, useEffect, useState } from 'react'
+import { OptimizedLinearProgress } from './OptimizedLinearProgress'
 
 export const showPageLoadIndicator = motionValue(false)
 
 const MLinearProgress = m.create(
   forwardRef((props: Omit<LinearProgressProps, 'style'>, ref: LinearProgressProps['ref']) => (
-    <LinearProgress ref={ref} {...props} />
+    <OptimizedLinearProgress ref={ref} {...props} />
   )),
 )
 
@@ -35,11 +35,12 @@ export function PageLoadIndicator() {
   }, [events])
 
   const opacity = useTransform(() => (showPageLoadIndicator.get() || loading ? 1 : 0))
+  const display = useTransform(() => (showPageLoadIndicator.get() || loading ? 'block' : 'none'))
 
   return (
     <MLinearProgress
       aria-hidden='true'
-      style={{ opacity }}
+      style={{ opacity, display }}
       sx={{
         position: 'fixed',
         width: '100%',
@@ -47,7 +48,8 @@ export function PageLoadIndicator() {
         height: 3,
         marginBottom: '-3px',
         zIndex: 'tooltip',
-        transition: 'opacity 0.3s',
+        transition: 'opacity 0.3s, display 0.3s',
+        transitionBehavior: 'allow-discrete',
       }}
     />
   )

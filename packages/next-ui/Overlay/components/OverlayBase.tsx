@@ -307,8 +307,6 @@ export function OverlayBase(incomingProps: LayoutOverlayBaseProps) {
 
     if (!scroller || !isPresent || position.get() === OverlayPosition.OPENED) return
 
-    if (variant() === 'right') document.body.style.overflow = 'hidden'
-
     if (direction === 0 || disableAnimation) {
       disableSnap()
       scroller.scrollTop = positions.open.y.get()
@@ -338,7 +336,6 @@ export function OverlayBase(incomingProps: LayoutOverlayBaseProps) {
     scroll.y,
     scrollTo,
     scrollerRef,
-    variant,
   ])
 
   // When the overlay is closed by navigating away, we're closing the overlay.
@@ -348,7 +345,6 @@ export function OverlayBase(incomingProps: LayoutOverlayBaseProps) {
 
     const doAfter = () => {
       safeToRemove?.()
-      document.body.style.overflow = ''
     }
 
     if (disableAnimation) doAfter()

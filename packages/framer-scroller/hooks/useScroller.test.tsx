@@ -39,3 +39,32 @@ it('calls the onMouseDown of its props', () => {
 
   expect(onMouseDown).toHaveBeenCalledTimes(1)
 })
+
+it('prevents a mousedown, except on a form field', () => {
+  const container = document.createElement('div')
+  document.body.appendChild(container)
+  const root = createRoot(container)
+
+  act(() =>
+    root.render(
+      <ScrollerProvider>
+        <Scroller>
+          <div className='item' />
+          <select />
+          <div className='MuiInputBase-root'>
+            <span />
+          </div>
+        </Scroller>
+      </ScrollerProvider>,
+    ),
+  )
+  const prevented = ['.item', 'select', '.MuiInputBase-root > span'].map((selector) => {
+    const event = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+    container.querySelector(selector)?.dispatchEvent(event)
+    return event.defaultPrevented
+  })
+  act(() => root.unmount())
+  container.remove()
+
+  expect(prevented).toEqual([true, false, false])
+})

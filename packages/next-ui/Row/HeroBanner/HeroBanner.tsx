@@ -1,10 +1,11 @@
-import type { ContainerProps, SxProps, Theme } from '@mui/material'
+import type { SxProps, Theme } from '@mui/material'
 import { Box } from '@mui/material'
 import type React from 'react'
+import type { ContainerSizingProps } from '../../Container/Container'
 import { extendableComponent, responsiveVal } from '../../Styles'
 import { Row } from '../Row'
 
-export type HeroBannerProps = ContainerProps & {
+export type HeroBannerProps = ContainerSizingProps & {
   pageLinks: React.ReactNode
   /**
    * Rendered full-bleed behind the copy. Takes a node rather than a source, so

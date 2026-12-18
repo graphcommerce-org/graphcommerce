@@ -60,7 +60,7 @@ export const Logo = forwardRef<HTMLAnchorElement, LogoProps>((props, ref) => {
     />
   )
 
-  const shouldRedirect = router.asPath.split('?')[0] !== href
+  const shouldRedirect = router.asPath.split(/[?#]/)[0] !== href
 
   return (
     <Box

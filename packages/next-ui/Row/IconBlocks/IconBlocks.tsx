@@ -1,4 +1,3 @@
-import { sxx } from '@graphcommerce/next-ui'
 import type { SxProps, Theme } from '@mui/material'
 import { Box } from '@mui/material'
 import type React from 'react'
@@ -20,7 +19,7 @@ export function IconBlocks(props: IconBlocksProps) {
   const { title, children, sx = [], ...rest } = props
 
   return (
-    <Row maxWidth='md' className={classes.container} sx={sxx({ maxWidth: 820 }, sx)} {...rest}>
+    <Row maxWidth='820px' className={classes.container} sx={sx} {...rest}>
       <Box className={classes.wrapper} sx={(theme) => ({ paddingTop: `${theme.spacings.lg}` })}>
         <Box
           className={classes.title}

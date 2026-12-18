@@ -1,10 +1,10 @@
-import type { ContainerProps } from '@mui/material'
 import { Box } from '@mui/material'
+import type { ContainerSizingProps } from '../../Container/Container'
 import { extendableComponent } from '../../Styles'
 import { breakpointVal } from '../../Styles/breakpointVal'
 import { Row } from '../Row'
 
-export type ParagraphWithSidebarSlideProps = ContainerProps & {
+export type ParagraphWithSidebarSlideProps = ContainerSizingProps & {
   slidingItems: React.ReactNode
   background: React.ReactNode
   children: React.ReactNode

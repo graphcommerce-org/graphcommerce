@@ -53,7 +53,7 @@ function isValueSelected(
 
 export type HoistedActionCardProps = Pick<ActionCardProps, 'color' | 'variant' | 'size' | 'layout'>
 
-const parts = ['root'] as const
+const parts = ['root', 'showMore'] as const
 const name = 'ActionCardList'
 const { withState } = extendableComponent<HoistedActionCardProps, typeof name, typeof parts>(
   name,
@@ -167,6 +167,7 @@ export const ActionCardList = React.forwardRef<HTMLDivElement, ActionCardListPro
             color='primary'
             variant='text'
             onClick={() => setShow(!show)}
+            className={classes.showMore}
           >
             {!show ? <Trans>More options</Trans> : <Trans>Less options</Trans>}{' '}
             <IconSvg

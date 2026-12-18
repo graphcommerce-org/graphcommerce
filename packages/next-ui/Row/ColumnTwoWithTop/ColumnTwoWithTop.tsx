@@ -1,11 +1,11 @@
 import { sxx } from '@graphcommerce/next-ui'
-import type { ContainerProps } from '@mui/material'
 import { Box } from '@mui/material'
 import type React from 'react'
+import type { ContainerSizingProps } from '../../Container/Container'
 import { extendableComponent } from '../../Styles'
 import { Row } from '../Row'
 
-export type ColumnTwoWithTopProps = ContainerProps & {
+export type ColumnTwoWithTopProps = ContainerSizingProps & {
   top: React.ReactNode
   left: React.ReactNode
   right: React.ReactNode
