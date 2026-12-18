@@ -2,7 +2,7 @@
   "name": "@graphcommerce/magento-graphql",
   "homepage": "https://www.graphcommerce.org/",
   "repository": "github:graphcommerce-org/graphcommerce",
-  "version": "11.0.0-canary.87",
+  "version": "11.0.0-canary.88",
   "sideEffects": false,
   "main": "index.ts",
   "prettier": "@graphcommerce/prettier-config-pwa",
@@ -26,10 +26,10 @@
     "./mesh/customAttributeMetadataV2": "./mesh/customAttributeMetadataV2.ts"
   },
   "peerDependencies": {
-    "@graphcommerce/eslint-config-pwa": "^11.0.0-canary.87",
-    "@graphcommerce/graphql": "^11.0.0-canary.87",
-    "@graphcommerce/prettier-config-pwa": "^11.0.0-canary.87",
-    "@graphcommerce/typescript-config-pwa": "^11.0.0-canary.87",
+    "@graphcommerce/eslint-config-pwa": "^11.0.0-canary.88",
+    "@graphcommerce/graphql": "^11.0.0-canary.88",
+    "@graphcommerce/prettier-config-pwa": "^11.0.0-canary.88",
+    "@graphcommerce/typescript-config-pwa": "^11.0.0-canary.88",
     "graphql": "^16.0.0",
     "next": "*",
     "react": "^19.2.0",

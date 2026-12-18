@@ -1,5 +1,11 @@
 # Change Log
 
+## 11.0.0-canary.88
+
+### Patch Changes
+
+- [#2766](https://github.com/graphcommerce-org/graphcommerce/pull/2766) [`3112270`](https://github.com/graphcommerce-org/graphcommerce/commit/311227045179110ff54508f27a31d8fa4f07a092) - Fix proxy plugins that do not run on the home page of a locale (`/`, `/nl`). With i18n, Next puts a locale segment before each matcher, and only a `'/'` entry matches the locale roots. ([@bramvanderholst](https://github.com/bramvanderholst))
+
 ## 11.0.0-canary.87
 
 ## 11.0.0-canary.86
