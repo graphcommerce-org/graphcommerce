@@ -14,7 +14,7 @@ import { forwardRef } from 'react'
 import { SearchOverlayItem } from './SearchOverlayItem'
 import { useSearchOverlay } from './SearchOverlayProvider'
 
-type SearchOverlayCategoriesProps = {
+export type SearchOverlayCategoriesProps = {
   slotProps?: {
     link?: Omit<LinkProps, 'href'>
     breadcrumbs?: BreadcrumbsProps

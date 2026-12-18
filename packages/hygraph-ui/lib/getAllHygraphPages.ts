@@ -1,6 +1,5 @@
 import { cacheFirst } from '@graphcommerce/graphql'
 import type { ApolloClient } from '@apollo/client'
-import type { HygraphAllPagesQuery } from '../graphql'
 import { HygraphAllPagesDocument } from '../graphql'
 
 type Urls = { url: string }

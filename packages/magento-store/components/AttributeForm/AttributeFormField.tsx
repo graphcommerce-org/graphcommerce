@@ -15,7 +15,7 @@ export function AttributeFormField<
   TFieldValues extends FieldValues = FieldValues,
   Typename extends CustomAttributeMetadataTypename = CustomAttributeMetadataTypename,
 >(props: AttributeFormFieldProps<TFieldValues, Typename>) {
-  const { metadata, control, sx } = props
+  const { metadata } = props
 
   if (process.env.NODE_ENV === 'production') return null
 

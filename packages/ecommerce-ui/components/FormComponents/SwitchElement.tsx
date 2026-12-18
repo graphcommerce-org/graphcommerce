@@ -2,7 +2,7 @@ import type { FieldValues } from '@graphcommerce/react-hook-form'
 import { useController } from '@graphcommerce/react-hook-form'
 import type { FormControlLabelProps, SwitchProps } from '@mui/material'
 import { FormControlLabel, Switch } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import type { FieldElementProps } from './types'
 
 type AdditionalProps = Omit<FormControlLabelProps, 'control'>

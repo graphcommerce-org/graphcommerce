@@ -1,6 +1,5 @@
 import {
   breakpointVal,
-  DateTimeFormat,
   extendableComponent,
   filterNonNullableKeys,
   SectionContainer,

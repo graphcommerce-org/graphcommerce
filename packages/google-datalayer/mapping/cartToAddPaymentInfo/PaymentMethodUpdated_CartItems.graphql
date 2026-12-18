@@ -1,0 +1,4 @@
+# Cart_AddPaymentInfo adds the cart items to this response. The success page renders them from the cache.
+fragment PaymentMethodUpdated_CartItems on Cart @inject(into: ["PaymentMethodUpdated"]) {
+  ...CartItems
+}

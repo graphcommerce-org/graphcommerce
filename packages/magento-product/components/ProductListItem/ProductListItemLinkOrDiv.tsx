@@ -1,5 +1,5 @@
 import { breakpointVal, NextLink, sxx } from '@graphcommerce/next-ui'
-import type { BoxProps, ButtonBaseProps, SxProps, Theme } from '@mui/material'
+import type { BoxProps, ButtonBaseProps } from '@mui/material'
 import { Box, ButtonBase } from '@mui/material'
 import React from 'react'
 

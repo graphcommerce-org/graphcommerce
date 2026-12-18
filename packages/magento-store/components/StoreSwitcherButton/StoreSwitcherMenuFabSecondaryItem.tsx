@@ -18,7 +18,7 @@ export type StoreSwitcherMenuFabSecondaryItemProps = Omit<
 export function StoreSwitcherMenuFabSecondaryItem(props: StoreSwitcherMenuFabSecondaryItemProps) {
   const { sx, textProps, ...rest } = props
 
-  const { show, onClick } = useShowStoreSwitcherButton()
+  const { show } = useShowStoreSwitcherButton()
   if (!show) return null
 
   return (

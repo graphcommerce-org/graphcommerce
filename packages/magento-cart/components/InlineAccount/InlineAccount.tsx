@@ -9,7 +9,8 @@ import { Button, extendableComponent, FormRow, sxx } from '@graphcommerce/next-u
 import { Trans } from '@lingui/react/macro'
 import type { SxProps, Theme } from '@mui/material'
 import { Box, TextField, Typography } from '@mui/material'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 import { useCartQuery } from '../../hooks/useCartQuery'
 import { InlineAccountDocument } from './InlineAccount.gql'
 

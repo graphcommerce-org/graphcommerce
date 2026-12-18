@@ -12,15 +12,7 @@ export type InvoiceItemProps = Omit<ActionCardProps, 'value' | 'image' | 'title'
 
 export function InvoiceItem(props: InvoiceItemProps) {
   const { item, priceModifiers, size = 'responsive', ...rest } = props
-  const {
-    product_name,
-    product_sku,
-    quantity_invoiced,
-    product_sale_price,
-    discounts,
-    order_item,
-    id,
-  } = item
+  const { product_name, quantity_invoiced, product_sale_price, order_item, id } = item
 
   return (
     <ActionCard
@@ -66,6 +58,7 @@ export function InvoiceItem(props: InvoiceItemProps) {
           <Image
             layout='fill'
             src={order_item.product.thumbnail.url}
+            quality='product'
             alt={order_item?.product.thumbnail?.label ?? ''}
             sx={{
               width: actionCardImageSizes[size],

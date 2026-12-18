@@ -1,5 +1,4 @@
-import { TextFieldElement, useWatch } from '@graphcommerce/ecommerce-ui'
-import { Money } from '@graphcommerce/magento-store'
+import { TextFieldElement } from '@graphcommerce/ecommerce-ui'
 import { SectionHeader } from '@graphcommerce/next-ui'
 import { t } from '@lingui/core/macro'
 import { Box } from '@mui/material'

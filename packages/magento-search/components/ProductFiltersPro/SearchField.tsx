@@ -1,8 +1,9 @@
 import { iconSearch, IconSvg, showPageLoadIndicator, sxx } from '@graphcommerce/next-ui'
+import { t } from '@lingui/core/macro'
 import type { FabProps } from '@mui/material'
 import { Fab } from '@mui/material'
 import dynamic from 'next/dynamic'
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import type { ProductFiltersProSearchInputProps } from './ProductFiltersProSearchInput'
 import { useSearchPageAndParam } from './useSearchPageAndParam'
 
@@ -26,6 +27,7 @@ export function SearchField(props: SearchFieldProps) {
   }, [searchPage])
 
   const visible = incomingVisible || expanded || searchPage
+  const focus = useCallback((element: HTMLInputElement | null) => element?.focus(), [])
 
   return (
     <>
@@ -33,8 +35,7 @@ export function SearchField(props: SearchFieldProps) {
         <ProductFiltersProSearchInputLazy
           {...props}
           formControl={formControl}
-          inputRef={(element: HTMLInputElement) => element?.focus()}
-          // autoFocus
+          inputRef={expanded ? focus : undefined}
           buttonProps={{
             onClick: () => {
               setExpanded(false)
@@ -48,10 +49,10 @@ export function SearchField(props: SearchFieldProps) {
       <Fab
         onClick={() => {
           setExpanded(true)
-          // inputRef.current?.focus()
         }}
         color='inherit'
         size='large'
+        aria-label={t`Search`}
         {...fab}
         sx={sxx(
           visible ? { display: { xs: 'none' } } : { display: { xs: 'inline-flex' } },

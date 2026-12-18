@@ -9,7 +9,6 @@ import {
   cookie,
   filterNonNullableKeys,
   storefrontAll,
-  useCookie,
   useStorefrontConfig,
   type RequiredKeys,
 } from '@graphcommerce/next-ui'

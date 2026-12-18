@@ -1,9 +1,10 @@
 import { Asset, RichText } from '@graphcommerce/hygraph-ui'
-import { AddProductsToCartForm, ProductListItemsFragment } from '@graphcommerce/magento-product'
+import type { ProductListItemsFragment } from '@graphcommerce/magento-product'
+import { AddProductsToCartForm } from '@graphcommerce/magento-product'
 import { ParagraphWithSidebarSlide, RenderType } from '@graphcommerce/next-ui'
 import { useTheme } from '@mui/material'
 import { productListRenderer } from '../../../ProductListItems'
-import { RowProductFragment } from '../RowProduct.gql'
+import type { RowProductFragment } from '../RowProduct.gql'
 
 type BackstoryProps = RowProductFragment & ProductListItemsFragment
 

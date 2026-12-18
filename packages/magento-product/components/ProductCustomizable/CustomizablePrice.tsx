@@ -1,5 +1,5 @@
-import type { Control, FieldName, FieldPath } from '@graphcommerce/ecommerce-ui'
-import { useWatch, type FieldValues } from '@graphcommerce/ecommerce-ui'
+import type { FieldPath } from '@graphcommerce/ecommerce-ui'
+import { useWatch } from '@graphcommerce/ecommerce-ui'
 import type { PriceTypeEnum } from '@graphcommerce/graphql-mesh'
 import { Money, type MoneyFragment } from '@graphcommerce/magento-store'
 import { sxx } from '@graphcommerce/next-ui'

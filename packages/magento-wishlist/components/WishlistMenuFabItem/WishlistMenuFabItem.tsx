@@ -2,7 +2,7 @@ import { iconHeart, IconSvg, MenuFabSecondaryItem } from '@graphcommerce/next-ui
 import type { SxProps, Theme } from '@mui/material'
 import { Badge } from '@mui/material'
 import type { MouseEventHandler } from 'react'
-import React from 'react'
+import type React from 'react'
 import { useWishlistItems } from '../../hooks'
 
 export type WishlistMenuFabItemContentProps = {

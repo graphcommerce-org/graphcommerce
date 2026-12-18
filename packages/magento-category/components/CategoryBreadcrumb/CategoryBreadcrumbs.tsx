@@ -1,5 +1,5 @@
 import type { BreadcrumbsProps } from '@graphcommerce/next-ui'
-import { Breadcrumbs, BreadcrumbsJsonLd, jsonLdBreadcrumb, sxx } from '@graphcommerce/next-ui'
+import { Breadcrumbs, BreadcrumbsJsonLd, jsonLdBreadcrumb } from '@graphcommerce/next-ui'
 import { useRouter } from 'next/router'
 import type { BreadcrumbList } from 'schema-dts'
 import type { CategoryBreadcrumbFragment } from './CategoryBreadcrumb.gql'

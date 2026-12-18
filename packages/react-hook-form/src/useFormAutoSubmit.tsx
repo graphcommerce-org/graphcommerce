@@ -80,7 +80,7 @@ export function useFormAutoSubmit<
 
       try {
         await submit()
-      } catch (e) {
+      } catch {
         // We're not interested if the submission actually succeeds, that should be handled by the form itself.
       }
 
@@ -166,7 +166,7 @@ function useAutoSubmitBase<TFieldValues extends FieldValues = FieldValues>(
           oldValues.current = values
           resolve(null)
         }).then(() => submit())
-      } catch (e) {
+      } catch {
         // We're not interested if the submission actually succeeds, that should be handled by the form itself.
       }
     },

@@ -2,7 +2,7 @@ import { RichText } from '@graphcommerce/hygraph-ui'
 import { iconCheckmark, IconSvg, VariantUsps } from '@graphcommerce/next-ui'
 import { Box } from '@mui/material'
 
-import { RowLinksFragment } from '../RowLinks.gql'
+import type { RowLinksFragment } from '../RowLinks.gql'
 
 export function Usps(props: RowLinksFragment) {
   const { title, pageLinks } = props

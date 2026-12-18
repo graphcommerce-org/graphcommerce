@@ -15,7 +15,6 @@ import { useFormGqlMutation } from '@graphcommerce/react-hook-form'
 import { Trans } from '@lingui/react/macro'
 import type { SxProps, Theme } from '@mui/material'
 import { Alert, Box, Button, Typography } from '@mui/material'
-import { useRouter } from 'next/router'
 import { useEffect, useState } from 'react'
 import { CreateProductReviewDocument } from './CreateProductReview.gql'
 import { ProductReviewRatingsMetadataDocument } from './ProductReviewRatingsMetadata.gql'
@@ -40,7 +39,6 @@ const { classes } = extendableComponent(name, parts)
 
 export function CreateProductReviewForm(props: CreateProductReviewFormProps) {
   const { sku, nickname, sx = [] } = props
-  const router = useRouter()
   const [ratings, setRatings] = useState<ProductReviewRatingInput[]>([])
 
   const { data, loading } = useQuery(ProductReviewRatingsMetadataDocument)

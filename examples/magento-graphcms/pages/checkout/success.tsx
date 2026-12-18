@@ -1,4 +1,4 @@
-import { PageOptions } from '@graphcommerce/framer-next-pages'
+import type { PageOptions } from '@graphcommerce/framer-next-pages'
 import { cacheFirst } from '@graphcommerce/graphql'
 import {
   CartItemSummary,
@@ -8,9 +8,9 @@ import {
 } from '@graphcommerce/magento-cart'
 import { SignupNewsletter } from '@graphcommerce/magento-newsletter'
 import { PageMeta, StoreConfigDocument } from '@graphcommerce/magento-store'
+import type { GetStaticProps } from '@graphcommerce/next-ui'
 import {
   FullPageMessage,
-  GetStaticProps,
   iconParty,
   iconSadFace,
   LayoutHeader,
@@ -21,12 +21,8 @@ import { t } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import { Button, Box, Container, Typography, CircularProgress } from '@mui/material'
 import { useRouter } from 'next/router'
-import {
-  LayoutDocument,
-  LayoutMinimal,
-  LayoutNavigationProps,
-  LayoutMinimalProps,
-} from '../../components'
+import type { LayoutNavigationProps, LayoutMinimalProps } from '../../components'
+import { LayoutDocument, LayoutMinimal } from '../../components'
 import { graphqlSsrClient, graphqlSharedClient } from '../../lib/graphql/graphqlSsrClient'
 import { WaitForQueries } from '@graphcommerce/ecommerce-ui'
 
@@ -103,6 +99,7 @@ export default OrderSuccessPage
 export const getStaticProps: GetPageStaticProps = async (context) => {
   if (getCheckoutIsDisabled(context.locale)) return { notFound: true }
   const client = graphqlSharedClient(context)
+  const up = { href: '/', title: t`Home` }
   const staticClient = graphqlSsrClient(context)
   const conf = client.query({ query: StoreConfigDocument })
   const layout = staticClient.query({
@@ -112,7 +109,7 @@ export const getStaticProps: GetPageStaticProps = async (context) => {
   return {
     props: {
       ...(await layout).data,
-      up: { href: '/', title: t`Home` },
+      up,
       apolloState: await conf.then(() => client.cache.extract()),
     },
   }

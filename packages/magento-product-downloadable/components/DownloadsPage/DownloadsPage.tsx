@@ -2,7 +2,6 @@ import type { ApolloClient } from '@graphcommerce/graphql'
 import {
   getCustomerAccountIsDisabled,
   useCustomerQuery,
-  useCustomerSession,
   WaitForCustomer,
 } from '@graphcommerce/magento-customer'
 import { PageMeta, StoreConfigDocument } from '@graphcommerce/magento-store'
@@ -30,8 +29,6 @@ export function DownloadsPage() {
   })
 
   const downloads = filterNonNullableKeys(dashboard.data?.customerDownloadableProducts?.items)
-
-  const session = useCustomerSession()
 
   return (
     <>

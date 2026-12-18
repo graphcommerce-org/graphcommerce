@@ -1,5 +1,5 @@
 import type { ContainerProps } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { Row } from '../Row'
 
 export type QuoteProps = {

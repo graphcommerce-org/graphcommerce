@@ -1,8 +1,10 @@
+import { imageQuality } from '@graphcommerce/next-config/config'
 import { normalizePathTrailingSlash } from 'next/dist/client/normalize-trailing-slash'
 import type { ImageConfigComplete } from 'next/dist/shared/lib/image-config'
 import { imageConfigDefault } from 'next/dist/shared/lib/image-config'
 // eslint-disable-next-line @typescript-eslint/no-restricted-imports
 import type { ImageLoaderProps } from 'next/image'
+import type { ImageProps } from '../components/Image'
 
 export type DefaultImageLoaderProps = ImageLoaderProps & { root: string }
 
@@ -12,6 +14,10 @@ export type ImageLoaderPropsWithConfig = ImageLoaderProps & {
   config: Readonly<ImageConfig>
 }
 
+const imageConfig =
+  // eslint-disable-next-line no-underscore-dangle
+  (process.env.__NEXT_IMAGE_OPTS as unknown as ImageConfigComplete) || imageConfigDefault
+
 /** @public */
 export const {
   deviceSizes: configDeviceSizes,
@@ -19,8 +25,7 @@ export const {
   loader: configLoader,
   path: configPath,
   domains: configDomains,
-  // eslint-disable-next-line no-underscore-dangle
-} = (process.env.__NEXT_IMAGE_OPTS as unknown as ImageConfigComplete) || imageConfigDefault
+} = imageConfig
 
 function normalizeSrc(src: string): string {
   return src[0] === '/' ? src.slice(1) : src
@@ -129,4 +134,44 @@ export function customLoader({ src }: ImageLoaderProps): string {
     `Image with src "${src}" is missing "loader" prop.` +
       '\nRead more: https://nextjs.org/docs/messages/next-image-missing-loader',
   )
+}
+
+const urlLoaders = {
+  default: defaultLoader,
+  imgix: imgixLoader,
+  cloudinary: cloudinaryLoader,
+  akamai: akamaiLoader,
+}
+
+/**
+ * Build an optimized image URL outside of a React tree, for the places that need a bare URL string
+ * rather than an `<Image>` — `<video poster>`, a CSS `background-image`, an `og:image`.
+ *
+ * Routes through the configured loader exactly like `<Image>` does, so the bytes are served and
+ * cached by your own deployment rather than fetched from the origin host by every visitor. That
+ * matters when the origin meters bandwidth.
+ *
+ * `width` is snapped up to the nearest configured size: the optimizer rejects any width outside
+ * `imageSizes`/`deviceSizes` with a 400. Format is negotiated by the optimizer on the request's
+ * `Accept` header and can't be pinned here.
+ *
+ * Returns `src` untouched under a `custom` loader, which exists only as a per-`<Image>` prop and so
+ * can't be resolved from here.
+ */
+export function imageUrl(
+  src: string,
+  options: { width: number; quality?: ImageProps['quality'] },
+): string {
+  const { width, quality = 'content' } = options
+  if (configLoader === 'custom') return src
+
+  const allSizes = [...configImageSizes, ...configDeviceSizes].sort((a, b) => a - b)
+  const snapped = allSizes.find((size) => size >= width) ?? allSizes[allSizes.length - 1]
+
+  return (urlLoaders[configLoader] ?? defaultLoader)({
+    config: { ...imageConfig, allSizes },
+    src,
+    width: snapped,
+    quality: typeof quality === 'number' ? quality : imageQuality[quality],
+  })
 }

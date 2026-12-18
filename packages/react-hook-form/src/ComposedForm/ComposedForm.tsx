@@ -1,4 +1,5 @@
-import React, { useMemo, useReducer } from 'react'
+import type React from 'react'
+import { useMemo, useReducer } from 'react'
 import { composedFormContext } from './context'
 import { composedFormReducer } from './reducer'
 

@@ -7,8 +7,8 @@ import {
 } from '@graphcommerce/framer-scroller'
 import { sxx } from '@graphcommerce/next-ui'
 import { Box, styled, Typography } from '@mui/material'
-import { m } from 'framer-motion'
-import React, { useState } from 'react'
+import { m } from 'motion/react'
+import { useState } from 'react'
 
 const MotionDiv = styled(m.div)({})
 

@@ -1,6 +1,6 @@
 import { sxx } from '@graphcommerce/next-ui'
 import { Box } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { LayoutTitle } from '../../Layout'
 
 export type BlogTitleProps = Pick<React.ComponentProps<typeof Box>, 'sx' | 'children'>

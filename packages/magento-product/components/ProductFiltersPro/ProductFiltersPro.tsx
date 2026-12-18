@@ -9,10 +9,11 @@ import { useMatchMediaMotionValue, useMemoObject } from '@graphcommerce/next-ui'
 import type { Theme } from '@mui/material'
 // eslint-disable-next-line @typescript-eslint/no-restricted-imports
 import { useEventCallback, useMediaQuery, useTheme } from '@mui/material'
-import { m, useTransform } from 'framer-motion'
+import { m, useTransform } from 'motion/react'
 import { useRouter } from 'next/router'
 import type { BaseSyntheticEvent, MutableRefObject } from 'react'
-import React, { createContext, useContext, useEffect, useMemo, useRef } from 'react'
+import type React from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef } from 'react'
 import { productListLinkFromFilter } from '../../hooks/useProductListLink'
 import type { ProductListFiltersFragment } from '../ProductListFilters/ProductListFilters.gql'
 import type { ProductFilterParams, ProductListParams } from '../ProductListItems/filterTypes'
@@ -44,7 +45,8 @@ export type ProductFiltersProContext = DataProps & {
    * To get active form values use `useWatch`.
    */
   params: ProductFilterParams
-  submit: (e?: BaseSyntheticEvent<object, any, any> | undefined) => Promise<void>
+  submit: (e?: BaseSyntheticEvent<object, any, any> | undefined) => Promise<unknown>
+  handleSubmit: FilterFormProviderProps['handleSubmit']
 }
 
 const FilterFormContext = createContext<ProductFiltersProContext | null>(null)
@@ -120,6 +122,10 @@ export function ProductFiltersPro(props: FilterFormProviderProps) {
 
   const submit = useEventCallback(
     form.handleSubmit(async (formValues) => {
+      // The filter fields add empty filters to the form when they mount.
+      if (productListLinkFromFilter(formValues) === productListLinkFromFilter(defaultValues))
+        return false
+
       const path = productListLinkFromFilter({ ...formValues, currentPage: 1 })
       if (router.asPath === path) return false
 
@@ -141,13 +147,14 @@ export function ProductFiltersPro(props: FilterFormProviderProps) {
       form,
       params: defaultValues,
       submit,
+      handleSubmit,
       appliedAggregations,
       filterTypes,
       aggregations: aggregations ?? appliedAggregations,
     }
     globalFormContextRef.current = ctx
     return ctx
-  }, [form, defaultValues, submit, appliedAggregations, filterTypes, aggregations])
+  }, [form, defaultValues, submit, handleSubmit, appliedAggregations, filterTypes, aggregations])
 
   // When the component unmounts, we want to clear the global filter form
   useEffect(

@@ -22,7 +22,7 @@ export async function getFilterTypes(context: MeshContext): Promise<FilterTypes>
           .map((i) => [i.code, i.frontend_input])
           .filter(nonNullable),
       )
-    } catch (error) {
+    } catch {
       // Fallback to the old way
     }
   }

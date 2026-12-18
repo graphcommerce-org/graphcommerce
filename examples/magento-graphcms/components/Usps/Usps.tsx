@@ -1,6 +1,7 @@
 import { RichText, Asset } from '@graphcommerce/hygraph-ui'
-import { UspList, UspListItem, UspListProps } from '@graphcommerce/next-ui'
-import { UspsQueryFragment } from './UspsQueryFragment.gql'
+import type { UspListProps } from '@graphcommerce/next-ui'
+import { UspList, UspListItem } from '@graphcommerce/next-ui'
+import type { UspsQueryFragment } from './UspsQueryFragment.gql'
 
 export type ProductUspsProps = UspsQueryFragment & Pick<UspListProps, 'size'>
 

@@ -1,5 +1,4 @@
-import { ActionCardLayout, filterNonNullableKeys, nonNullable } from '@graphcommerce/next-ui'
-import { useMemo } from 'react'
+import { ActionCardLayout, filterNonNullableKeys } from '@graphcommerce/next-ui'
 import type { GroupedProductFragment } from '../graphql/fragments/GroupedProduct.gql'
 import { GroupedProductActionCard } from './GroupedProductActionCard'
 

@@ -53,7 +53,7 @@ export function PayPalPaymentHandler(props: PaymentHandlerProps) {
           // eslint-disable-next-line @typescript-eslint/no-floating-promises
           onSuccess(orderNumber)
         }
-      } catch (e) {
+      } catch {
         await unlock({ token: null, PayerID: null })
       }
     }

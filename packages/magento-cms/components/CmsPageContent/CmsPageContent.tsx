@@ -8,7 +8,7 @@ export type CmsPageContentProps = {
 }
 
 export function CmsPageContent(props: CmsPageContentProps) {
-  const { cmsPage, productListRenderer } = props
+  const { cmsPage } = props
   return (
     <Container maxWidth='md'>
       {/* eslint-disable-next-line react/no-danger */}

@@ -1,6 +1,6 @@
 import { BlogItemGrid } from '@graphcommerce/next-ui'
 import { BlogItem } from './BlogItem'
-import { BlogListQuery } from './BlogList.gql'
+import type { BlogListQuery } from './BlogList.gql'
 
 type BlogListProps = BlogListQuery
 

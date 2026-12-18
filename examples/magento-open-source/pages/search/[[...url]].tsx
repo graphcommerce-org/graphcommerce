@@ -17,8 +17,6 @@ import {
 } from '@graphcommerce/magento-product'
 import type { CategorySearchQuery } from '@graphcommerce/magento-search'
 import {
-  categoriesApplySearchDefaults,
-  CategorySearchDocument,
   productListApplySearchDefaults,
   searchDefaultsToProductListFilters,
   SearchField,
@@ -89,6 +87,7 @@ export const getServerSideProps: GetPageStaticProps = async (context) => {
   const search = searchShort.length >= 3 ? searchShort : ''
 
   const client = graphqlSharedClient(context)
+  const up = { href: '/', title: t`Home` }
   const conf = client.query({ query: StoreConfigDocument })
   const filterTypes = getFilterTypes(client, true)
 
@@ -137,7 +136,7 @@ export const getServerSideProps: GetPageStaticProps = async (context) => {
       ...(await layout)?.data,
       filterTypes: await filterTypes,
       params: productListParams,
-      up: { href: '/', title: t`Home` },
+      up,
       apolloState: await conf.then(() => client.cache.extract()),
     },
   }

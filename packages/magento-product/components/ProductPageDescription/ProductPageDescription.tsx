@@ -26,14 +26,7 @@ const parts = ['root', 'description'] as const
 const { classes } = extendableComponent(componentName, parts)
 
 export function ProductPageDescription(props: ProductPageDescriptionProps) {
-  const {
-    product,
-    right,
-    fontSize = 'subtitle1',
-    maxWidth = 'lg',
-    sx = [],
-    productListRenderer,
-  } = props
+  const { product, right, fontSize = 'subtitle1', maxWidth = 'lg', sx = [] } = props
 
   return (
     <LazyHydrate height={500}>

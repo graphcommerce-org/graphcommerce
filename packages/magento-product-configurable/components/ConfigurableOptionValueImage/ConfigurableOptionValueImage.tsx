@@ -1,8 +1,6 @@
 import type { ActionCardItemRenderProps } from '@graphcommerce/ecommerce-ui'
 import { Image } from '@graphcommerce/image'
 import { ActionCard, responsiveVal } from '@graphcommerce/next-ui'
-import { Trans } from '@lingui/react/macro'
-import { Button } from '@mui/material'
 import type { ConfigurableOptionValueImageFragment } from './ConfigurableOptionValueImage.gql'
 
 export type ConfigurableOptionValueImageProps =
@@ -34,6 +32,7 @@ export function ConfigurableOptionValueImage(props: ConfigurableOptionValueImage
   const image = swatch_data.thumbnail && (
     <Image
       src={swatch_data.thumbnail ?? ''}
+      quality='product'
       layout='fill'
       alt={swatch_data.value ?? ''}
       sizes={swatchSizes[size]}

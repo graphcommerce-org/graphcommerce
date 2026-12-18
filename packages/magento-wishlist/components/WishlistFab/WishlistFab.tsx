@@ -2,7 +2,7 @@ import { DesktopHeaderBadge, extendableComponent, iconHeart, IconSvg } from '@gr
 import { t } from '@lingui/core/macro'
 import type { BadgeProps, FabProps as FabPropsType, SxProps, Theme } from '@mui/material'
 import { Fab } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { useWishlistEnabled, useWishlistItems } from '../../hooks'
 
 export type WishlistFabContentProps = {

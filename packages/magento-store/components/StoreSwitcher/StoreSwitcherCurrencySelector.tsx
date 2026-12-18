@@ -1,6 +1,5 @@
 import type { ActionCardListFormProps } from '@graphcommerce/ecommerce-ui'
-import { ActionCardListForm, useWatch } from '@graphcommerce/ecommerce-ui'
-import { useIsomorphicLayoutEffect } from '@graphcommerce/framer-utils'
+import { ActionCardListForm } from '@graphcommerce/ecommerce-ui'
 import type { ActionCardProps } from '@graphcommerce/next-ui'
 import { ActionCard, CurrencySymbol, nonNullable, sxx } from '@graphcommerce/next-ui'
 import type { StoreSwitcherFormValues } from './useStoreSwitcher'

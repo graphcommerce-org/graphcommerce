@@ -101,7 +101,7 @@ export const defaultSxRenderer: SxRenderer = {
   link: {
     wordBreak: 'break-word',
   },
-  underlined: {
+  underline: {
     textDecoration: 'underline',
   },
   iframe: {},

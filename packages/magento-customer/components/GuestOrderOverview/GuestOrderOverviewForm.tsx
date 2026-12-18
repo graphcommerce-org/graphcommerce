@@ -31,16 +31,7 @@ export function GuestOrderOverviewForm() {
     },
   })
 
-  const {
-    control,
-    data: orderData,
-    required,
-    handleSubmit,
-    formState,
-    error,
-    reset,
-    getValues,
-  } = form
+  const { control, data: orderData, handleSubmit, formState, error, reset, getValues } = form
 
   useMemo(() => {
     if (Object.keys(getValues()).length > 0 && Object.keys(urlQuery).length === 0) reset()
@@ -66,10 +57,10 @@ export function GuestOrderOverviewForm() {
             <EmailElement control={control} name='input.email' required />
             <TextFieldElement
               control={control}
-              name='input.postcode'
+              name='input.lastname'
               required
-              label={<Trans>Postcode</Trans>}
-              autoComplete='postal_code'
+              label={<Trans>Last name</Trans>}
+              autoComplete='family-name'
             />
           </FormRow>
 

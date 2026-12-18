@@ -65,7 +65,7 @@ export function algoliaPricesToPricesAggregations(
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function assertAlgoliaFacets(facets: any): facets is AlgoliaFacets {
+function assertAlgoliaFacets(_facets: any): _facets is AlgoliaFacets {
   return true
 }
 

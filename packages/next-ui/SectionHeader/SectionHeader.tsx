@@ -1,7 +1,7 @@
 import { sxx } from '@graphcommerce/next-ui'
 import type { SxProps, Theme, TypographyProps } from '@mui/material'
 import { Box, Typography } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { extendableComponent } from '../Styles'
 
 const { classes, selectors } = extendableComponent('SectionHeader', [

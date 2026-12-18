@@ -3,7 +3,8 @@ import { i18n, type Messages } from '@lingui/core'
 import { t } from '@lingui/core/macro'
 import type { I18nProviderProps } from '@lingui/react'
 import { I18nProvider } from '@lingui/react'
-import React, { useMemo } from 'react'
+import type React from 'react'
+import { useMemo } from 'react'
 import type { MessageLoader, SyncMessageLoader } from '../types'
 
 export type LinguiProviderProps = Omit<I18nProviderProps, 'i18n'> & {

@@ -19,10 +19,7 @@ export type ContainerSizingProps = Omit<ContainerProps, 'maxWidth'> & OwnerProps
 
 const name = 'MuiContainer'
 const slots = ['root'] as const
-const { withState } = extendableComponent<OwnerProps, typeof name, typeof slots>(
-  'MuiContainer',
-  slots,
-)
+const { withState } = extendableComponent<OwnerProps, typeof name, typeof slots>(name, slots)
 
 /**
  * Calculate the padding and margin for a container.

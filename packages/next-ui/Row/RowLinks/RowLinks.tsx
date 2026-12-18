@@ -2,7 +2,7 @@ import type { ScrollerButtonProps } from '@graphcommerce/framer-scroller'
 import { Scroller, ScrollerButton, ScrollerProvider } from '@graphcommerce/framer-scroller'
 import type { ContainerProps, SxProps, Theme } from '@mui/material'
 import { Box, Typography } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { Container, useContainerSpacing } from '../../Container/Container'
 import { iconChevronLeft, iconChevronRight } from '../../icons'
 import { IconSvg } from '../../IconSvg'
@@ -77,6 +77,8 @@ export function RowLinks(props: RowLinksProps) {
                   md: 'end',
                 },
               },
+              // Inset, because the scroller overflow clips an outline outside the item
+              '& :focus-visible': { outline: 'revert', outlineOffset: '-1px' },
             })}
           >
             {inlineTitle && (

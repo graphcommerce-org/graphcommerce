@@ -1,5 +1,6 @@
-import { ProductSpecs, ProductSpecsFragment } from '@graphcommerce/magento-product'
-import { RowProductFragment } from '../RowProduct.gql'
+import type { ProductSpecsFragment } from '@graphcommerce/magento-product'
+import { ProductSpecs } from '@graphcommerce/magento-product'
+import type { RowProductFragment } from '../RowProduct.gql'
 
 type SpecsProps = RowProductFragment & ProductSpecsFragment
 

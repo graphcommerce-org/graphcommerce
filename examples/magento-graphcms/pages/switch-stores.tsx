@@ -1,4 +1,6 @@
-import { PageOptions, usePrevPageRouter } from '@graphcommerce/framer-next-pages'
+import type { PageOptions } from '@graphcommerce/framer-next-pages'
+import { usePrevPageRouter } from '@graphcommerce/framer-next-pages'
+import type { StoreSwitcherListQuery } from '@graphcommerce/magento-store'
 import {
   PageMeta,
   StoreConfigDocument,
@@ -8,13 +10,12 @@ import {
   StoreSwitcherGroupSelector,
   StoreSwitcherLinkOrButton,
   StoreSwitcherListDocument,
-  StoreSwitcherListQuery,
   StoreSwitcherStoreSelector,
   storeToLocale,
 } from '@graphcommerce/magento-store'
+import type { GetStaticProps } from '@graphcommerce/next-ui'
 import {
   FormActions,
-  GetStaticProps,
   iconLanguage,
   LayoutOverlayHeader,
   LayoutTitle,
@@ -23,7 +24,8 @@ import {
 import { t } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import { Container } from '@mui/material'
-import { LayoutDocument, LayoutOverlay, LayoutOverlayProps } from '../components'
+import type { LayoutOverlayProps } from '../components'
+import { LayoutDocument, LayoutOverlay } from '../components'
 import { graphqlSsrClient, graphqlSharedClient } from '../lib/graphql/graphqlSsrClient'
 import { useRouter } from 'next/router'
 import type { ParsedUrlQuery } from 'querystring'

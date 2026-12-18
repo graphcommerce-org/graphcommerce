@@ -1,13 +1,10 @@
-import { AddProductsToCartForm, RelatedProductsFragment } from '@graphcommerce/magento-product'
-import {
-  SidebarSlider,
-  RenderType,
-  responsiveVal,
-  SidebarSliderProps,
-} from '@graphcommerce/next-ui'
+import type { RelatedProductsFragment } from '@graphcommerce/magento-product'
+import { AddProductsToCartForm } from '@graphcommerce/magento-product'
+import type { SidebarSliderProps } from '@graphcommerce/next-ui'
+import { SidebarSlider, RenderType, responsiveVal } from '@graphcommerce/next-ui'
 import { Typography } from '@mui/material'
 import { productListRenderer } from '../../../ProductListItems/productListRenderer'
-import { RowProductFragment } from '../RowProduct.gql'
+import type { RowProductFragment } from '../RowProduct.gql'
 
 type RelatedProps = RowProductFragment & RelatedProductsFragment & Pick<SidebarSliderProps, 'sx'>
 

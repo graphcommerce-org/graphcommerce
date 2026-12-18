@@ -1,5 +1,5 @@
 import { BlogTag, BlogTags as NextBlogTags } from '@graphcommerce/next-ui'
-import { BlogTagsFragment } from './BlogTags.gql'
+import type { BlogTagsFragment } from './BlogTags.gql'
 
 type BlogTagsProps = BlogTagsFragment
 

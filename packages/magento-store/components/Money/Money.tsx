@@ -1,4 +1,3 @@
-import { format } from 'path'
 import { useQuery } from '@graphcommerce/graphql'
 import type { CurrencyFormatProps } from '@graphcommerce/next-ui'
 import { CurrencyFormat, NumberFormat } from '@graphcommerce/next-ui'

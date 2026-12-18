@@ -131,7 +131,7 @@ export function ComposedSubmit(props: ComposedSubmitProps) {
       } else {
         dispatch({ type: 'SUBMITTED', isSubmitSuccessful: false })
       }
-    } catch (error) {
+    } catch {
       dispatch({ type: 'SUBMITTED', isSubmitSuccessful: false })
     }
   }

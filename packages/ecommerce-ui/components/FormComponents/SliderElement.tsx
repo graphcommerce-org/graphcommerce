@@ -3,7 +3,7 @@ import { useController } from '@graphcommerce/react-hook-form'
 import { t } from '@lingui/core/macro'
 import type { FormControlProps, SliderProps } from '@mui/material'
 import { FormControl, FormHelperText, FormLabel, Slider } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import type { FieldElementProps } from './types'
 
 type AdditionalProps = {

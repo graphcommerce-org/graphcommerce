@@ -11,13 +11,11 @@ import {
   iconCreditCard,
   LayoutOverlayHeader,
   LayoutTitle,
-  sxx,
   type GetStaticProps,
 } from '@graphcommerce/next-ui'
 import { t } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import { Alert, Box, Container, Typography } from '@mui/material'
-import type { PaymentTokenFragment } from '../../graphql/fragments/PaymentToken.gql'
 import { CustomerPaymentTokensDocument } from '../../graphql/queries/PaymentTokens.gql'
 import { DeletePaymentTokenButton } from '../DeletePaymentTokenButton'
 

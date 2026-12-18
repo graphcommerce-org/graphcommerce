@@ -14,8 +14,8 @@ import {
   responsiveVal,
   themeBaseDefaults,
 } from '@graphcommerce/next-ui'
-import { LinkProps, Theme } from '@mui/material'
-import { Components, PaletteOptions } from '@mui/material/styles'
+import type { LinkProps, Theme } from '@mui/material'
+import type { Components, PaletteOptions } from '@mui/material/styles'
 import type {} from '@mui/material/themeCssVarsAugmentation'
 
 const lightPalette: PaletteOptions = {

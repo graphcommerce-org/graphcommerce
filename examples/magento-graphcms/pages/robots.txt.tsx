@@ -6,7 +6,7 @@ import {
   storefrontAll,
   storefrontConfig,
 } from '@graphcommerce/next-ui'
-import { GetServerSideProps } from 'next'
+import type { GetServerSideProps } from 'next'
 
 const sitemapRoutes = ['/sitemap/content.xml', '/sitemap/categories.xml', '/sitemap/products.xml']
 

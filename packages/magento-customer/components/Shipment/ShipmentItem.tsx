@@ -12,7 +12,7 @@ export type ShipmentItemProps = Omit<ActionCardProps, 'value' | 'image' | 'title
 
 export function ShipmentItem(props: ShipmentItemProps) {
   const { item, priceModifiers, size = 'responsive', ...rest } = props
-  const { product_name, product_sku, quantity_shipped, product_sale_price, id, order_item } = item
+  const { product_name, quantity_shipped, product_sale_price, id, order_item } = item
 
   return (
     <ActionCard
@@ -58,6 +58,7 @@ export function ShipmentItem(props: ShipmentItemProps) {
           <Image
             layout='fill'
             src={order_item.product.thumbnail.url}
+            quality='product'
             alt={order_item.product.thumbnail?.label ?? ''}
             sx={{
               width: actionCardImageSizes[size],

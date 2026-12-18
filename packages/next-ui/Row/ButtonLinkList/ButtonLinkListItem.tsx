@@ -1,6 +1,6 @@
 import type { ListItemButtonProps } from '@mui/material'
 import { ListItemButton, ListItemIcon, ListItemText } from '@mui/material'
-import React from 'react'
+import type React from 'react'
 import { iconChevronRight } from '../../icons'
 import { IconSvg } from '../../IconSvg'
 import { NextLink } from '../../Theme'
