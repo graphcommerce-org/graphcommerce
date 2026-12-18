@@ -1,5 +1,7 @@
 # @graphcommerce/magento-wishlist
 
+## 11.0.0-canary.83
+
 ## 11.0.0-canary.82
 
 ## 11.0.0-canary.81

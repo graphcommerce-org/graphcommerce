@@ -1,5 +1,11 @@
 # @graphcommerce/ecommerce-ui
 
+## 11.0.0-canary.83
+
+### Patch Changes
+
+- [#2737](https://github.com/graphcommerce-org/graphcommerce/pull/2737) [`13c0648`](https://github.com/graphcommerce-org/graphcommerce/commit/13c0648947e105cddee8c10c2ef4c5a083ed7d13) - Going through the checkout process with translations by google Translate enabled no longer crashes the React app. ([@DivaniNL](https://github.com/DivaniNL))
+
 ## 11.0.0-canary.82
 
 ## 11.0.0-canary.81
