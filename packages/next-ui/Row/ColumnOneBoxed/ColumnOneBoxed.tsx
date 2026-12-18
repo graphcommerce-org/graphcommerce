@@ -1,5 +1,5 @@
-import type { ContainerProps } from '@mui/material'
 import { Box } from '@mui/material'
+import type { ContainerSizingProps } from '../../Container/Container'
 import { extendableComponent } from '../../Styles'
 import { Row } from '../Row'
 
@@ -8,7 +8,7 @@ const parts = ['root', 'boxed'] as const
 const { classes } = extendableComponent(compName, parts)
 
 /** @public */
-export function ColumnOneBoxed(props: ContainerProps) {
+export function ColumnOneBoxed(props: ContainerSizingProps) {
   const { children } = props
 
   return (
