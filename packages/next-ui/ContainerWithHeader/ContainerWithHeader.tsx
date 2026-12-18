@@ -1,6 +1,6 @@
-import type { SxProps, Theme } from '@mui/material'
 import { Box, Typography } from '@mui/material'
 import type React from 'react'
+import type { ContainerSizingProps } from '../Container/Container'
 import { Row } from '../Row/Row'
 import { extendableComponent } from '../Styles'
 
@@ -11,18 +11,16 @@ const { selectors, classes } = extendableComponent('ContainerWithHeader', [
   'right',
 ] as const)
 
-export type ContainerWithHeaderProps = {
+export type ContainerWithHeaderProps = ContainerSizingProps & {
   title: string
   rightArea: React.ReactNode
-  children: React.ReactNode
-  sx?: SxProps<Theme>
 }
 
 export function ContainerWithHeader(props: ContainerWithHeaderProps) {
-  const { title, rightArea, children, sx } = props
+  const { title, rightArea, children, ...containerProps } = props
 
   return (
-    <Row className={classes.root} sx={sx}>
+    <Row {...containerProps} className={classes.root}>
       <Box
         className={classes.head}
         sx={(theme) => ({
