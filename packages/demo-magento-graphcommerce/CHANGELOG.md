@@ -1,5 +1,7 @@
 # @graphcommerce/demo-magento-graphcommerce
 
+## 11.0.0-canary.87
+
 ## 11.0.0-canary.86
 
 ## 11.0.0-canary.85
