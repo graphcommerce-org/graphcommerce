@@ -27,7 +27,12 @@ import {
   productListLink,
   useProductList,
 } from '@graphcommerce/magento-product'
-import { redirectOrNotFound, redirectTo, StoreConfigDocument } from '@graphcommerce/magento-store'
+import {
+  redirectOrNotFound,
+  redirectProductUrl,
+  redirectTo,
+  StoreConfigDocument,
+} from '@graphcommerce/magento-store'
 import {
   breadcrumbs,
   productFiltersLayout,
@@ -235,7 +240,10 @@ export const getStaticProps: GetPageStaticProps = async (context) => {
   const globalConfig = fetchGlobalConfig(context)
 
   if (!(await category)?.uid && !(await storyPage).data)
-    return redirectOrNotFound(staticClient, conf, params, locale)
+    return (
+      (await redirectProductUrl(staticClient, url, locale)) ??
+      redirectOrNotFound(staticClient, conf, params, locale)
+    )
 
   if ((await products)?.error) {
     const totalPages = (await filters)?.data?.filters?.page_info?.total_pages ?? 0

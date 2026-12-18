@@ -145,3 +145,17 @@ export async function redirectOrNotFound(
     return notFound(from, 'Error while redirecting')
   }
 }
+
+/**
+ * Redirects a URL that Magento resolves as a product, such as an old Magento product URL, to the
+ * product page. Call it in the catch-all page only: on the product page the redirect goes to the
+ * page itself.
+ */
+export async function redirectProductUrl(client: ApolloClient, url: string, locale?: string) {
+  const { route } =
+    (await client.query({ query: HandleRedirectDocument, variables: { url } })).data ?? {}
+  if (!route || route.redirect_code || !isTypename(route, productInterfaceTypes) || !route.url_key)
+    return undefined
+
+  return redirectTo(`${productRoute ?? '/p/'}${route.url_key}`, true, locale)
+}
