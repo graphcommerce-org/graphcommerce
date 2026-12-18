@@ -1,5 +1,7 @@
 # @graphcommerce/algolia-search
 
+## 11.0.0-canary.84
+
 ## 11.0.0-canary.83
 
 ## 11.0.0-canary.82

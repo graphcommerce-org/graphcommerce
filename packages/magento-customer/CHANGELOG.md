@@ -1,5 +1,11 @@
 # Change Log
 
+## 11.0.0-canary.84
+
+### Patch Changes
+
+- [#2754](https://github.com/graphcommerce-org/graphcommerce/pull/2754) [`4741149`](https://github.com/graphcommerce-org/graphcommerce/commit/47411497dd60c3becb23c9116bc6e6b6c771abc2) - The password reset form accepts an email address when the reset link has no `email` parameter. The reset link of the standard Magento email template has only `token`, so the read-only email field stayed empty and the customer could not save a new password. ([@Giovanni-Schroevers](https://github.com/Giovanni-Schroevers))
+
 ## 11.0.0-canary.83
 
 ## 11.0.0-canary.82

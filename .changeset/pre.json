@@ -201,6 +201,7 @@
     "redirect-magento-customer-account-urls",
     "remove-unused-vars",
     "renewable-ssr-client",
+    "reset-password-email-without-url-parameter",
     "revert-expired-token-is-signed-out",
     "rich-text-nested-marks",
     "row-links-focus-visible",
