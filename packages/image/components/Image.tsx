@@ -541,7 +541,7 @@ const Image = React.forwardRef<HTMLImageElement, ImageProps>(
               sx={[style, ...(Array.isArray(sx) ? sx : [sx])]}
               sizes={sizes}
               data-nimg
-              decoding='async'
+              decoding={imgProps.decoding ?? 'async'}
             />
           </Picture>
         )}
