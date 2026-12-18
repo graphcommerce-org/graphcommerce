@@ -81,6 +81,7 @@ export const ScrollerButton = m.create(
           aria-hidden
           {...buttonProps}
           onClick={handleClick}
+          aria-disabled={visibility === 0}
           aria-label={direction}
           sx={sxx({ transition: 'all 250ms', ...mode }, sx)}
         />
