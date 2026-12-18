@@ -1,0 +1,30 @@
+# The fields and arguments match ProductList with quickSearch and CategorySearch: both read this
+# result from the Apollo cache.
+query SearchOverlay(
+  $pageSize: Int = 24
+  $currentPage: Int = 1
+  $filters: ProductAttributeFilterInput = {}
+  $sort: ProductAttributeSortInput = {}
+  $search: String = ""
+  $context: PrivateContext
+  $categoryFilters: CategoryFilterInput
+  $categoryPageSize: Int = 10
+) {
+  products(
+    pageSize: $pageSize
+    currentPage: $currentPage
+    filter: $filters
+    sort: $sort
+    search: $search
+  ) @privateContext(context: $context) {
+    ...ProductListSuggestions
+    ...ProductListFilters
+    ...ProductListCount
+    ...ProductListPagination
+    ...ProductListSort
+    ...ProductListItems
+  }
+  categories(filters: $categoryFilters, pageSize: $categoryPageSize) {
+    ...CategorySearchFragment
+  }
+}

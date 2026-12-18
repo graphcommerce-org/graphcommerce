@@ -12,8 +12,7 @@ import {
   getFilterTypes,
   hasUserFilterActive,
   parseParams,
-  ProductFiltersDocument,
-  ProductListDocument,
+  ProductListWithFiltersDocument,
 } from '@graphcommerce/magento-product'
 import type { CategorySearchQuery } from '@graphcommerce/magento-search'
 import {
@@ -109,18 +108,15 @@ export const getServerSideProps: GetPageStaticProps = async (context) => {
   const confData = (await conf).data
   if (!confData) return { notFound: true }
 
-  const filters = hasUserFilterActive(productListParams)
-    ? staticClient.query({
-        query: ProductFiltersDocument,
-        variables: searchDefaultsToProductListFilters(
-          productListApplySearchDefaults(productListParams, confData),
-        ),
-      })
-    : undefined
-
+  const listVariables = productListApplySearchDefaults(productListParams, confData)
   const products = staticClient.query({
-    query: ProductListDocument,
-    variables: productListApplySearchDefaults(productListParams, confData),
+    query: ProductListWithFiltersDocument,
+    variables: {
+      ...listVariables,
+      withFilters: hasUserFilterActive(productListParams),
+      baseFilters: searchDefaultsToProductListFilters(listVariables).filters,
+      baseSearch: listVariables.search,
+    },
   })
 
   // Category search is disabled - keeping code for potential future use
@@ -131,7 +127,6 @@ export const getServerSideProps: GetPageStaticProps = async (context) => {
   const result = {
     props: {
       ...(await products).data,
-      ...(await filters)?.data,
       ...(await categories)?.data,
       ...(await layout)?.data,
       filterTypes: await filterTypes,

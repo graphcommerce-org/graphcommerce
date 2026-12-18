@@ -1,0 +1,35 @@
+# ProductList and ProductFilters in one operation. `filters` contains the filter options of the
+# list without the filters of the visitor.
+query ProductListWithFilters(
+  $pageSize: Int = 24
+  $currentPage: Int = 1
+  $filters: ProductAttributeFilterInput = {}
+  $sort: ProductAttributeSortInput = {}
+  $search: String = ""
+  $context: PrivateContext
+  $withFilters: Boolean = false
+  $baseFilters: ProductAttributeFilterInput = {}
+  $baseSearch: String
+) {
+  products(
+    pageSize: $pageSize
+    currentPage: $currentPage
+    filter: $filters
+    sort: $sort
+    search: $search
+  ) @privateContext(context: $context) {
+    ...ProductListSuggestions
+    ...ProductListFilters
+    ...ProductListPagination
+    ...ProductListSort
+    ...ProductListItems
+  }
+  filters: products(filter: $baseFilters, currentPage: 1, pageSize: $pageSize, search: $baseSearch)
+    @privateContext(context: $context)
+    @include(if: $withFilters) {
+    page_info {
+      total_pages
+    }
+    ...ProductListFilters
+  }
+}

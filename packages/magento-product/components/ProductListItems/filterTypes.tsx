@@ -72,7 +72,7 @@ export function toProductListParams(params: ProductFilterParams): ProductListPar
 
   const newFilers = Object.fromEntries(
     Object.entries(filters).filter(([, value]) => {
-      if (isFilterTypeEqual(value)) return Boolean(value.in || value.eq)
+      if (isFilterTypeEqual(value)) return Boolean(value.in?.length || value.eq)
       if (isFilterTypeMatch(value)) return Boolean(value.match)
       if (isFilterTypeRange(value)) return Boolean(value.from || value.to)
       return false

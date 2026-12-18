@@ -29,7 +29,11 @@ export function SearchField(
   return (
     <>
       <SearchFabBase size='large' slotProps={{ icon: { size: 'large' } }} {...rest.fab} />
-      <SearchOverlayLoader {...searchField} />
+      <SearchOverlayLoader
+        searchWait={rest.searchWait}
+        searchMinLength={rest.searchMinLength}
+        {...searchField}
+      />
     </>
   )
 }

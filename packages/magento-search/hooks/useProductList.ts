@@ -1,4 +1,4 @@
-import { usePrivateQuery, useQuery } from '@graphcommerce/graphql'
+import { usePrivateQuery, usePrivateQueryContext, useQuery } from '@graphcommerce/graphql'
 import type {
   FilterFormProviderProps,
   ProductFiltersQuery,
@@ -9,7 +9,7 @@ import {
   hasUserFilterActive,
   prefetchProductList,
   ProductFiltersDocument,
-  ProductListDocument,
+  ProductListWithFiltersDocument,
   toProductListParams,
   useRouterFilterParams,
 } from '@graphcommerce/magento-product'
@@ -31,17 +31,26 @@ export function useProductList<
 >(props: T) {
   const { params, shallow } = useRouterFilterParams(props)
   const variables = useProductListApplySearchDefaults(params)
-  const result = usePrivateQuery(
-    ProductListDocument,
-    { variables: { ...variables }, skip: !shallow },
-    props,
-  )
+  const base = searchDefaultsToProductListFilters(variables)
+  const context = usePrivateQueryContext()
 
-  const filters = usePrivateQuery(
-    ProductFiltersDocument,
+  // The filter options of the term without the filters of the visitor. The list query loads them
+  // one time, in the same operation as the list.
+  const filters = useQuery(ProductFiltersDocument, {
+    variables: { ...base, context },
+    fetchPolicy: 'cache-only',
+    skip: !hasUserFilterActive(params),
+  })
+  const result = usePrivateQuery(
+    ProductListWithFiltersDocument,
     {
-      variables: searchDefaultsToProductListFilters(variables),
-      skip: !shallow || !hasUserFilterActive(params),
+      variables: {
+        ...variables,
+        withFilters: hasUserFilterActive(params) && !filters.data,
+        baseFilters: base.filters,
+        baseSearch: base.search,
+      },
+      skip: !shallow,
     },
     props,
   )
@@ -65,8 +74,8 @@ export function useProductList<
 
   return {
     ...props,
-    filters: filters.data.filters,
     ...result.data,
+    filters: filters.data?.filters ?? result.data.filters,
     params,
     mask: result.mask,
     handleSubmit,
