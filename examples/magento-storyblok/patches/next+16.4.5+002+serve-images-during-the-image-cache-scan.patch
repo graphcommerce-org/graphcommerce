@@ -1,0 +1,82 @@
+diff --git a/node_modules/next/dist/server/image-optimizer.js b/node_modules/next/dist/server/image-optimizer.js
+index 64a567e..c815af0 100644
+--- a/node_modules/next/dist/server/image-optimizer.js
++++ b/node_modules/next/dist/server/image-optimizer.js
+@@ -122,16 +122,34 @@ const BLUR_QUALITY = 70 // should match `next-image-loader`
+ async function initCacheEntries(cacheDir) {
+     const cacheKeys = await _fs.promises.readdir(cacheDir).catch(()=>[]);
+     const entries = [];
+-    for (const cacheKey of cacheKeys){
+-        try {
+-            const { expireAt, buffer } = await readFromCacheDir(cacheDir, cacheKey);
+-            entries.push({
+-                key: cacheKey,
+-                size: buffer.byteLength,
+-                expireAt
+-            });
+-        } catch  {
+-        // Skip entries that can't be read from disk
++    // GraphCommerce: stat() returns the size and the file name holds expireAt, so the scan reads no image (vercel/next.js#100213)
++    const concurrency = 32;
++    for(let i = 0; i < cacheKeys.length; i += concurrency){
++        const chunk = await Promise.all(cacheKeys.slice(i, i + concurrency).map(async (cacheKey)=>{
++            try {
++                const dir = (0, _path.join)(/* turbopackIgnore: true */ cacheDir, cacheKey);
++                const [file] = await _fs.promises.readdir(dir);
++                if (!file) {
++                    return null;
++                }
++                const stats = await _fs.promises.stat((0, _path.join)(/* turbopackIgnore: true */ dir, file));
++                if (!stats.isFile() || stats.size === 0) {
++                    return null;
++                }
++                return {
++                    key: cacheKey,
++                    size: stats.size,
++                    expireAt: Number(file.split('.', 5)[1])
++                };
++            } catch  {
++                // Skip entries that can't be read from disk
++                return null;
++            }
++        }));
++        for (const entry of chunk){
++            if (entry) {
++                entries.push(entry);
++            }
+         }
+     }
+     // Sort oldest-first so we can replay them chronologically into LRU
+@@ -391,9 +409,8 @@ class ImageOptimizerCache {
+         try {
+             const now = Date.now();
+             const { maxAge, expireAt, etag, upstreamEtag, buffer, extension } = await readFromCacheDir(this.cacheDir, cacheKey);
+-            // Promote entry in LRU (mark as recently used)
+-            const lru = await this.cacheDiskLRU;
+-            lru == null ? void 0 : lru.get(cacheKey);
++            // GraphCommerce: promote the entry in the LRU without waiting for the scan of the cache directory
++            this.cacheDiskLRU.then((lru)=>lru.get(cacheKey)).catch(()=>{});
+             return {
+                 value: {
+                     kind: _responsecache.CachedRouteKind.IMAGE,
+@@ -450,12 +467,15 @@ class ImageOptimizerCache {
+         // Fall back to filesystem cache
+         const expireAt = Math.max(revalidate, this.nextConfig.images.minimumCacheTTL) * 1000 + Date.now();
+         try {
+-            const lru = await this.cacheDiskLRU;
+-            const success = lru == null ? void 0 : lru.set(cacheKey, value.buffer.byteLength);
+-            if (success === false) {
+-                throw new Error(`image of size ${value.buffer.byteLength} could not be tracked by lru cache`);
+-            }
+             await writeToCacheDir(this.cacheDir, cacheKey, value.extension, revalidate, expireAt, value.buffer, value.etag, value.upstreamEtag);
++            // GraphCommerce: track the image in the LRU when the scan of the cache directory is done, and delete it when it does not fit.
++            // The closure holds only the size, so the image buffer does not stay in memory during the scan.
++            const size = value.buffer.byteLength;
++            this.cacheDiskLRU.then((lru)=>{
++                if (lru.set(cacheKey, size) === false) {
++                    return deleteFromCacheDir(this.cacheDir, cacheKey);
++                }
++            }).catch((err)=>_log.error(`Failed to track image in cache ${cacheKey}`, err));
+         } catch (err) {
+             _log.error(`Failed to write image to cache ${cacheKey}`, err);
+         }
