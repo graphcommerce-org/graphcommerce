@@ -42,7 +42,7 @@ export function ProductFilterEqualSection(props: FilterProps) {
             )}
           </Box>
         ),
-        image: attrCode?.toLowerCase().includes('color') && (
+        image: /colou?r/i.test(attrCode ?? '') && (
           <IconSvg
             src={iconCirle}
             sx={{ color: `${option?.label}`, fill: 'currentcolor' }}
