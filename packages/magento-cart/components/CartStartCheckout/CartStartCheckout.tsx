@@ -88,7 +88,7 @@ export function CartStartCheckout(props: CartStartCheckoutProps) {
             '& ~ span.MuiButton-endIcon': { marginLeft: '6px' },
           })}
         >
-          <Trans>Start Checkout</Trans>
+          {buttonProps.children ?? <Trans>Start Checkout</Trans>}
         </Box>{' '}
         {hasTotals && !hideTotal && (
           <span className={classes.checkoutMoney}>
