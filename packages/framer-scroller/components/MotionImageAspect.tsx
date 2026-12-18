@@ -32,6 +32,7 @@ export const MotionImageAspect = m.create(
     return (
       <Box
         className='MotionImageAspect'
+        {...slotProps?.box}
         sx={sxx(
           {
             position: 'relative',
@@ -66,7 +67,6 @@ export const MotionImageAspect = m.create(
           },
           slotProps?.box?.sx,
         )}
-        {...slotProps?.box}
       >
         <Image
           {...rest}
