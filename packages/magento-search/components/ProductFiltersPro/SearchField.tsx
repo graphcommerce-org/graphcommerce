@@ -18,7 +18,7 @@ const ProductFiltersProSearchInputLazy = dynamic(
 )
 
 export function SearchField(props: SearchFieldProps) {
-  const { fab, formControl, visible: incomingVisible } = props
+  const { fab, formControl, visible: incomingVisible, searchField, ...inputProps } = props
 
   const [searchPage] = useSearchPageAndParam()
   const [expanded, setExpanded] = useState(searchPage)
@@ -33,7 +33,7 @@ export function SearchField(props: SearchFieldProps) {
     <>
       {visible && (
         <ProductFiltersProSearchInputLazy
-          {...props}
+          {...inputProps}
           formControl={formControl}
           inputRef={expanded ? focus : undefined}
           buttonProps={{
