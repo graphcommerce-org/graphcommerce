@@ -95,7 +95,7 @@ export function FilterEqualType(props: FilterEqualTypeProps) {
           if (!option?.value) return null
           const labelId = `filter-equal-${attribute_code}-${option?.value}`
           const filters = cloneDeep(params.filters)
-          const isColor = !!attribute_code?.toLowerCase().includes('color')
+          const isColor = /colou?r/i.test(attribute_code ?? '')
           const isActive = Boolean(isColor && currentFilter.in?.includes(option?.value) && isColor)
 
           const cls = withState({ isColor, isActive })

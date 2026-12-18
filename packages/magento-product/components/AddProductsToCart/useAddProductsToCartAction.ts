@@ -19,6 +19,7 @@ export type UseAddProductsToCartActionReturn = {
   loading: boolean
   onClick: React.MouseEventHandler<HTMLButtonElement>
   onMouseDown: React.MouseEventHandler<HTMLButtonElement>
+  onTouchStart: React.TouchEventHandler<HTMLButtonElement>
   showSuccess: boolean
 }
 
@@ -78,6 +79,7 @@ export function useAddProductsToCartAction(
       })
     }),
     onMouseDown: useEventCallback((e) => e.stopPropagation()),
+    onTouchStart: useEventCallback((e) => e.stopPropagation()),
     showSuccess,
   }
 }
