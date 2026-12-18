@@ -7,13 +7,8 @@ import type { AssetFragment } from './Asset.gql'
 
 export type { AssetFragment } from './Asset.gql'
 
-type ImageAsset = Omit<AssetFragment, 'width' | 'height'> & {
-  width: number
-  height: number
-}
-
-function isImage(asset: AssetFragment): asset is ImageAsset {
-  return !!(asset.width && asset.height)
+function isImage(asset: AssetFragment) {
+  return !!(asset.width && asset.height) || !!asset.mimeType?.startsWith('image/')
 }
 
 export type AssetProps = {
@@ -29,8 +24,8 @@ export const Asset = memo<AssetProps>((props) => {
     return (
       <Image
         src={url}
-        height={height}
-        width={width}
+        height={height ?? 0}
+        width={width ?? 0}
         alt={alt ?? undefined}
         {...imgProps}
         {...assetProps}
