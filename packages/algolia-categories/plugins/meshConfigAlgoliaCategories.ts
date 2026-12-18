@@ -13,6 +13,7 @@ export const meshConfig: FunctionPlugin<typeof meshConfigBase> = (
 ) =>
   prev(
     {
+      ...baseConfig,
       sources: [...baseConfig.sources],
       additionalResolvers: [
         ...(baseConfig.additionalResolvers ?? []),
