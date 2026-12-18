@@ -16,7 +16,7 @@ export function GroupedProducts(props: GroupedProductsProps) {
   return (
     <ActionCardLayout>
       {items.map((item, index) => (
-        <GroupedProductActionCard index={index} item={item} key={item.position} size='medium' />
+        <GroupedProductActionCard index={index} item={item} key={item.product.uid} size='medium' />
       ))}
     </ActionCardLayout>
   )

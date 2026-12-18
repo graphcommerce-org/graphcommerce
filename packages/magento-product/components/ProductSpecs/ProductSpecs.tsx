@@ -15,6 +15,10 @@ export type ProductSpecsProps = ProductSpecsFragment & {
   title?: string
   sx?: SxProps<Theme>
   children?: React.ReactNode
+  /** Rows in the specs list before the attributes: an `li` with a label and a value per row. */
+  before?: React.ReactNode
+  /** Rows in the specs list after the attributes: an `li` with a label and a value per row. */
+  after?: React.ReactNode
 }
 
 const name = 'ProductSpecs'
@@ -22,7 +26,7 @@ const parts = ['root', 'specs', 'options'] as const
 const { classes } = extendableComponent(name, parts)
 
 export function ProductSpecs(props: ProductSpecsProps) {
-  const { aggregations, items, title, children, sx = [] } = props
+  const { aggregations, items, title, children, before, after, sx = [] } = props
   const filter = ['price', 'category_id', 'size', 'new', 'sale', 'color']
   const specs = aggregations?.filter(
     (attr) => !filter.includes(attr?.attribute_code ?? '') && attr?.options?.[0]?.label !== '0',
@@ -52,8 +56,10 @@ export function ProductSpecs(props: ProductSpecsProps) {
             },
           })}
         >
+          {before}
           {aggregations && <ProductSpecsAggregations aggregations={aggregations} />}
           {items && <ProductSpecsCustomAttributes items={items} />}
+          {after}
         </Box>
         {children}
       </SectionContainer>

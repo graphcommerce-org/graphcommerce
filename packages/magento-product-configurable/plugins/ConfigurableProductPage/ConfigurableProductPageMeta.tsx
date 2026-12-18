@@ -27,9 +27,13 @@ export function ProductPageMeta(props: PluginProps<ProductPageMetaProps> & AddTo
     // Note for future use: This might be a dangerous way to
     // navigate to simple products, since it will trigger on every
     // navigation action on the product page.
-    if (targetUrl !== asPath.split('#')[0]) {
+    const [path, search] = asPath.split('#')[0].split('?')
+    if (targetUrl !== path) {
       // eslint-disable-next-line @typescript-eslint/no-floating-promises
-      replace(targetUrl, undefined, { scroll: false, shallow: true })
+      replace(search ? `${targetUrl}?${search}` : targetUrl, undefined, {
+        scroll: false,
+        shallow: true,
+      })
     }
   }, [asPath, replace, targetUrl])
 

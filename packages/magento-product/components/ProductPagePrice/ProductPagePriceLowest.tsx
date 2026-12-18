@@ -1,3 +1,4 @@
+import { magentoVersion } from '@graphcommerce/next-config/config'
 import { filterNonNullableKeys, sxx } from '@graphcommerce/next-ui'
 import { Trans } from '@lingui/react/macro'
 import { Box, type SxProps, type Theme } from '@mui/material'
@@ -17,7 +18,8 @@ export function ProductPagePriceLowest(props: ProductPagePriceLowestProps) {
   const priceTiers = filterNonNullableKeys(product.price_tiers, ['quantity', 'final_price'])
   const lastTier = priceTiers[priceTiers.length - 1]
 
-  const lowestTier = (lastTier?.final_price.value ?? 0) / (lastTier?.quantity ?? 1)
+  const lowestTier =
+    (lastTier?.final_price.value ?? 0) / (magentoVersion === 247 ? (lastTier?.quantity ?? 1) : 1)
   const finalPrice = lowestTier
     ? {
         value: lowestTier,
