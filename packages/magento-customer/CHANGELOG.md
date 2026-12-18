@@ -1,5 +1,13 @@
 # Change Log
 
+## 11.0.0-canary.86
+
+### Patch Changes
+
+- [#2756](https://github.com/graphcommerce-org/graphcommerce/pull/2756) [`473adba`](https://github.com/graphcommerce-org/graphcommerce/commit/473adbad472a94484739b1bb88650730312ba0ea) - Fix the prefix of a customer address that changes to Mr when the customer saves the address in the account. The edit address form did not load the saved prefix. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2756](https://github.com/graphcommerce-org/graphcommerce/pull/2756) [`8bb0fae`](https://github.com/graphcommerce-org/graphcommerce/commit/8bb0fae6cdadf292a2dbef2bfc7dcab492b6368b) - Fix a reorder success message that lists all order items when Magento returns errors for some items. The success message shows only when the reorder has no errors. ([@bramvanderholst](https://github.com/bramvanderholst))
+
 ## 11.0.0-canary.85
 
 ### Patch Changes

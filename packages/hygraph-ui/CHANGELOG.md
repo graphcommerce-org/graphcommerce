@@ -1,5 +1,19 @@
 # Change Log
 
+## 11.0.0-canary.86
+
+### Minor Changes
+
+- [#2759](https://github.com/graphcommerce-org/graphcommerce/pull/2759) [`d1fc266`](https://github.com/graphcommerce-org/graphcommerce/commit/d1fc2663aefed92bca5d3966588c2de98071ffd4) - `Asset` accepts `videoProps` to set the attributes of a video, such as `controls`, `poster` or `loop`. They override the default attributes. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+### Patch Changes
+
+- [#2759](https://github.com/graphcommerce-org/graphcommerce/pull/2759) [`5789acb`](https://github.com/graphcommerce-org/graphcommerce/commit/5789acb4c07ca094d2b4635338984783d29133e0) - Fix broken SVG images from Hygraph. `Asset` sent SVG files to the Next.js image optimizer, which refuses them. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2759](https://github.com/graphcommerce-org/graphcommerce/pull/2759) [`93d9d2c`](https://github.com/graphcommerce-org/graphcommerce/commit/93d9d2cfc14e9fb300b21020dc26ee24b10f33d8) - Fix missing SVG images from Hygraph that have no width and height. `Asset` only rendered an image when Hygraph returned both. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2759](https://github.com/graphcommerce-org/graphcommerce/pull/2759) [`a27d867`](https://github.com/graphcommerce-org/graphcommerce/commit/a27d867afbaf397e2219f1d07fb248600a49d9a9) - Fix Hygraph videos that start from the beginning each time `Asset` renders again. `Asset` created a new video component on each render. ([@bramvanderholst](https://github.com/bramvanderholst))
+
 ## 11.0.0-canary.85
 
 ### Patch Changes

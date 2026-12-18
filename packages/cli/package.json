@@ -2,7 +2,7 @@
   "name": "@graphcommerce/cli",
   "homepage": "https://www.graphcommerce.org/",
   "repository": "github:graphcommerce-org/graphcommerce",
-  "version": "11.0.0-canary.85",
+  "version": "11.0.0-canary.86",
   "scripts": {
     "dev": "pkgroll --clean-dist --watch",
     "build": "pkgroll --clean-dist",
@@ -36,12 +36,12 @@
     "zod": "^4.6.7"
   },
   "peerDependencies": {
-    "@graphcommerce/eslint-config-pwa": "^11.0.0-canary.85",
-    "@graphcommerce/graphql-mesh": "^11.0.0-canary.85",
-    "@graphcommerce/hygraph-cli": "^11.0.0-canary.85",
-    "@graphcommerce/next-config": "^11.0.0-canary.85",
-    "@graphcommerce/prettier-config-pwa": "^11.0.0-canary.85",
-    "@graphcommerce/typescript-config-pwa": "^11.0.0-canary.85",
+    "@graphcommerce/eslint-config-pwa": "^11.0.0-canary.86",
+    "@graphcommerce/graphql-mesh": "^11.0.0-canary.86",
+    "@graphcommerce/hygraph-cli": "^11.0.0-canary.86",
+    "@graphcommerce/next-config": "^11.0.0-canary.86",
+    "@graphcommerce/prettier-config-pwa": "^11.0.0-canary.86",
+    "@graphcommerce/typescript-config-pwa": "^11.0.0-canary.86",
     "@graphql-mesh/cli": "*",
     "@graphql-mesh/types": "*",
     "@graphql-mesh/utils": "*",
