@@ -13,4 +13,5 @@ export const getSearchResultsInput: FunctionPlugin<typeof getSearchResultsInputT
 ) => ({
   ...(await prev(args, context)),
   analytics: true,
+  clickAnalytics: true,
 })

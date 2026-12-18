@@ -46,11 +46,17 @@ function mapPriceRange(
   const itemPrice = price?.[key] ?? price?.[storeConfig.default_display_currency_code]
   const currency = (price?.[key] ? key : storeConfig.default_display_currency_code) as CurrencyEnum
 
-  const maxRegular = itemPrice?.default_max ?? 0
-  const maxFinal = itemPrice?.[`group_${customerGroup}_max`] ?? itemPrice?.default_max ?? 0
+  const defaultPrice = itemPrice?.default ?? 0
 
-  const minRegular = itemPrice?.default_max ?? 0
-  const minFinal = itemPrice?.[`group_${customerGroup}`] ?? itemPrice?.default
+  const maxRegular = itemPrice?.default_max ?? defaultPrice
+  const maxFinal =
+    itemPrice?.[`group_${customerGroup}_max`] ??
+    itemPrice?.default_max ??
+    itemPrice?.[`group_${customerGroup}`] ??
+    defaultPrice
+
+  const minRegular = defaultPrice
+  const minFinal = itemPrice?.[`group_${customerGroup}`] ?? defaultPrice
 
   return {
     maximum_price: {
@@ -64,7 +70,9 @@ function mapPriceRange(
       },
       discount: {
         percent_off:
-          maxRegular !== maxFinal && maxRegular > 0 ? 1 - (maxFinal / maxRegular) * 100 : 0,
+          maxRegular !== maxFinal && maxRegular > 0
+            ? ((maxRegular - maxFinal) / maxRegular) * 100
+            : 0,
         amount_off: maxRegular - maxFinal,
       },
       // fixed_product_taxes
@@ -80,7 +88,9 @@ function mapPriceRange(
       },
       discount: {
         percent_off:
-          minRegular !== minFinal && minRegular > 0 ? 1 - (minFinal / minRegular) * 100 : 0,
+          minRegular !== minFinal && minRegular > 0
+            ? ((minRegular - minFinal) / minRegular) * 100
+            : 0,
         amount_off: minRegular - minFinal,
       },
       // fixed_product_taxes
@@ -126,13 +136,14 @@ export type ProductsItemsItem = NonNullable<
 }
 
 /**
- * Ensures a GraphQL-safe string from various input types. If the value is:
+ * Ensures a GraphQL-safe value from various input types. If the value is:
  *
  * - An array: returns the first non-empty item as a string
- * - A string: returns it as-is
- * - Anything else: returns an empty string
+ * - A string, number or boolean: returns it as-is
+ * - Anything else: returns null
  */
-export function normalizeValue(value: unknown): string | null {
+export function normalizeValue(value: unknown): string | number | boolean | null {
+  if (typeof value === 'number' || typeof value === 'boolean') return value
   if (!value) return null
   if (typeof value === 'string') return value
   if (Array.isArray(value)) {

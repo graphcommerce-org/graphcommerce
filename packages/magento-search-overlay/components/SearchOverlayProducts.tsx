@@ -92,6 +92,7 @@ export function SearchOverlayProducts({ productListRenderer }: SearchOverlayProd
           sx={(theme) => ({ pb: theme.spacing(2) })}
         >
           <ProductListItemsBase
+            {...products}
             renderers={rendererWithMenu}
             loadingEager={6}
             title={params.search ? `Search ${params.search}` : ''}
@@ -100,7 +101,6 @@ export function SearchOverlayProducts({ productListRenderer }: SearchOverlayProd
               md: { count: 4, totalWidth: theme.breakpoints.values.md.toString() },
               lg: { count: 4, totalWidth: theme.breakpoints.values.lg.toString() },
             })}
-            items={products.items}
           />
         </SectionContainer>
       )}

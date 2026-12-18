@@ -14,6 +14,7 @@ export type GetStoreConfigReturn =
         | 'default_display_currency_code'
         | 'base_link_url'
         | 'product_url_suffix'
+        | 'category_url_suffix'
       >
     >
   | undefined
@@ -36,6 +37,7 @@ export async function getStoreConfig(context: MeshContext): Promise<StoreConfig>
         default_display_currency_code
         base_link_url
         product_url_suffix
+        category_url_suffix
       }
     `,
   })

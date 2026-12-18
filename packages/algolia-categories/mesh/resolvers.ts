@@ -1,4 +1,4 @@
-import { nonNullable } from '@graphcommerce/algolia-products'
+import { getStoreConfig, nonNullable } from '@graphcommerce/algolia-products'
 import { type Resolvers } from '@graphcommerce/graphql-mesh'
 import type { GraphQLError } from 'graphql'
 import { algoliaHitToMagentoCategory } from './algoliaHitToMagentoCategory'
@@ -21,8 +21,12 @@ export const resolvers: Resolvers = {
       if (isGraphQLError(searchResults))
         return context.m2.Query.categories({ root, args, context, info })
 
+      const storeConfig = await getStoreConfig(context)
+
       return {
-        items: (searchResults?.hits ?? []).filter(nonNullable).map(algoliaHitToMagentoCategory),
+        items: (searchResults?.hits ?? [])
+          .filter(nonNullable)
+          .map((hit) => algoliaHitToMagentoCategory(hit, storeConfig)),
         page_info: {
           current_page: (searchResults?.page ?? 0) + 1,
           page_size: searchResults?.hitsPerPage,

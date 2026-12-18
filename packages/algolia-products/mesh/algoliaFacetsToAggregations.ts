@@ -156,7 +156,7 @@ export async function getCategoryList(context: MeshContext) {
 
   if (categoryListCached) return categoryListCached as CategoryResult
   const categoryListCache = await context.m2.Query.categories({
-    args: { filters: {} },
+    args: { filters: {}, pageSize: 2000 },
     selectionSet: /* GraphQL */ `
       {
         items {
