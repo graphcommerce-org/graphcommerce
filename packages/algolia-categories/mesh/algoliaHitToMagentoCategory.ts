@@ -1,4 +1,4 @@
-import { algoliaUrlToUrlKey } from '@graphcommerce/algolia-products'
+import type { GetStoreConfigReturn } from '@graphcommerce/algolia-products'
 import type {
   Algoliahit,
   AlgoliaProductHitAdditionalProperties,
@@ -47,10 +47,18 @@ function mapBreadcrumbs(algoliaPath: string) {
   }))
 }
 
-export function algoliaHitToMagentoCategory(hit: Algoliahit): CategoriesItemsItem {
+export function algoliaHitToMagentoCategory(
+  hit: Algoliahit,
+  storeConfig: GetStoreConfigReturn,
+): CategoriesItemsItem {
   const { objectID, additionalProperties } = hit
 
   if (!assertAdditional(additionalProperties)) return null
+
+  const basePath = storeConfig?.base_link_url ? new URL(storeConfig.base_link_url).pathname : '/'
+  const path = new URL(additionalProperties.url).pathname.slice(basePath.length)
+  const suffix = storeConfig?.category_url_suffix
+
   return {
     name: additionalProperties?.name,
     children: null,
@@ -59,7 +67,7 @@ export function algoliaHitToMagentoCategory(hit: Algoliahit): CategoriesItemsIte
     uid: objectID,
     redirect_code: 0,
     url_key: '',
-    url_path: algoliaUrlToUrlKey(additionalProperties.url),
+    url_path: suffix && path.endsWith(suffix) ? path.slice(0, -suffix.length) : path,
     breadcrumbs: mapBreadcrumbs(additionalProperties?.path),
     product_count: additionalProperties?.product_count,
     meta_description: additionalProperties?.meta_description,
