@@ -12,7 +12,7 @@ import type { LinkOrButtonProps } from '../../Button/LinkOrButton'
 import { LinkOrButton } from '../../Button/LinkOrButton'
 import { iconChevronLeft } from '../../icons'
 import { IconSvg } from '../../IconSvg'
-import { responsiveVal } from '../../Styles'
+import { extendableComponent, responsiveVal } from '../../Styles'
 
 export type BackProps = Omit<LinkOrButtonProps, 'onClick' | 'children'> & {
   /** Will not use `router.back()` if available, and will always use the `up.href` */
@@ -43,8 +43,10 @@ const buttonSx: SxProps<Theme> = (theme) => ({
   },
 })
 
+const { classes } = extendableComponent('LayoutHeaderBack', ['root'])
+
 export function LayoutHeaderBack(props: BackProps) {
-  const { disableBackNavigation = false, ...rest } = props
+  const { disableBackNavigation = false, className, ...rest } = props
   const router = useRouter()
   const path = router.asPath.split('?')[0]
   const up = useUp()
@@ -69,6 +71,7 @@ export function LayoutHeaderBack(props: BackProps) {
         color='inherit'
         startIcon={backIcon}
         aria-label={label}
+        className={`${classes.root} ${className ?? ''}`}
         {...rest}
       >
         <Box component='span' sx={{ display: { xs: 'none', md: 'inline' } }}>
@@ -85,6 +88,7 @@ export function LayoutHeaderBack(props: BackProps) {
         startIcon={backIcon}
         aria-label={up.title}
         color='inherit'
+        className={`${classes.root} ${className ?? ''}`}
         {...rest}
       >
         <Box component='span' sx={{ display: { xs: 'none', md: 'inline' } }}>
