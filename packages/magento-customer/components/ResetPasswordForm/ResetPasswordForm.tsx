@@ -57,7 +57,7 @@ export function ResetPasswordForm(props: ResetPasswordFormProps) {
           variant='outlined'
           required
           disabled={formState.isSubmitting}
-          InputProps={{ readOnly: true }}
+          InputProps={{ readOnly: Boolean(emailFromUrl) }}
         />
       </FormRow>
       <FormRow>
