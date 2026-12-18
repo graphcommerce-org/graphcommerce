@@ -1,5 +1,5 @@
 import type { PaymentModule } from '@graphcommerce/magento-cart-payment-method'
-import { PaymentMethodOptionsNoop } from '@graphcommerce/magento-cart-payment-method'
+import { PaymentMethodOptionsNoop } from '@graphcommerce/magento-cart-payment-method/PaymentMethodOptionsNoop/PaymentMethodOptionsNoop'
 import { MollieActionCard } from './components/MollieActionCard/MollieActionCard'
 import { MolliePaymentHandler } from './components/MolliePaymentHandler/MolliePaymentHandler'
 import { MolliePlaceOrder } from './components/MolliePlaceOrder/MolliePlaceOrder'
