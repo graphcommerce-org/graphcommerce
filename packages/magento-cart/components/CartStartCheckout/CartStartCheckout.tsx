@@ -28,6 +28,7 @@ const parts = [
   'checkoutButtonTotal',
   'checkoutMoney',
   'loginContainer',
+  'errorsMessage',
 ] as const
 const { classes } = extendableComponent(name, parts)
 
@@ -100,7 +101,10 @@ export function CartStartCheckout(props: CartStartCheckoutProps) {
       {children}
 
       {hasErrors && (
-        <Box sx={(theme) => ({ color: 'error.main', mt: theme.spacings.xs })}>
+        <Box
+          className={classes.errorsMessage}
+          sx={(theme) => ({ color: 'error.main', marginTop: theme.spacings.xs })}
+        >
           <Trans>
             Some items in your cart contain errors, please update or remove them, then try again.
           </Trans>
