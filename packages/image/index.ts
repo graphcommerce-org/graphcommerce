@@ -1,2 +1,2 @@
 export * from './components/Image'
-export { imageUrl } from './config/config'
+export * from './config/config'

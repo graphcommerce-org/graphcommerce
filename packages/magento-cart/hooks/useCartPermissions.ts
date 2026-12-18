@@ -2,7 +2,7 @@ import { useCustomerSession } from '@graphcommerce/magento-customer/hooks/useCus
 import { permissions } from '@graphcommerce/next-config/config'
 import { useStorefrontConfig } from '@graphcommerce/next-ui'
 
-function useCartPermissions() {
+export function useCartPermissions() {
   return useStorefrontConfig().permissions?.cart ?? permissions?.cart ?? 'ENABLED'
 }
 

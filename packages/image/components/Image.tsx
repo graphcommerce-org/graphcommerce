@@ -34,7 +34,7 @@ if (typeof window === 'undefined') {
 
 export type { ImageLoaderProps, ImageLoader }
 
-type ImageConfig = ImageConfigComplete & { allSizes: number[] }
+export type ImageConfig = ImageConfigComplete & { allSizes: number[] }
 
 type ImageLoaderWithConfig = (resolverProps: ImageLoaderPropsWithConfig) => string
 
