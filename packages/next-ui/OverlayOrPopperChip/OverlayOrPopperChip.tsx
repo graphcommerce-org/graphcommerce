@@ -87,7 +87,7 @@ export function ChipOverlayOrPopper(props: ChipOverlayOrPopperProps) {
             ? (theme) => ({
                 background: theme.lighten(
                   theme.vars.palette.primary.main,
-                  1 - theme.vars.palette.action.hoverOpacity,
+                  `1 - ${theme.vars.palette.action.hoverOpacity}`,
                 ),
                 border: '1px solid transparent',
                 ...theme.applyStyles('dark', {
@@ -99,13 +99,13 @@ export function ChipOverlayOrPopper(props: ChipOverlayOrPopperProps) {
                 '&.MuiChip-clickable:hover': {
                   background: theme.lighten(
                     theme.vars.palette.primary.main,
-                    1 - theme.vars.palette.action.hoverOpacity * 2,
+                    `1 - ${theme.vars.palette.action.hoverOpacity} * 2`,
                   ),
                   border: '1px solid transparent',
                   ...theme.applyStyles('dark', {
                     background: theme.lighten(
                       theme.vars.palette.background.default,
-                      theme.vars.palette.action.hoverOpacity * 2,
+                      `${theme.vars.palette.action.hoverOpacity} * 2`,
                     ),
                   }),
                 },
