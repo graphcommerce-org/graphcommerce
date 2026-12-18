@@ -19,7 +19,7 @@ export function parseParams(
     url,
     filters: {},
     sort: {},
-    search: search ? decodeURIComponent(search) : null,
+    search: search || null,
   }
 
   const typeMap = filterTypes
@@ -97,7 +97,7 @@ export function useRouterFilterParams(props: {
   const [url, query] = extractUrlQuery({ url: path.split(/[?#]/)[0].split('/') })
   if (!url || !query || !filterTypes) return { params, shallow: false }
 
-  const searchParam = url.startsWith('search') ? decodeURI(url.split('/')[1] ?? '') : null
+  const searchParam = url.startsWith('search') ? decodeURIComponent(url.split('/')[1] ?? '') : null
   const clientParams = parseParams(url, query, filterTypes, searchParam)
 
   if (clientParams && !clientParams?.filters.category_uid && params?.filters.category_uid)
