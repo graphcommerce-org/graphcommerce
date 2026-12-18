@@ -10,8 +10,7 @@ export type ComposedSubmitButtonProps = ComposedSubmitRenderComponentProps &
 export const ComposedSubmitButton = forwardRef<HTMLButtonElement, ComposedSubmitButtonProps>(
   (props, ref) => {
     const { buttonState, submit, error, children, onClick, ...otherProps } = props
-    const loading =
-      buttonState.isSubmitting || (buttonState.isSubmitSuccessful && !error) ? true : undefined
+    const loading = buttonState.isSubmitting || (buttonState.isSubmitSuccessful && !error)
 
     return (
       <Button
