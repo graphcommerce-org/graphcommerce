@@ -1,4 +1,5 @@
 import type { MoneyFragment } from '@graphcommerce/magento-store'
+import { magentoVersion } from '@graphcommerce/next-config/config'
 import { filterNonNullableKeys } from '@graphcommerce/next-ui'
 import type { ProductPagePriceFragment } from './ProductPagePrice.gql'
 
@@ -12,7 +13,8 @@ export function getProductTierPrice(
   filterNonNullableKeys(price_tiers, ['quantity', 'final_price'])?.forEach((priceTier) => {
     if (quantity >= priceTier.quantity)
       result = {
-        value: (priceTier.final_price.value ?? 0) / priceTier.quantity,
+        value:
+          (priceTier.final_price.value ?? 0) / (magentoVersion === 247 ? priceTier.quantity : 1),
         currency: priceTier.final_price.currency,
       }
   })
