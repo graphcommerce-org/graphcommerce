@@ -44,6 +44,7 @@ export function ImageSwatchData(props: ImageSwatchDataProps) {
           quality='product'
           width={size === 'small' ? 20 : 40}
           height={size === 'small' ? 20 : 40}
+          layout='fixed'
           alt={value ?? ''}
           className={classes.image}
         />
