@@ -11,4 +11,5 @@ export const getSearchSuggestionsInput: FunctionPlugin<
 > = async (prev, search, context) => ({
   ...(await prev(search, context)),
   analytics: true,
+  clickAnalytics: true,
 })
