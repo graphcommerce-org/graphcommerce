@@ -3,4 +3,11 @@ fragment SimpleCartItem on SimpleCartItem @inject(into: ["CartItem"]) {
     ...SelectedCustomizableOption
   }
   uid
+  product {
+    ... on CustomizableProductInterface {
+      options {
+        uid
+      }
+    }
+  }
 }

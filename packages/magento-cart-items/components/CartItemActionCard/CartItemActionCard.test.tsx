@@ -52,3 +52,28 @@ it('renders a cart item that the cache holds without customizable_options', () =
 
   expect(container.textContent).toContain('Joust Duffle Bag')
 })
+
+it('shows Edit options for a product with options that the customer left empty', () => {
+  const cartItem = {
+    __typename: 'SimpleCartItem',
+    uid: 'MQ==',
+    quantity: 1,
+    customizable_options: [],
+    prices: { price: { value: 10, currency: 'EUR' } },
+    product: {
+      __typename: 'SimpleProduct',
+      uid: 'Mg==',
+      name: 'Joust Duffle Bag',
+      url_key: 'joust-duffle-bag',
+      options: [{ uid: 'Mw==' }],
+    },
+  } as unknown as CartItemFragment
+
+  const { container } = render(
+    <ThemeProvider theme={theme}>
+      <CartItemActionCard cartItem={cartItem} />
+    </ThemeProvider>,
+  )
+
+  expect(container.textContent).toContain('Edit options')
+})

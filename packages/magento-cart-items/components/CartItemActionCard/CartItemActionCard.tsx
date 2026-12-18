@@ -53,7 +53,8 @@ export function CartItemActionCard(props: CartItemActionCardProps) {
   const hasOptions = !(
     (cartItem.__typename === 'SimpleCartItem' || cartItem.__typename === 'VirtualCartItem') &&
     // The success page renders the cart from the cache, which can hold the item without its options.
-    !cartItem.customizable_options?.length
+    !cartItem.customizable_options?.length &&
+    !('options' in cartItem.product && cartItem.product.options?.length)
   )
 
   return (
