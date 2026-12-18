@@ -44,7 +44,12 @@ export async function defaultConfigurableOptionsSelection<Q extends BaseQuery = 
     (v) => v?.product?.uid === simple?.uid,
   )?.attributes
 
-  const selectedOptions = (attributes ?? []).filter(nonNullable).map((a) => a.uid)
+  // ConfigurableProductOptions renders the options by position: field N holds the uid of option N.
+  const selectedOptions = (configurable.configurable_options ?? [])
+    .filter(nonNullable)
+    .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+    .map((option) => attributes?.find((a) => a?.code === option.attribute_code)?.uid)
+    .filter(nonNullable)
 
   /**
    * We're using writeQuery to the Apollo Client cache, to to avoid a second request to the GraphQL
