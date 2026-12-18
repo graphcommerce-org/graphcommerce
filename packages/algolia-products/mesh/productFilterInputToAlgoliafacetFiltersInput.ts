@@ -20,7 +20,7 @@ import { nonNullable } from './utils'
 export function productFilterInputToAlgoliaFacetFiltersInput(
   settings: GetAlgoliaSettingsReturn,
   filters?: InputMaybe<ProductAttributeFilterInput>,
-  query?: string,
+  query?: string | null,
 ) {
   const filterArray: (string | string[])[] = []
   if (!filters) {
