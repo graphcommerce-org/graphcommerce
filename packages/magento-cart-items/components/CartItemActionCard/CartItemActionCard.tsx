@@ -6,6 +6,7 @@ import type { ActionCardProps } from '@graphcommerce/next-ui'
 import {
   ActionCard,
   actionCardImageSizes,
+  extendableComponent,
   filterNonNullableKeys,
   sxx,
 } from '@graphcommerce/next-ui'
@@ -20,6 +21,8 @@ export type CartItemActionCardProps = {
   readOnly?: boolean
   priceModifiers?: PriceModifier[]
 } & Omit<ActionCardProps, 'value' | 'image' | 'title'>
+
+const { classes } = extendableComponent('CartItemActionCard', ['error'] as const)
 
 export function CartItemActionCard(props: CartItemActionCardProps) {
   const {
@@ -184,7 +187,11 @@ export function CartItemActionCard(props: CartItemActionCardProps) {
           {rest.secondaryAction}
 
           {filterNonNullableKeys(errors).map((error) => (
-            <Box sx={{ color: 'error.main', typography: 'body2' }} key={error.message}>
+            <Box
+              className={classes.error}
+              sx={{ color: 'error.main', typography: 'body2' }}
+              key={error.message}
+            >
               {error.message}
             </Box>
           ))}
