@@ -136,13 +136,14 @@ export type ProductsItemsItem = NonNullable<
 }
 
 /**
- * Ensures a GraphQL-safe string from various input types. If the value is:
+ * Ensures a GraphQL-safe value from various input types. If the value is:
  *
  * - An array: returns the first non-empty item as a string
- * - A string: returns it as-is
- * - Anything else: returns an empty string
+ * - A string, number or boolean: returns it as-is
+ * - Anything else: returns null
  */
-export function normalizeValue(value: unknown): string | null {
+export function normalizeValue(value: unknown): string | number | boolean | null {
+  if (typeof value === 'number' || typeof value === 'boolean') return value
   if (!value) return null
   if (typeof value === 'string') return value
   if (Array.isArray(value)) {

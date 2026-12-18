@@ -1,5 +1,5 @@
 import type { Algoliahit } from '@graphcommerce/graphql-mesh'
-import { algoliaHitToMagentoProduct } from './algoliaHitToMagentoProduct'
+import { algoliaHitToMagentoProduct, normalizeValue } from './algoliaHitToMagentoProduct'
 
 const storeConfig = { default_display_currency_code: 'EUR', product_url_suffix: '.html' }
 
@@ -40,5 +40,15 @@ describe('algoliaHitToMagentoProduct', () => {
     expect(minimum_price.regular_price.value).toBe(10)
     expect(maximum_price.regular_price.value).toBe(30)
     expect(maximum_price.final_price.value).toBe(30)
+  })
+})
+
+describe('normalizeValue', () => {
+  it('keeps numbers and booleans', () => {
+    expect([0, 1.5, false, true].map(normalizeValue)).toEqual([0, 1.5, false, true])
+  })
+
+  it('returns the first non-empty string of an array', () => {
+    expect(normalizeValue(['', 'Red', 'Blue'])).toBe('Red')
   })
 })
