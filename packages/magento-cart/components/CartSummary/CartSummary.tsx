@@ -106,7 +106,7 @@ export function CartSummary(props: CartSummaryProps) {
               sx={{ '& .SectionHeader-root': { marginTop: 0, paddingBottom: '8px' } }}
             />
             <Typography variant='body1'>
-              {shipping_addresses?.[0]?.selected_shipping_method?.carrier_title}
+              {shipping_addresses?.[0]?.selected_shipping_method?.carrier_title}{' '}
               {shipping_addresses?.[0]?.selected_shipping_method?.method_title}
             </Typography>
           </Box>
