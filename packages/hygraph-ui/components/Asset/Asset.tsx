@@ -16,6 +16,8 @@ export type AssetProps = {
   sx?: SxProps<Theme>
 } & Omit<ImageProps, 'src' | 'width' | 'height' | 'alt' | 'sx'>
 
+const Video = styled('video')({})
+
 export const Asset = memo<AssetProps>((props) => {
   const { asset, sx = [], unoptimized, ...imgProps } = props
 
@@ -35,7 +37,6 @@ export const Asset = memo<AssetProps>((props) => {
     )
   }
   if (asset.mimeType === 'video/mp4') {
-    const Video = styled('video')({})
     return <Video src={asset.url} autoPlay muted loop playsInline disableRemotePlayback sx={sx} />
   }
   if (process.env.NODE_ENV !== 'production') return <div>{asset.mimeType} not supported</div>
