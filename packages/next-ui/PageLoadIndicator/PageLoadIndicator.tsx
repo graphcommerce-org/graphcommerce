@@ -1,14 +1,14 @@
 import type { LinearProgressProps } from '@mui/material'
-import { LinearProgress } from '@mui/material'
 import { m, motionValue, useTransform } from 'motion/react'
 import { useRouter } from 'next/router'
 import { forwardRef, useEffect, useState } from 'react'
+import { OptimizedLinearProgress } from './OptimizedLinearProgress'
 
 export const showPageLoadIndicator = motionValue(false)
 
 const MLinearProgress = m.create(
   forwardRef((props: Omit<LinearProgressProps, 'style'>, ref: LinearProgressProps['ref']) => (
-    <LinearProgress ref={ref} {...props} />
+    <OptimizedLinearProgress ref={ref} {...props} />
   )),
 )
 
