@@ -1,0 +1,50 @@
+{
+  "name": "row_category",
+  "display_name": "Row Category",
+  "description": "The child categories of the current category. Shows on category pages only.",
+  "created_at": "2026-12-16T15:49:10.000Z",
+  "updated_at": "2026-12-16T15:49:10.000Z",
+  "id": 172229805192856,
+  "schema": {
+    "variant": {
+      "type": "option",
+      "pos": 0,
+      "display_name": "Variant",
+      "default_value": "ImageLabelSwiper",
+      "source": "self",
+      "options": [
+        {
+          "name": "Image Label Swiper",
+          "value": "ImageLabelSwiper"
+        },
+        {
+          "name": "Grid",
+          "value": "Grid"
+        }
+      ],
+      "id": "Y_SAx9gYxMcIlBP1EtbldQ"
+    },
+    "title": {
+      "type": "text",
+      "pos": 1,
+      "translatable": true,
+      "display_name": "Title",
+      "id": "inmGxMUtUgDeg1Y_N7URYw"
+    }
+  },
+  "image": null,
+  "preview_field": "title",
+  "is_root": false,
+  "preview_tmpl": null,
+  "is_nestable": true,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "Row Category",
+  "component_group_uuid": "027fdad5-acf1-44d3-b3c6-607815b14ccc",
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}

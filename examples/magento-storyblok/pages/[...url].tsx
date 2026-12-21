@@ -51,6 +51,7 @@ import {
   ProductListLayoutDefault,
   ProductListLayoutSidebar,
 } from '../components'
+import { RowCategory } from '../components/Storyblok/RowCategory/RowCategory'
 import { RowProduct } from '../components/Storyblok/RowProduct/RowProduct'
 import { RowRenderer } from '../components/Storyblok/RowRenderer'
 import type { CategoryPageQuery } from '../graphql/CategoryPage.gql'
@@ -150,6 +151,9 @@ function CategoryPage(props: CategoryProps) {
           renderer={{
             row_product: (rowProps) => (
               <RowProduct {...rowProps} items={products?.items?.slice(0, 8)} />
+            ),
+            row_category: (rowProps) => (
+              <RowCategory {...rowProps} categories={category?.children} />
             ),
           }}
         />

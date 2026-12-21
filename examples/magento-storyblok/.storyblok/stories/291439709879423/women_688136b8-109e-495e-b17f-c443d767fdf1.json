@@ -16,6 +16,12 @@
     "_uid": "115d8117-8f0e-4db9-a923-ce7838e438e9",
     "body": [
       {
+        "_uid": "c2ae4293-8166-4f8b-b7a1-7e9571f30bb6",
+        "component": "row_category",
+        "variant": "ImageLabelSwiper",
+        "title": "Shop by style"
+      },
+      {
         "_uid": "5b476ed4-966e-48c4-bb2d-5d7b73bca1ef",
         "asset": {
           "id": null,

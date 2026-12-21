@@ -54,6 +54,7 @@ export interface StoryblokPage {
     | StoryblokRowProduct
     | StoryblokRowPdp
     | StoryblokRowBlogContent
+    | StoryblokRowCategory
   )[];
   related_pages?: StoryblokPageLink[];
   component: "page";
@@ -85,6 +86,17 @@ export interface StoryblokRowButtonLinkList {
   title?: string;
   links?: StoryblokLinkItem[];
   component: "row_button_link_list";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
+export interface StoryblokRowCategory {
+  variant?: {
+    [k: string]: unknown;
+  };
+  title?: string;
+  component: "row_category";
   _uid: string;
   _editable?: string | undefined;
   [k: string]: unknown;

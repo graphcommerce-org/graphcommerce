@@ -9,6 +9,7 @@ import { useRouter } from 'next/router'
 import { StoryblokFallback } from '../components/Storyblok/Fallback'
 import { RowBlogContent } from '../components/Storyblok/RowBlogContent/RowBlogContent'
 import { RowButtonLinkList } from '../components/Storyblok/RowButtonLinkList/RowButtonLinkList'
+import { RowCategory } from '../components/Storyblok/RowCategory/RowCategory'
 import { RowColumnOne } from '../components/Storyblok/RowColumnOne/RowColumnOne'
 import { RowColumnThree } from '../components/Storyblok/RowColumnThree/RowColumnThree'
 import { RowColumnTwo } from '../components/Storyblok/RowColumnTwo/RowColumnTwo'
@@ -41,9 +42,9 @@ export async function fetchGlobalConfig(opts?: FetchStoryOpts): Promise<GlobalCo
 /**
  * Reads the Storyblok Visual Editor mode and language from the page's query string. Used by the
  * `useStoryblokState` wrappers below to decide whether to enable bridge subscription + product
- * resolution and to refetch in the editor-selected language. Outside the editor (regular
- * visitors and soft navs) `initialStory` is already fully resolved by `fetchStory` in
- * `getStaticProps` so the inner hook short-circuits via `skip: true`.
+ * resolution and to refetch in the editor-selected language. Outside the editor (regular visitors
+ * and soft navs) `initialStory` is already fully resolved by `fetchStory` in `getStaticProps` so
+ * the inner hook short-circuits via `skip: true`.
  */
 export function useEditorState() {
   const query = useRouter().query
@@ -70,6 +71,7 @@ export const getStoryblokApi = storyblokInit({
   components: {
     row_blog_content: RowBlogContent,
     row_button_link_list: RowButtonLinkList,
+    row_category: RowCategory,
     row_column_one: RowColumnOne,
     row_column_two: RowColumnTwo,
     row_column_three: RowColumnThree,
