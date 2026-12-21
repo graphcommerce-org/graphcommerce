@@ -11,6 +11,7 @@ import { ContentButton } from '../components/Storyblok/ContentButton/ContentButt
 import { StoryblokFallback } from '../components/Storyblok/Fallback'
 import { RowAccordion } from '../components/Storyblok/RowAccordion/RowAccordion'
 import { RowAsset } from '../components/Storyblok/RowAsset/RowAsset'
+import { RowBlog } from '../components/Storyblok/RowBlog/RowBlog'
 import { RowBlogContent } from '../components/Storyblok/RowBlogContent/RowBlogContent'
 import { RowButtonLinkList } from '../components/Storyblok/RowButtonLinkList/RowButtonLinkList'
 import { RowCallout } from '../components/Storyblok/RowCallout/RowCallout'
@@ -78,6 +79,7 @@ export const getStoryblokApi = storyblokInit({
     content_button: ContentButton,
     row_accordion: RowAccordion,
     row_asset: RowAsset,
+    row_blog: RowBlog,
     row_blog_content: RowBlogContent,
     row_button_link_list: RowButtonLinkList,
     row_callout: RowCallout,

@@ -1,0 +1,41 @@
+{
+  "name": "row_blog",
+  "display_name": "Row Blog",
+  "description": "A swiper of the latest blog posts.",
+  "created_at": "2026-12-16T15:49:10.000Z",
+  "updated_at": "2026-12-16T15:49:10.000Z",
+  "id": 171071886481651,
+  "schema": {
+    "title": {
+      "type": "text",
+      "pos": 0,
+      "translatable": true,
+      "display_name": "Title",
+      "id": "PAxIbwlS-IZYVKvAkVMtjg"
+    },
+    "count": {
+      "type": "number",
+      "pos": 1,
+      "display_name": "Number of blog posts",
+      "default_value": "4",
+      "min_value": 1,
+      "max_value": 24,
+      "id": "7aT3uVm_uXFCAkyFpA7qEg"
+    }
+  },
+  "image": null,
+  "preview_field": "title",
+  "is_root": false,
+  "preview_tmpl": null,
+  "is_nestable": true,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "Row Blog",
+  "component_group_uuid": "027fdad5-acf1-44d3-b3c6-607815b14ccc",
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}

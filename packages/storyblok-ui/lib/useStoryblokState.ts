@@ -5,30 +5,28 @@ import {
   type SbBlokData,
 } from '@storyblok/react'
 import { useEffect, useRef, useState } from 'react'
-import { fetchStory } from './fetch'
-import { resolveStoryblokProducts } from './resolveProducts'
+import { fetchStory, resolveStoryblokBloks } from './fetch'
 
 export type UseStoryblokStateOptions = {
   /**
-   * Skip the bridge subscription and client-side product resolution. Pass
-   * `true` outside the Storyblok Visual Editor — `initialStory` is already
-   * fully resolved by `fetchStory` in `getStaticProps`.
+   * Skip the bridge subscription and client-side product resolution. Pass `true` outside the
+   * Storyblok Visual Editor — `initialStory` is already fully resolved by `fetchStory` in
+   * `getStaticProps`.
    */
   skip?: boolean
   /**
-   * Storyblok language code the Visual Editor is currently showing. When
-   * different from `initialStory`'s language, the hook refetches the story
-   * in this language on mount so the editor preview matches the editor's
-   * sidebar selection regardless of which GraphCommerce storefront the page
-   * renders in. Empty string means "Storyblok-default language".
+   * Storyblok language code the Visual Editor is currently showing. When different from
+   * `initialStory`'s language, the hook refetches the story in this language on mount so the editor
+   * preview matches the editor's sidebar selection regardless of which GraphCommerce storefront the
+   * page renders in. Empty string means "Storyblok-default language".
    */
   editorLanguage?: string
 }
 
 /**
- * Wraps `useStoryblokState` and resolves product data for `row_product` bloks client-side. This
- * enables live product previews in the Storyblok visual editor when `magento_product_skus` or
- * `magento_category_id` fields are changed.
+ * Wraps `useStoryblokState` and resolves the data of the bloks client-side with
+ * `resolveStoryblokBloks`. This enables live previews in the Storyblok visual editor when a field
+ * such as `magento_product_skus` changes.
  *
  * The generic `T` lets the caller narrow the returned `content` to an auto-generated Storyblok
  * content type.
@@ -63,15 +61,13 @@ export function useStoryblokState<T = SbBlokData>(
         : initialStory.full_slug
 
     let cancelled = false
-    fetchStory(baseSlug, { preview: true, language: editorLanguage }, client).then(
-      (result) => {
-        if (cancelled) return
-        const fetched = result.data?.story
-        if (!fetched) return
-        prevStoryRef.current = fetched
-        setResolvedStory(fetched as typeof story)
-      },
-    )
+    fetchStory(baseSlug, { preview: true, language: editorLanguage }, client).then((result) => {
+      if (cancelled) return
+      const fetched = result.data?.story
+      if (!fetched) return
+      prevStoryRef.current = fetched
+      setResolvedStory(fetched as typeof story)
+    })
     return () => {
       cancelled = true
     }
@@ -90,10 +86,12 @@ export function useStoryblokState<T = SbBlokData>(
     }
 
     const cloned = JSON.parse(JSON.stringify(story)) as typeof story
-    resolveStoryblokProducts((cloned!.content as { body: never }).body, client).then(() =>
-      setResolvedStory(cloned),
-    )
-  }, [skip, story, client])
+    resolveStoryblokBloks(
+      (cloned!.content as { body: never }).body,
+      { preview: true, language: editorLanguage },
+      client,
+    ).then(() => setResolvedStory(cloned))
+  }, [skip, story, client, editorLanguage])
 
   const finalStory = skip ? initialStory : resolvedStory
   return (finalStory as ISbStoryData<T> | null) ?? null

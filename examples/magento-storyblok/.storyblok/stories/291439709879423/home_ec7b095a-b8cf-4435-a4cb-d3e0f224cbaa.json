@@ -1073,6 +1073,12 @@
         ]
       },
       {
+        "_uid": "0b20cb62-125c-4435-9e69-7b61958c1b00",
+        "component": "row_blog",
+        "title": "From the blog",
+        "count": "4"
+      },
+      {
         "_uid": "65699ff0-7ed3-46f1-8297-3defe400f502",
         "component": "row_accordion",
         "source": "global",

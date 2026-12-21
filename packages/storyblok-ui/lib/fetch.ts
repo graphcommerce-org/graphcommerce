@@ -8,6 +8,7 @@ import {
   type ISbStoryData,
   type SbBlokData,
 } from '@storyblok/react'
+import { findBloks } from './findBloks'
 import { resolveStoryblokProducts } from './resolveProducts'
 
 export type StoryblokStory = ISbStoryData<SbBlokData & { body?: SbBlokData[] }>
@@ -17,16 +18,15 @@ export type FetchStoryOpts = {
   locale?: string
   defaultLocale?: string
   /**
-   * Storyblok component-field paths whose UUID references should be hydrated
-   * into full story objects in the response (e.g. `row_button_link_list.links`).
+   * Storyblok component-field paths whose UUID references should be hydrated into full story
+   * objects in the response (e.g. `row_button_link_list.links`).
    */
   resolveRelations?: string | string[]
   /**
-   * Direct Storyblok language override. When set, takes precedence over the
-   * storefront-config based `storyblokLocale` and the locale-prefix fallback.
-   * Empty string means "no `language` param" — Storyblok serves its space
-   * default. Used by `useStoryblokState` to refetch in the editor's selected
-   * language.
+   * Direct Storyblok language override. When set, takes precedence over the storefront-config based
+   * `storyblokLocale` and the locale-prefix fallback. Empty string means "no `language` param" —
+   * Storyblok serves its space default. Used by `useStoryblokState` to refetch in the editor's
+   * selected language.
    */
   language?: string
 }
@@ -43,8 +43,8 @@ const MAX_RETRIES = 3
  * therefore stays frozen at the process-start `cv` until the process restarts. On long-lived
  * servers (e.g. multi-pod Kubernetes) this means published edits never become visible.
  *
- * Freshness is push-based: {@link requestStoryblokCacheVersionRefresh} publishes a renew signal
- * that every server picks up. This TTL is the failsafe for deployments where that signal cannot be
+ * Freshness is push-based: {@link requestStoryblokCacheVersionRefresh} publishes a renew signal that
+ * every server picks up. This TTL is the failsafe for deployments where that signal cannot be
  * shared, so it is never disabled entirely — an undelivered signal has to degrade to stale content,
  * not to frozen content.
  *
@@ -341,9 +341,45 @@ async function isKnownSlug(slug: string): Promise<boolean | undefined> {
   return slugs ? slugs.has(normalizeSlug(slug)) : undefined
 }
 
+export type RowBlogBlok = SbBlokData & {
+  component: 'row_blog'
+  count?: string
+  items?: StoryblokStory[]
+}
+
 /**
- * Fetch a single story by slug. When `apolloClient` is provided, resolves product data for
- * row_product bloks.
+ * Mutates the bloks in-place, attaching the data that a blok does not hold itself: the products of
+ * row_product bloks and the latest blog stories of row_blog bloks.
+ */
+export async function resolveStoryblokBloks(
+  body: SbBlokData[],
+  opts: FetchStoryOpts = {},
+  apolloClient?: ApolloClient,
+) {
+  const { preview, locale, defaultLocale, language } = opts
+
+  await Promise.all([
+    apolloClient && resolveStoryblokProducts(body, apolloClient),
+    ...findBloks<RowBlogBlok>(body, 'row_blog').map(async (blok) => {
+      const { stories } = await fetchStories({
+        preview,
+        locale,
+        defaultLocale,
+        ...(language && { language }),
+        starts_with: 'blog/',
+        excluding_slugs: 'blog/,blog/tagged/*',
+        excluding_fields: 'body',
+        sort_by: 'content.date:desc',
+        per_page: Number(blok.count) || 4,
+      })
+      blok.items = stories
+    }),
+  ])
+}
+
+/**
+ * Fetch a single story by slug and resolve the data of its bloks with `resolveStoryblokBloks`. Pass
+ * `apolloClient` to resolve product data.
  */
 export async function fetchStory(
   slug: string,
@@ -361,8 +397,8 @@ export async function fetchStory(
     const result = await fetchWithRetry(() =>
       getStoryblokApi().get(`cdn/stories/${slug}`, sbParams(opts)),
     )
-    if (apolloClient && result.data?.story?.content?.body) {
-      await resolveStoryblokProducts(result.data.story.content.body, apolloClient)
+    if (result.data?.story?.content?.body) {
+      await resolveStoryblokBloks(result.data.story.content.body, opts, apolloClient)
     }
     return result
   } catch (error) {

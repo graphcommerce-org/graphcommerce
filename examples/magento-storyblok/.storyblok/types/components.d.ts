@@ -98,6 +98,7 @@ export interface StoryblokPage {
     | StoryblokRowAccordion
     | StoryblokRowAsset
     | StoryblokRowCategory
+    | StoryblokRowBlog
     | StoryblokRowCallout
   )[];
   related_pages?: StoryblokPageLink[];
@@ -134,6 +135,15 @@ export interface StoryblokRowAccordion {
 export interface StoryblokRowAsset {
   asset: StoryblokContentAsset[];
   component: "row_asset";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
+export interface StoryblokRowBlog {
+  title?: string;
+  count?: string;
+  component: "row_blog";
   _uid: string;
   _editable?: string | undefined;
   [k: string]: unknown;
