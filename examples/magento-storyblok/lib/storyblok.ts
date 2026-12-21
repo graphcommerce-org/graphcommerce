@@ -25,6 +25,7 @@ import { RowPdp } from '../components/Storyblok/RowPdp/RowPdp'
 import { RowProduct } from '../components/Storyblok/RowProduct/RowProduct'
 import { RowQuote } from '../components/Storyblok/RowQuote/RowQuote'
 import { RowServiceOptions } from '../components/Storyblok/RowServiceOptions/RowServiceOptions'
+import { RowShopTheLookSwiper } from '../components/Storyblok/RowShopTheLookSwiper/RowShopTheLookSwiper'
 import { RowSpecialBanner } from '../components/Storyblok/RowSpecialBanner/RowSpecialBanner'
 import type { StoryblokGlobalConfig, StoryblokPage } from '../components/Storyblok/types'
 
@@ -93,6 +94,7 @@ export const getStoryblokApi = storyblokInit({
     row_product: RowProduct,
     row_quote: RowQuote,
     row_service_options: RowServiceOptions,
+    row_shop_the_look_swiper: RowShopTheLookSwiper,
     row_special_banner: RowSpecialBanner,
   },
   enableFallbackComponent: true,

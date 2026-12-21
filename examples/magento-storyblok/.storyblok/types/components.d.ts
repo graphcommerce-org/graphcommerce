@@ -100,6 +100,7 @@ export interface StoryblokPage {
     | StoryblokRowCategory
     | StoryblokRowBlog
     | StoryblokRowCallout
+    | StoryblokRowShopTheLookSwiper
   )[];
   related_pages?: StoryblokPageLink[];
   component: "page";
@@ -291,12 +292,42 @@ export interface StoryblokRowServiceOptions {
   [k: string]: unknown;
 }
 
+export interface StoryblokRowShopTheLookSwiper {
+  title?: string;
+  shop_the_look_items: StoryblokShopTheLookItem[];
+  component: "row_shop_the_look_swiper";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
 export interface StoryblokRowSpecialBanner {
   asset?: StoryblokAsset;
   copy?: StoryblokRichTextDoc;
   page_links?: StoryblokPageLink[];
   topic?: string;
   component: "row_special_banner";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
+export interface StoryblokShopTheLookHotspot {
+  sku: string;
+  x: string;
+  y: string;
+  component: "shop_the_look_hotspot";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
+export interface StoryblokShopTheLookItem {
+  asset: StoryblokAsset;
+  hotspots?: StoryblokShopTheLookHotspot[];
+  asset_mobile?: StoryblokAsset;
+  hotspots_mobile?: StoryblokShopTheLookHotspot[];
+  component: "shop_the_look_item";
   _uid: string;
   _editable?: string | undefined;
   [k: string]: unknown;

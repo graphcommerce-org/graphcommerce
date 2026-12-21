@@ -10,6 +10,7 @@ import {
 } from '@storyblok/react'
 import { findBloks } from './findBloks'
 import { resolveStoryblokProducts } from './resolveProducts'
+import { resolveStoryblokShopTheLook } from './resolveShopTheLook'
 
 export type StoryblokStory = ISbStoryData<SbBlokData & { body?: SbBlokData[] }>
 
@@ -349,7 +350,7 @@ export type RowBlogBlok = SbBlokData & {
 
 /**
  * Mutates the bloks in-place, attaching the data that a blok does not hold itself: the products of
- * row_product bloks and the latest blog stories of row_blog bloks.
+ * row_product and shop_the_look_hotspot bloks, and the latest blog stories of row_blog bloks.
  */
 export async function resolveStoryblokBloks(
   body: SbBlokData[],
@@ -360,6 +361,7 @@ export async function resolveStoryblokBloks(
 
   await Promise.all([
     apolloClient && resolveStoryblokProducts(body, apolloClient),
+    apolloClient && resolveStoryblokShopTheLook(body, apolloClient),
     ...findBloks<RowBlogBlok>(body, 'row_blog').map(async (blok) => {
       const { stories } = await fetchStories({
         preview,

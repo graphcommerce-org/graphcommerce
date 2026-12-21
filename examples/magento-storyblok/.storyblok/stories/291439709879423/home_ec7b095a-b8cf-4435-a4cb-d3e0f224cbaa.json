@@ -925,6 +925,123 @@
         "magento_product_skus": "GC-40-SOCK"
       },
       {
+        "_uid": "0e5c1be7-58bb-4f86-b53f-b850ac98c1d6",
+        "component": "row_shop_the_look_swiper",
+        "title": "Shop the look",
+        "shop_the_look_items": [
+          {
+            "_uid": "528ba2ad-9d98-4f3c-8bd9-4c9f58982aab",
+            "component": "shop_the_look_item",
+            "asset": {
+              "id": 253223775288092,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/1920x823/32e64c852e/shop-the-look-socks.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "hotspots": [
+              {
+                "_uid": "a6898cb2-402b-47f7-9405-55cad5bbe415",
+                "component": "shop_the_look_hotspot",
+                "sku": "GC-894-SOCK",
+                "x": "43",
+                "y": "78"
+              },
+              {
+                "_uid": "57ca83fa-88e1-4bd1-8fd2-4cad72b8dd92",
+                "component": "shop_the_look_hotspot",
+                "sku": "GC-367-SOCK",
+                "x": "56",
+                "y": "66"
+              }
+            ],
+            "asset_mobile": {
+              "id": 253227816139996,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/1024x1280/101368b1c2/shop-the-look-socks-mobile.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "hotspots_mobile": [
+              {
+                "_uid": "86d98cde-e4b0-4115-b85f-4d829aedfabd",
+                "component": "shop_the_look_hotspot",
+                "sku": "GC-894-SOCK",
+                "x": "38",
+                "y": "70"
+              },
+              {
+                "_uid": "889d77b5-8d2a-442f-b570-569090be98a8",
+                "component": "shop_the_look_hotspot",
+                "sku": "GC-367-SOCK",
+                "x": "62",
+                "y": "62"
+              }
+            ]
+          },
+          {
+            "_uid": "197e4c64-0a93-46b8-8997-5b6fe9a0fe77",
+            "component": "shop_the_look_item",
+            "asset": {
+              "id": 253223775623965,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/2160x926/6df892049f/shop-the-look-composition.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "hotspots": [
+              {
+                "_uid": "a294d802-3945-4369-8423-7bae23ee90dc",
+                "component": "shop_the_look_hotspot",
+                "sku": "GC-366-SOCK",
+                "x": "50",
+                "y": "50"
+              }
+            ],
+            "asset_mobile": {
+              "id": 253227816492253,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/1152x1440/a476061575/shop-the-look-composition-mobile.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "hotspots_mobile": [
+              {
+                "_uid": "bc0d4f5d-6cb4-4007-9709-53c3108d9cc9",
+                "component": "shop_the_look_hotspot",
+                "sku": "GC-366-SOCK",
+                "x": "50",
+                "y": "50"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "_uid": "00be4547-83ae-4c54-8ae2-bfc0622b5131",
         "component": "row_links",
         "variant": "Grid",
