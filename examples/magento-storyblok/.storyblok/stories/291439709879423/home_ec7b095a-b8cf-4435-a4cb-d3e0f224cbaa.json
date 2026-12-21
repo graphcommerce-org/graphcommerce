@@ -925,6 +925,154 @@
         "magento_product_skus": "GC-40-SOCK"
       },
       {
+        "_uid": "00be4547-83ae-4c54-8ae2-bfc0622b5131",
+        "component": "row_links",
+        "variant": "Grid",
+        "title": "Collections",
+        "copy": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "page_links": [
+          {
+            "url": {
+              "id": "",
+              "url": "/men/70s",
+              "linktype": "url",
+              "fieldtype": "multilink",
+              "cached_url": "/men/70s"
+            },
+            "_uid": "df11f569-6570-4da4-bf29-d4532bbb1d4e",
+            "asset": {
+              "id": 165401986895815,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/800x1200/42ff148d93/70s.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "title": "70s",
+            "component": "page_link",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph"
+                }
+              ]
+            }
+          },
+          {
+            "url": {
+              "id": "",
+              "url": "/men/art",
+              "linktype": "url",
+              "fieldtype": "multilink",
+              "cached_url": "/men/art"
+            },
+            "_uid": "b50b249f-4aaa-4c9a-8707-b0949b74e8cb",
+            "asset": {
+              "id": 165392005584238,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/800x1200/d93923c328/art.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "title": "Art",
+            "component": "page_link",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph"
+                }
+              ]
+            }
+          },
+          {
+            "url": {
+              "id": "",
+              "url": "/men/chromo",
+              "linktype": "url",
+              "fieldtype": "multilink",
+              "cached_url": "/men/chromo"
+            },
+            "_uid": "3497c887-3a2f-4c5b-bc5b-eef0b1d9d4d3",
+            "asset": {
+              "id": 165401986908104,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/800x1200/2f58cb5a61/chromo.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "title": "Chromo",
+            "component": "page_link",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph"
+                }
+              ]
+            }
+          },
+          {
+            "url": {
+              "id": "",
+              "url": "/men/modest",
+              "linktype": "url",
+              "fieldtype": "multilink",
+              "cached_url": "/men/modest"
+            },
+            "_uid": "a19be87f-5d81-4126-b3a8-65b6df57db93",
+            "asset": {
+              "id": 165401986969545,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/800x1200/92e9fef97a/modest.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "title": "Modest",
+            "component": "page_link",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
         "_uid": "86217c6b-3d16-4a21-af2a-f86ed85014eb",
         "copy": {
           "type": "doc",

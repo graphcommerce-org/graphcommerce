@@ -265,6 +265,86 @@
             ]
           }
         ]
+      },
+      {
+        "_uid": "bedf3f76-1ae6-4cf7-a5d1-0660d97c8791",
+        "component": "row_links",
+        "variant": "Button",
+        "title": "More help",
+        "copy": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "page_links": [
+          {
+            "url": {
+              "id": "",
+              "url": "/service/brands-and-sizes",
+              "linktype": "url",
+              "fieldtype": "multilink",
+              "cached_url": "/service/brands-and-sizes"
+            },
+            "_uid": "af810c3a-e1af-424f-8d77-fb834d0fa8d8",
+            "asset": {
+              "id": null,
+              "alt": null,
+              "name": "",
+              "focus": null,
+              "title": null,
+              "source": null,
+              "filename": "",
+              "copyright": null,
+              "fieldtype": "asset",
+              "meta_data": {}
+            },
+            "title": "Brands and sizes",
+            "component": "page_link",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph"
+                }
+              ]
+            }
+          },
+          {
+            "url": {
+              "id": "",
+              "url": "/service/do-you-do-back-orders",
+              "linktype": "url",
+              "fieldtype": "multilink",
+              "cached_url": "/service/do-you-do-back-orders"
+            },
+            "_uid": "585706e4-0e99-4d23-ae87-0a7e753fe214",
+            "asset": {
+              "id": null,
+              "alt": null,
+              "name": "",
+              "focus": null,
+              "title": null,
+              "source": null,
+              "filename": "",
+              "copyright": null,
+              "fieldtype": "asset",
+              "meta_data": {}
+            },
+            "title": "Back orders",
+            "component": "page_link",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph"
+                }
+              ]
+            }
+          }
+        ]
       }
     ],
     "date": "",
