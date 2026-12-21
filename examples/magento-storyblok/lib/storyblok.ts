@@ -7,6 +7,7 @@ import {
 import { apiPlugin, storyblokInit, type ISbStoryData } from '@storyblok/react'
 import { useRouter } from 'next/router'
 import { StoryblokFallback } from '../components/Storyblok/Fallback'
+import { RowAccordion } from '../components/Storyblok/RowAccordion/RowAccordion'
 import { RowBlogContent } from '../components/Storyblok/RowBlogContent/RowBlogContent'
 import { RowButtonLinkList } from '../components/Storyblok/RowButtonLinkList/RowButtonLinkList'
 import { RowCategory } from '../components/Storyblok/RowCategory/RowCategory'
@@ -69,6 +70,7 @@ export const getStoryblokApi = storyblokInit({
   accessToken: storyblok.accessToken,
   use: [apiPlugin],
   components: {
+    row_accordion: RowAccordion,
     row_blog_content: RowBlogContent,
     row_button_link_list: RowButtonLinkList,
     row_category: RowCategory,

@@ -179,6 +179,59 @@
         ]
       },
       {
+        "_uid": "a523d4cd-b180-4dad-aa1f-acfa44d8048b",
+        "component": "row_accordion",
+        "source": "manual",
+        "source_key": "",
+        "topic": "Frequently asked questions",
+        "items": [
+          {
+            "_uid": "758e8a5c-54a5-4641-bda5-b42c38dfe328",
+            "component": "accordion_item",
+            "question": "How do I contact customer service?",
+            "answer": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Use the contact form, the chat or the phone number on this page.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "_uid": "f029cd05-981f-4388-ace5-b23e128db761",
+            "component": "accordion_item",
+            "question": "Where do I find my invoices?",
+            "answer": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Sign in and open the order in your account. Each order has its invoice.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
         "_uid": "7c83e1f4-32d1-429d-b32b-82fe047b53bf",
         "component": "row_hero_banner",
         "variant": "Half",

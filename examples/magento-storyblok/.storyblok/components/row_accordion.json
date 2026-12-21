@@ -1,0 +1,68 @@
+{
+  "name": "row_accordion",
+  "display_name": "Row Accordion",
+  "description": "A topic above a list of questions that open their answer.",
+  "created_at": "2026-12-16T15:49:10.000Z",
+  "updated_at": "2026-12-16T15:49:10.000Z",
+  "id": 170944124970977,
+  "schema": {
+    "source": {
+      "type": "option",
+      "pos": 0,
+      "display_name": "Source",
+      "default_value": "manual",
+      "source": "self",
+      "options": [
+        {
+          "name": "Items of this row",
+          "value": "manual"
+        },
+        {
+          "name": "FAQ group of the global config",
+          "value": "global"
+        }
+      ],
+      "id": "wbPpR56i9nNb_fnXBN1FzA"
+    },
+    "source_key": {
+      "type": "text",
+      "pos": 1,
+      "display_name": "FAQ group key",
+      "description": "The key of a FAQ Group in Global Config → FAQ. Applies to the source 'FAQ group' only.",
+      "id": "g_ldeyhsx42WEW0fxgyAsg"
+    },
+    "topic": {
+      "type": "text",
+      "pos": 2,
+      "translatable": true,
+      "display_name": "Topic",
+      "id": "AJWwn6oSrstzCejCb7J9yw"
+    },
+    "items": {
+      "type": "bloks",
+      "pos": 3,
+      "display_name": "Items",
+      "restrict_type": "",
+      "restrict_components": true,
+      "component_whitelist": [
+        "accordion_item"
+      ],
+      "id": "g6fN51xgoQFSkVyWLZTD6Q"
+    }
+  },
+  "image": null,
+  "preview_field": "topic",
+  "is_root": false,
+  "preview_tmpl": null,
+  "is_nestable": true,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "Row Accordion",
+  "component_group_uuid": "027fdad5-acf1-44d3-b3c6-607815b14ccc",
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}

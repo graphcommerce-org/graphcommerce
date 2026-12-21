@@ -105,6 +105,28 @@
         "link"
       ],
       "id": "fhIA_wDKy6wh3xfAzcO4mA"
+    },
+    "tab_faq": {
+      "type": "tab",
+      "pos": 9,
+      "display_name": "FAQ",
+      "keys": [
+        "faq_groups"
+      ],
+      "id": "AjNwQH0BeBtVKmmWB3pCug",
+      "name": "tab_faq"
+    },
+    "faq_groups": {
+      "type": "bloks",
+      "pos": 10,
+      "display_name": "FAQ Groups",
+      "description": "Lists of questions that a Row Accordion shows through the key of the group.",
+      "restrict_type": "",
+      "restrict_components": true,
+      "component_whitelist": [
+        "faq_group"
+      ],
+      "id": "xLfFKAzJzbcOmMQQ8ARHZg"
     }
   },
   "image": null,

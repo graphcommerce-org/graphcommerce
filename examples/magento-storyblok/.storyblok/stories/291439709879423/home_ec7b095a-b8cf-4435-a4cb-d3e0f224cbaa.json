@@ -1073,6 +1073,14 @@
         ]
       },
       {
+        "_uid": "65699ff0-7ed3-46f1-8297-3defe400f502",
+        "component": "row_accordion",
+        "source": "global",
+        "source_key": "orders",
+        "topic": "",
+        "items": []
+      },
+      {
         "_uid": "86217c6b-3d16-4a21-af2a-f86ed85014eb",
         "copy": {
           "type": "doc",
