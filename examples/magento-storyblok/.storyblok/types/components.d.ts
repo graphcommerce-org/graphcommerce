@@ -13,6 +13,16 @@ export interface StoryblokGlobalConfig {
   [k: string]: unknown;
 }
 
+export interface StoryblokHeroBanner {
+  asset?: StoryblokAsset;
+  copy?: StoryblokRichTextDoc;
+  page_links?: StoryblokPageLink[];
+  component: "hero_banner";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
 export interface StoryblokLinkItem {
   title?: string;
   target?: Exclude<StoryblokMultilink, {linktype?: "email"} | {linktype?: "asset"}>;
@@ -111,9 +121,10 @@ export interface StoryblokRowColumnTwo {
 }
 
 export interface StoryblokRowHeroBanner {
-  asset?: StoryblokAsset;
-  copy?: StoryblokRichTextDoc;
-  page_links?: StoryblokPageLink[];
+  variant?: {
+    [k: string]: unknown;
+  };
+  hero_banners: StoryblokHeroBanner[];
   component: "row_hero_banner";
   _uid: string;
   _editable?: string | undefined;

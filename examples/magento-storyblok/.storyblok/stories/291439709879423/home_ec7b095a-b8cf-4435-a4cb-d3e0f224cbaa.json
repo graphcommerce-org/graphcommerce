@@ -17,132 +17,229 @@
     "body": [
       {
         "_uid": "c512a46c-cb26-4fed-8e05-6209cbe3b840",
-        "copy": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "attrs": {
-                "textAlign": null
-              },
-              "content": [
-                {
-                  "text": "A journey through creativity",
-                  "type": "text"
-                }
-              ]
-            },
-            {
-              "type": "heading",
-              "attrs": {
-                "level": 1,
-                "textAlign": null
-              },
-              "content": [
-                {
-                  "text": "Discover",
-                  "type": "text",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "text": " beauty beyond boundaries.",
-                  "type": "text"
-                }
-              ]
-            }
-          ]
-        },
-        "asset": {
-          "id": 164355657721287,
-          "alt": "",
-          "name": "",
-          "focus": "",
-          "title": "",
-          "source": "",
-          "filename": "https://a.storyblok.com/f/291439709879423/x/8626ecde54/homepage-hero-video.mp4",
-          "copyright": "",
-          "fieldtype": "asset",
-          "meta_data": {},
-          "is_external_url": false
-        },
         "component": "row_hero_banner",
-        "page_links": [
+        "variant": "Swipeable",
+        "hero_banners": [
           {
-            "url": {
-              "id": "",
-              "url": "/men/art",
-              "linktype": "url",
-              "fieldtype": "multilink",
-              "cached_url": "/men/art"
-            },
-            "_uid": "21e0d2ce-1556-41d2-8eda-a73f89712675",
+            "_uid": "dbff8f26-0e44-4e85-afd9-9a5cdfb10da9",
+            "component": "hero_banner",
             "asset": {
-              "id": null,
-              "alt": null,
+              "id": 164355657721287,
+              "alt": "",
               "name": "",
-              "focus": null,
-              "title": null,
-              "source": null,
-              "filename": "",
-              "copyright": null,
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/x/8626ecde54/homepage-hero-video.mp4",
+              "copyright": "",
               "fieldtype": "asset",
-              "meta_data": {}
+              "meta_data": {},
+              "is_external_url": false
             },
-            "title": "Shop Art",
-            "component": "page_link",
-            "description": {
+            "copy": {
               "type": "doc",
               "content": [
                 {
-                  "type": "paragraph"
-                }
-              ]
-            }
-          }
-        ],
-        "copy__i18n__nl": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "attrs": {
-                "textAlign": null
-              },
-              "content": [
-                {
-                  "text": "Rol je mouwen op",
-                  "type": "text"
-                }
-              ]
-            },
-            {
-              "type": "heading",
-              "attrs": {
-                "level": 1,
-                "textAlign": null
-              },
-              "content": [
-                {
-                  "text": "Ontdek",
-                  "type": "text",
-                  "marks": [
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
                     {
-                      "type": "bold"
+                      "text": "A journey through creativity",
+                      "type": "text"
                     }
                   ]
                 },
                 {
-                  "text": " de kunstcollectie.",
-                  "type": "text"
+                  "type": "heading",
+                  "attrs": {
+                    "level": 1,
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Discover",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " beauty beyond boundaries.",
+                      "type": "text"
+                    }
+                  ]
                 }
               ]
-            }
-          ]
-        }
+            },
+            "copy__i18n__nl": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Rol je mouwen op",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "attrs": {
+                    "level": 1,
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Ontdek",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " de kunstcollectie.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "page_links": [
+              {
+                "url": {
+                  "id": "",
+                  "url": "/men/art",
+                  "linktype": "url",
+                  "fieldtype": "multilink",
+                  "cached_url": "/men/art"
+                },
+                "_uid": "21e0d2ce-1556-41d2-8eda-a73f89712675",
+                "asset": {
+                  "id": null,
+                  "alt": null,
+                  "name": "",
+                  "focus": null,
+                  "title": null,
+                  "source": null,
+                  "filename": "",
+                  "copyright": null,
+                  "fieldtype": "asset",
+                  "meta_data": {}
+                },
+                "title": "Shop Art",
+                "component": "page_link",
+                "description": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "_uid": "dc59d132-5dbe-451f-bc27-db78294330bc",
+            "component": "hero_banner",
+            "asset": {
+              "id": 165392005584238,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/800x1200/d93923c328/art.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "copy": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "The art collection",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "attrs": {
+                    "level": 2,
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Colour",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " for each day.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "page_links": [
+              {
+                "url": {
+                  "id": "",
+                  "url": "/men/art",
+                  "linktype": "url",
+                  "fieldtype": "multilink",
+                  "cached_url": "/men/art"
+                },
+                "_uid": "03e8752d-0e15-44cc-90a0-731271a2969c",
+                "asset": {
+                  "id": null,
+                  "alt": null,
+                  "name": "",
+                  "focus": null,
+                  "title": null,
+                  "source": null,
+                  "filename": "",
+                  "copyright": null,
+                  "fieldtype": "asset",
+                  "meta_data": {}
+                },
+                "title": "Shop Art",
+                "component": "page_link",
+                "description": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
       {
         "_uid": "92e31fac-826f-4426-a80b-26a886b8261f",

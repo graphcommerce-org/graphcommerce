@@ -1,0 +1,53 @@
+{
+  "name": "hero_banner",
+  "display_name": "Hero Banner",
+  "description": "One banner of a Row Hero Banner.",
+  "created_at": "2026-12-16T15:49:10.000Z",
+  "updated_at": "2026-12-16T15:49:10.000Z",
+  "id": 175278741793359,
+  "schema": {
+    "asset": {
+      "type": "asset",
+      "pos": 0,
+      "display_name": "Asset",
+      "filetypes": [
+        "images",
+        "videos"
+      ],
+      "id": "L0seBYJugRXOxbkQ_2_5ug"
+    },
+    "copy": {
+      "type": "richtext",
+      "pos": 1,
+      "translatable": true,
+      "display_name": "Copy",
+      "id": "kmw5W9qjrvjAipuAecUJnQ"
+    },
+    "page_links": {
+      "type": "bloks",
+      "pos": 2,
+      "display_name": "Page Links",
+      "restrict_type": "",
+      "restrict_components": true,
+      "component_whitelist": [
+        "page_link"
+      ],
+      "id": "SOI6bMKkD1zQnoPj7cslPg"
+    }
+  },
+  "image": null,
+  "preview_field": null,
+  "is_root": false,
+  "preview_tmpl": null,
+  "is_nestable": true,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "Hero Banner",
+  "component_group_uuid": null,
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}

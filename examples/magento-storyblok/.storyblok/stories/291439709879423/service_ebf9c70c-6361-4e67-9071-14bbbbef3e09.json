@@ -177,6 +177,94 @@
             }
           }
         ]
+      },
+      {
+        "_uid": "7c83e1f4-32d1-429d-b32b-82fe047b53bf",
+        "component": "row_hero_banner",
+        "variant": "Half",
+        "hero_banners": [
+          {
+            "_uid": "88e42d90-1eaf-4a68-9d82-4dcd93d9e495",
+            "component": "hero_banner",
+            "asset": {
+              "id": 166901094202372,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/1532x1678/8ef6fa232a/a-peek-into-history.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "copy": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "About us",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "attrs": {
+                    "level": 2,
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "A peek into history",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "page_links": [
+              {
+                "url": {
+                  "id": "",
+                  "url": "/blog",
+                  "linktype": "url",
+                  "fieldtype": "multilink",
+                  "cached_url": "/blog"
+                },
+                "_uid": "161718f6-bfb4-4726-8abf-a4c899736435",
+                "asset": {
+                  "id": null,
+                  "alt": null,
+                  "name": "",
+                  "focus": null,
+                  "title": null,
+                  "source": null,
+                  "filename": "",
+                  "copyright": null,
+                  "fieldtype": "asset",
+                  "meta_data": {}
+                },
+                "title": "Read the blog",
+                "component": "page_link",
+                "description": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       }
     ],
     "date": "",
