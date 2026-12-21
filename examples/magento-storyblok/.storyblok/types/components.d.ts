@@ -98,6 +98,7 @@ export interface StoryblokPage {
     | StoryblokRowAccordion
     | StoryblokRowAsset
     | StoryblokRowCategory
+    | StoryblokRowCallout
   )[];
   related_pages?: StoryblokPageLink[];
   component: "page";
@@ -150,6 +151,20 @@ export interface StoryblokRowButtonLinkList {
   title?: string;
   links?: StoryblokLinkItem[];
   component: "row_button_link_list";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
+export interface StoryblokRowCallout {
+  topic?: string;
+  title?: string;
+  copy?: StoryblokRichTextDoc;
+  cta_type?: {
+    [k: string]: unknown;
+  };
+  page_links?: StoryblokPageLink[];
+  component: "row_callout";
   _uid: string;
   _editable?: string | undefined;
   [k: string]: unknown;

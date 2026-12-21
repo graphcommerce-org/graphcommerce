@@ -13,6 +13,7 @@ import { RowAccordion } from '../components/Storyblok/RowAccordion/RowAccordion'
 import { RowAsset } from '../components/Storyblok/RowAsset/RowAsset'
 import { RowBlogContent } from '../components/Storyblok/RowBlogContent/RowBlogContent'
 import { RowButtonLinkList } from '../components/Storyblok/RowButtonLinkList/RowButtonLinkList'
+import { RowCallout } from '../components/Storyblok/RowCallout/RowCallout'
 import { RowCategory } from '../components/Storyblok/RowCategory/RowCategory'
 import { RowColumnOne } from '../components/Storyblok/RowColumnOne/RowColumnOne'
 import { RowColumnThree } from '../components/Storyblok/RowColumnThree/RowColumnThree'
@@ -79,6 +80,7 @@ export const getStoryblokApi = storyblokInit({
     row_asset: RowAsset,
     row_blog_content: RowBlogContent,
     row_button_link_list: RowButtonLinkList,
+    row_callout: RowCallout,
     row_category: RowCategory,
     row_column_one: RowColumnOne,
     row_column_two: RowColumnTwo,

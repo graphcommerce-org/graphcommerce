@@ -89,7 +89,8 @@
         "row_blog_content",
         "row_accordion",
         "row_asset",
-        "row_category"
+        "row_category",
+        "row_callout"
       ],
       "id": "JSw5kfzNQuGyTfExGF_InQ"
     },

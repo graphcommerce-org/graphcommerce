@@ -1081,6 +1081,31 @@
         "items": []
       },
       {
+        "_uid": "258d7151-cad0-48ae-afef-a80787aa6d2d",
+        "component": "row_callout",
+        "topic": "Newsletter",
+        "title": "The latest styles in your inbox",
+        "copy": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
+              "content": [
+                {
+                  "text": "Subscribe and read about new collections first.",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "cta_type": "newsletter",
+        "page_links": []
+      },
+      {
         "_uid": "86217c6b-3d16-4a21-af2a-f86ed85014eb",
         "copy": {
           "type": "doc",
