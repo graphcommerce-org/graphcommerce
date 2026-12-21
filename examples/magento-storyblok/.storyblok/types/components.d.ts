@@ -7,6 +7,7 @@ export interface StoryblokGlobalConfig {
   legal_links?: StoryblokPageLink[];
   sidebar_usps?: StoryblokPageLink[];
   content_usps?: StoryblokPageLink[];
+  header_notice?: StoryblokRichTextDoc;
   component: "global_config";
   _uid: string;
   _editable?: string | undefined;

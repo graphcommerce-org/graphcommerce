@@ -664,7 +664,24 @@
           ]
         }
       }
-    ]
+    ],
+    "header_notice": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {
+            "textAlign": null
+          },
+          "content": [
+            {
+              "text": "This is a demo store. We do not ship orders.",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    }
   },
   "published": true,
   "slug": "config",
