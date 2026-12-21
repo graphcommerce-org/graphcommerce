@@ -6,8 +6,10 @@ import {
 } from '@graphcommerce/storyblok-ui'
 import { apiPlugin, storyblokInit, type ISbStoryData } from '@storyblok/react'
 import { useRouter } from 'next/router'
+import { ContentAsset } from '../components/Storyblok/ContentAsset/ContentAsset'
 import { StoryblokFallback } from '../components/Storyblok/Fallback'
 import { RowAccordion } from '../components/Storyblok/RowAccordion/RowAccordion'
+import { RowAsset } from '../components/Storyblok/RowAsset/RowAsset'
 import { RowBlogContent } from '../components/Storyblok/RowBlogContent/RowBlogContent'
 import { RowButtonLinkList } from '../components/Storyblok/RowButtonLinkList/RowButtonLinkList'
 import { RowCategory } from '../components/Storyblok/RowCategory/RowCategory'
@@ -70,7 +72,9 @@ export const getStoryblokApi = storyblokInit({
   accessToken: storyblok.accessToken,
   use: [apiPlugin],
   components: {
+    content_asset: ContentAsset,
     row_accordion: RowAccordion,
+    row_asset: RowAsset,
     row_blog_content: RowBlogContent,
     row_button_link_list: RowButtonLinkList,
     row_category: RowCategory,
