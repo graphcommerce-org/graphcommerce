@@ -102,6 +102,27 @@
               ]
             },
             {
+              "type": "blok",
+              "attrs": {
+                "id": "bfb3269c-ff7c-4f84-b353-a725671cd90a",
+                "body": [
+                  {
+                    "_uid": "6a850046-3c8a-4948-944b-217b402be7ff",
+                    "component": "content_button",
+                    "title": "Shop the collection",
+                    "button_style": "filled",
+                    "url": {
+                      "id": "",
+                      "url": "/men/art",
+                      "linktype": "url",
+                      "fieldtype": "multilink",
+                      "cached_url": "/men/art"
+                    }
+                  }
+                ]
+              }
+            },
+            {
               "type": "paragraph",
               "attrs": {
                 "textAlign": null

@@ -33,7 +33,8 @@
       "restrict_type": "",
       "restrict_components": true,
       "component_whitelist": [
-        "content_asset"
+        "content_asset",
+        "content_button"
       ]
     }
   },

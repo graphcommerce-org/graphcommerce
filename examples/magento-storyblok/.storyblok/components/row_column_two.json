@@ -15,7 +15,8 @@
       "restrict_type": "",
       "restrict_components": true,
       "component_whitelist": [
-        "content_asset"
+        "content_asset",
+        "content_button"
       ]
     },
     "col_two": {
@@ -27,7 +28,8 @@
       "restrict_type": "",
       "restrict_components": true,
       "component_whitelist": [
-        "content_asset"
+        "content_asset",
+        "content_button"
       ]
     }
   },

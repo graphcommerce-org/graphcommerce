@@ -18,6 +18,18 @@ export interface StoryblokContentAsset {
   [k: string]: unknown;
 }
 
+export interface StoryblokContentButton {
+  title: string;
+  url?: Exclude<StoryblokMultilink, {linktype?: "email"} | {linktype?: "asset"}>;
+  button_style?: {
+    [k: string]: unknown;
+  };
+  component: "content_button";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
 export interface StoryblokFaqGroup {
   key?: string;
   title?: string;
