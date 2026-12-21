@@ -16,6 +16,12 @@
     "_uid": "115d8117-8f0e-4db9-a923-ce7838e438e9",
     "body": [
       {
+        "_uid": "c2ae4293-8166-4f8b-b7a1-7e9571f30bb6",
+        "component": "row_category",
+        "variant": "ImageLabelSwiper",
+        "title": "Shop by style"
+      },
+      {
         "_uid": "5b476ed4-966e-48c4-bb2d-5d7b73bca1ef",
         "asset": {
           "id": null,
@@ -90,6 +96,175 @@
         },
         "magento_category_id": "",
         "magento_product_skus": ""
+      },
+      {
+        "_uid": "cda6bf33-cac0-45ce-bef0-4cdb179f0bf4",
+        "component": "row_hero_banner",
+        "variant": "Grid",
+        "hero_banners": [
+          {
+            "_uid": "756e82c9-029f-4d81-a69f-43df58993ab3",
+            "component": "hero_banner",
+            "asset": {
+              "id": 165401986854854,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/800x1200/74bb012722/special.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "copy": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Limited",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "attrs": {
+                    "level": 2,
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Special editions",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "page_links": [
+              {
+                "url": {
+                  "id": "",
+                  "url": "/women",
+                  "linktype": "url",
+                  "fieldtype": "multilink",
+                  "cached_url": "/women"
+                },
+                "_uid": "2984349f-eb1c-4084-af87-9a613f2a650b",
+                "asset": {
+                  "id": null,
+                  "alt": null,
+                  "name": "",
+                  "focus": null,
+                  "title": null,
+                  "source": null,
+                  "filename": "",
+                  "copyright": null,
+                  "fieldtype": "asset",
+                  "meta_data": {}
+                },
+                "title": "Discover",
+                "component": "page_link",
+                "description": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "_uid": "6ea59ebe-945f-4730-9dd3-60def2ce68b5",
+            "component": "hero_banner",
+            "asset": {
+              "id": 165401986895815,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/800x1200/42ff148d93/70s.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "copy": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Retro",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "attrs": {
+                    "level": 2,
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "The 70s collection",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "page_links": [
+              {
+                "url": {
+                  "id": "",
+                  "url": "/women",
+                  "linktype": "url",
+                  "fieldtype": "multilink",
+                  "cached_url": "/women"
+                },
+                "_uid": "80c6b487-aa5d-4f01-9d9d-62445cb2bfd3",
+                "asset": {
+                  "id": null,
+                  "alt": null,
+                  "name": "",
+                  "focus": null,
+                  "title": null,
+                  "source": null,
+                  "filename": "",
+                  "copyright": null,
+                  "fieldtype": "asset",
+                  "meta_data": {}
+                },
+                "title": "Discover",
+                "component": "page_link",
+                "description": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       }
     ],
     "date": "",

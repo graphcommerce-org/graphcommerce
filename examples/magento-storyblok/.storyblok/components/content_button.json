@@ -1,0 +1,60 @@
+{
+  "name": "content_button",
+  "display_name": "Button",
+  "description": "A button with a link. Fits in a richtext field.",
+  "created_at": "2026-12-16T15:49:10.000Z",
+  "updated_at": "2026-12-16T15:49:10.000Z",
+  "id": 174445463684601,
+  "schema": {
+    "title": {
+      "type": "text",
+      "pos": 0,
+      "translatable": true,
+      "display_name": "Title",
+      "required": true,
+      "id": "HeUL2lTL01kFK6tdoSREBA"
+    },
+    "url": {
+      "type": "multilink",
+      "pos": 1,
+      "translatable": true,
+      "display_name": "URL",
+      "filetypes": [],
+      "force_link_scope": false,
+      "id": "ZgoeAqIdIV6zTKKMr05Dfg"
+    },
+    "button_style": {
+      "type": "option",
+      "pos": 2,
+      "display_name": "Button style",
+      "default_value": "filled",
+      "source": "self",
+      "options": [
+        {
+          "name": "Filled",
+          "value": "filled"
+        },
+        {
+          "name": "Outlined",
+          "value": "outlined"
+        }
+      ],
+      "id": "3-E2BlYG4dcPNju284hQ-A"
+    }
+  },
+  "image": null,
+  "preview_field": "title",
+  "is_root": false,
+  "preview_tmpl": null,
+  "is_nestable": true,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "Button",
+  "component_group_uuid": null,
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}

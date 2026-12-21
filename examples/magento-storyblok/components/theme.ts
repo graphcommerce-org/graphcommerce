@@ -128,7 +128,7 @@ const theme = createTheme({
     },
     h6: {
       ...fontSize(17, 20),
-      fontWeight: 550,
+      fontWeight: 600,
       fontVariationSettings: "'wght' 510",
       lineHeight: 1.8,
     },

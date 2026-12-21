@@ -3,36 +3,43 @@
   "display_name": "Row Hero Banner",
   "description": null,
   "created_at": "2026-03-27T13:20:11.556Z",
-  "updated_at": "2026-03-27T13:20:11.556Z",
+  "updated_at": "2026-12-16T15:49:10.000Z",
   "id": 159449135378151,
   "schema": {
-    "asset": {
-      "type": "asset",
+    "variant": {
+      "type": "option",
       "pos": 0,
-      "display_name": "Asset",
-      "filetypes": [
-        "images",
-        "videos"
+      "display_name": "Variant",
+      "default_value": "Swipeable",
+      "source": "self",
+      "options": [
+        {
+          "name": "Swipeable",
+          "value": "Swipeable"
+        },
+        {
+          "name": "Grid",
+          "value": "Grid"
+        },
+        {
+          "name": "Half",
+          "value": "Half"
+        }
       ],
-      "id": "3rC8XMkvQTC1AF7DDTvHig"
+      "id": "YlyYhD2ZaHsVhGE7A4jm6Q"
     },
-    "copy": {
-      "type": "richtext",
-      "pos": 1,
-      "translatable": true,
-      "display_name": "Copy",
-      "id": "ghTV4gTkSNiCc7eGvyNFwA"
-    },
-    "page_links": {
+    "hero_banners": {
       "type": "bloks",
-      "pos": 2,
-      "display_name": "Page Links",
+      "pos": 1,
+      "display_name": "Hero Banners",
       "restrict_type": "",
       "restrict_components": true,
       "component_whitelist": [
-        "page_link"
+        "hero_banner"
       ],
-      "id": "yJvkj_sXSgCwIT36nHYYHQ"
+      "minimum": 1,
+      "required": true,
+      "id": "IkNVCWky9fZB_e7Hji_jHw"
     }
   },
   "image": null,

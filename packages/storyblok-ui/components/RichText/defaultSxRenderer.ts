@@ -22,6 +22,7 @@ export const defaultSxRenderer: SxRenderer = {
   }),
   bullet_list: { marginBottom: '1em' },
   ordered_list: { marginBottom: '1em' },
+  blok: { marginBottom: '1em' },
   image: {
     display: 'block',
     width: '100%',

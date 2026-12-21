@@ -177,6 +177,227 @@
             }
           }
         ]
+      },
+      {
+        "_uid": "a523d4cd-b180-4dad-aa1f-acfa44d8048b",
+        "component": "row_accordion",
+        "source": "manual",
+        "source_key": "",
+        "topic": "Frequently asked questions",
+        "items": [
+          {
+            "_uid": "758e8a5c-54a5-4641-bda5-b42c38dfe328",
+            "component": "accordion_item",
+            "question": "How do I contact customer service?",
+            "answer": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Use the contact form, the chat or the phone number on this page.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "_uid": "f029cd05-981f-4388-ace5-b23e128db761",
+            "component": "accordion_item",
+            "question": "Where do I find my invoices?",
+            "answer": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Sign in and open the order in your account. Each order has its invoice.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "_uid": "7c83e1f4-32d1-429d-b32b-82fe047b53bf",
+        "component": "row_hero_banner",
+        "variant": "Half",
+        "hero_banners": [
+          {
+            "_uid": "88e42d90-1eaf-4a68-9d82-4dcd93d9e495",
+            "component": "hero_banner",
+            "asset": {
+              "id": 166901094202372,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/1532x1678/8ef6fa232a/a-peek-into-history.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "copy": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "About us",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "attrs": {
+                    "level": 2,
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "A peek into history",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "page_links": [
+              {
+                "url": {
+                  "id": "",
+                  "url": "/blog",
+                  "linktype": "url",
+                  "fieldtype": "multilink",
+                  "cached_url": "/blog"
+                },
+                "_uid": "161718f6-bfb4-4726-8abf-a4c899736435",
+                "asset": {
+                  "id": null,
+                  "alt": null,
+                  "name": "",
+                  "focus": null,
+                  "title": null,
+                  "source": null,
+                  "filename": "",
+                  "copyright": null,
+                  "fieldtype": "asset",
+                  "meta_data": {}
+                },
+                "title": "Read the blog",
+                "component": "page_link",
+                "description": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_uid": "bedf3f76-1ae6-4cf7-a5d1-0660d97c8791",
+        "component": "row_links",
+        "variant": "Button",
+        "title": "More help",
+        "copy": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "page_links": [
+          {
+            "url": {
+              "id": "",
+              "url": "/service/brands-and-sizes",
+              "linktype": "url",
+              "fieldtype": "multilink",
+              "cached_url": "/service/brands-and-sizes"
+            },
+            "_uid": "af810c3a-e1af-424f-8d77-fb834d0fa8d8",
+            "asset": {
+              "id": null,
+              "alt": null,
+              "name": "",
+              "focus": null,
+              "title": null,
+              "source": null,
+              "filename": "",
+              "copyright": null,
+              "fieldtype": "asset",
+              "meta_data": {}
+            },
+            "title": "Brands and sizes",
+            "component": "page_link",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph"
+                }
+              ]
+            }
+          },
+          {
+            "url": {
+              "id": "",
+              "url": "/service/do-you-do-back-orders",
+              "linktype": "url",
+              "fieldtype": "multilink",
+              "cached_url": "/service/do-you-do-back-orders"
+            },
+            "_uid": "585706e4-0e99-4d23-ae87-0a7e753fe214",
+            "asset": {
+              "id": null,
+              "alt": null,
+              "name": "",
+              "focus": null,
+              "title": null,
+              "source": null,
+              "filename": "",
+              "copyright": null,
+              "fieldtype": "asset",
+              "meta_data": {}
+            },
+            "title": "Back orders",
+            "component": "page_link",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph"
+                }
+              ]
+            }
+          }
+        ]
       }
     ],
     "date": "",

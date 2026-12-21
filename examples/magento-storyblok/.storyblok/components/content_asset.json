@@ -1,0 +1,36 @@
+{
+  "name": "content_asset",
+  "display_name": "Asset",
+  "description": "An image or video. Fits in a Row Asset and in a richtext field.",
+  "created_at": "2026-12-16T15:49:10.000Z",
+  "updated_at": "2026-12-16T15:49:10.000Z",
+  "id": 174741306378210,
+  "schema": {
+    "asset": {
+      "type": "asset",
+      "pos": 0,
+      "display_name": "Asset",
+      "filetypes": [
+        "images",
+        "videos"
+      ],
+      "required": true,
+      "id": "e0S8_pCx1nxiQsZFE6i6Gg"
+    }
+  },
+  "image": null,
+  "preview_field": null,
+  "is_root": false,
+  "preview_tmpl": null,
+  "is_nestable": true,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "Asset",
+  "component_group_uuid": null,
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}

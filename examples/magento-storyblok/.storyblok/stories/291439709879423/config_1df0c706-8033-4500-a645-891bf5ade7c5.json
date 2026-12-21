@@ -664,6 +664,99 @@
           ]
         }
       }
+    ],
+    "header_notice": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {
+            "textAlign": null
+          },
+          "content": [
+            {
+              "text": "This is a demo store. We do not ship orders.",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "faq_groups": [
+      {
+        "_uid": "4300d40c-d477-4730-b9ef-9f9b15d0e8fe",
+        "component": "faq_group",
+        "key": "orders",
+        "title": "Orders",
+        "items": [
+          {
+            "_uid": "b8f516da-9456-4433-ab08-36772cc6fa4e",
+            "component": "accordion_item",
+            "question": "When does my order ship?",
+            "answer": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "We ship each order within two working days.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "_uid": "857ed609-9cb9-4dc1-8dfe-3849062f51b8",
+            "component": "accordion_item",
+            "question": "Can I change my order?",
+            "answer": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "You can change an order until we ship it. Contact customer service.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "_uid": "bbff7b6b-6239-4909-9bcb-fac592c20130",
+            "component": "accordion_item",
+            "question": "How do I return an item?",
+            "answer": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Send the item back within 30 days. You find the return form in your account.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
     ]
   },
   "published": true,
