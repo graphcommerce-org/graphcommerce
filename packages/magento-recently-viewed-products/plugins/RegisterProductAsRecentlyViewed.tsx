@@ -28,8 +28,11 @@ function ViewHandling(props: { product: ProductPageMetaFragment }) {
   const { events } = useRouter()
 
   const registerView = useEventCallback(async () => {
-    const recentlyViewed = await client.query({ query: RecentlyViewedProductsDocument })
-    const skus = recentlyViewed.data?.recentlyViewedProducts?.items ?? []
+    await client.query({ query: RecentlyViewedProductsDocument })
+    // On the first page load the persisted cache is restored while the query above is pending. Read
+    // the list after that, otherwise we would overwrite the stored products.
+    const recentlyViewed = client.readQuery({ query: RecentlyViewedProductsDocument })
+    const skus = recentlyViewed?.recentlyViewedProducts?.items ?? []
 
     const isValidVariant =
       (variant?.url_rewrites ?? []).length > 0 && variant?.url_key && configurableVariantForSimple
@@ -41,13 +44,14 @@ function ViewHandling(props: { product: ProductPageMetaFragment }) {
       (p) => p.sku === product.sku || p.parentSku === product.sku,
     )
     const skuAlreadySet = skus.some((p) => p.sku === sku)
-    const skuIsLastItem = skus.length === 0 || skus[skus.length - 1].sku === sku
+    // The last viewed product is the first item of the array
+    const skuIsLastViewed = skus.length === 0 || skus[0].sku === sku
 
-    if (skuAlreadySet && skuIsLastItem) return
+    if (skuAlreadySet && skuIsLastViewed) return
 
     // If SKU already exists in recently viewed products, remove it, so we can re-add it as the first item of the array
     const viewedSkus = [
-      ...(skuIsLastItem || parentSkuAlreadySet
+      ...(skuIsLastViewed || parentSkuAlreadySet
         ? skus.filter((p) => p.sku !== parentSku && p.parentSku !== parentSku)
         : skus),
     ]
@@ -65,6 +69,12 @@ function ViewHandling(props: { product: ProductPageMetaFragment }) {
     })
   })
 
+  // Register the product when the page opens, the customer might close the window or reload the page
+  useEffect(() => {
+    registerView()
+  }, [product.sku, registerView])
+
+  // Register again when leaving the page, the customer might have selected a variant
   useEffect(() => {
     events.on('routeChangeStart', registerView)
     return () => events.off('routeChangeStart', registerView)
