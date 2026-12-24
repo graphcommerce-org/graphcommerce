@@ -195,9 +195,22 @@ async function fetchWithRetry<T>(request: () => Promise<T>, attempt = 0): Promis
   }
 }
 
-function storiesRequest(params: FetchStoriesParams, page: number, perPage: number) {
+/**
+ * Storyblok returns `name` in the default language and the name of the requested language in
+ * `translated_slugs`. Sets `name` to the translated name on each story in `node`: the story, its
+ * resolved links and its resolved relations.
+ */
+function translateStoryNames(node: unknown) {
+  if (!node || typeof node !== 'object') return
+  const { lang, translated_slugs: slugs } = node as Partial<ISbStoryData>
+  const name = Array.isArray(slugs) && slugs.find((slug) => slug.lang === lang)?.name
+  if (name) (node as ISbStoryData).name = name
+  Object.values(node).forEach(translateStoryNames)
+}
+
+async function storiesRequest(params: FetchStoriesParams, page: number, perPage: number) {
   const { preview, locale, defaultLocale, ...storyblokParams } = params
-  return fetchWithRetry(() =>
+  const response = await fetchWithRetry(() =>
     getStoryblokApi().get('cdn/stories', {
       ...sbParams({ preview, locale, defaultLocale }),
       ...storyblokParams,
@@ -205,6 +218,8 @@ function storiesRequest(params: FetchStoriesParams, page: number, perPage: numbe
       page,
     }),
   )
+  translateStoryNames(response.data?.stories)
+  return response
 }
 
 /**
@@ -361,6 +376,7 @@ export async function fetchStory(
     const result = await fetchWithRetry(() =>
       getStoryblokApi().get(`cdn/stories/${slug}`, sbParams(opts)),
     )
+    translateStoryNames(result.data?.story)
     if (apolloClient && result.data?.story?.content?.body) {
       await resolveStoryblokProducts(result.data.story.content.body, apolloClient)
     }
