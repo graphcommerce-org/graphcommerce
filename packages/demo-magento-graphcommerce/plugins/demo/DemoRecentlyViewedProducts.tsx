@@ -46,7 +46,9 @@ export function RecentlyViewedProducts(props: PluginProps<RecentlyViewedProducts
     uid: i.toString(),
   }))
 
-  const items: ProductListItemType[] = productList.loading ? loadingProducts : productList.products
+  const items: ProductListItemType[] = productList.loading
+    ? [...productList.products, ...loadingProducts]
+    : productList.products
 
   return (
     <>

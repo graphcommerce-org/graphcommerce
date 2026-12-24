@@ -37,7 +37,9 @@ export function RecentlyViewedProducts(props: RecentlyViewedProductsProps) {
       ref={ref}
       productListRenderer={productListRenderer}
       title={title}
-      items={productList.loading ? loadingProducts : productList.products}
+      items={
+        productList.loading ? [...productList.products, ...loadingProducts] : productList.products
+      }
       {...scrollerProps}
     />
   )
