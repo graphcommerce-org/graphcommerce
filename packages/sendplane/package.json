@@ -1,0 +1,39 @@
+{
+  "name": "@graphcommerce/sendplane",
+  "homepage": "https://www.graphcommerce.org/",
+  "repository": "github:graphcommerce-org/graphcommerce",
+  "version": "11.0.0-canary.88",
+  "sideEffects": false,
+  "prettier": "@graphcommerce/prettier-config-pwa",
+  "eslintConfig": {
+    "extends": "@graphcommerce/eslint-config-pwa",
+    "parserOptions": {
+      "project": "./tsconfig.json"
+    }
+  },
+  "exports": {
+    ".": "./index.ts",
+    "./mesh/resolvers.ts": "./mesh/resolvers.ts",
+    "./plugins/meshConfigSendplane": "./plugins/meshConfigSendplane.ts",
+    "./plugins/sendplaneGraphqlConfig": "./plugins/sendplaneGraphqlConfig.ts"
+  },
+  "peerDependencies": {
+    "@graphcommerce/ecommerce-ui": "^11.0.0-canary.88",
+    "@graphcommerce/eslint-config-pwa": "^11.0.0-canary.88",
+    "@graphcommerce/graphql": "^11.0.0-canary.88",
+    "@graphcommerce/graphql-mesh": "^11.0.0-canary.88",
+    "@graphcommerce/magento-store": "^11.0.0-canary.88",
+    "@graphcommerce/next-config": "^11.0.0-canary.88",
+    "@graphcommerce/next-ui": "^11.0.0-canary.88",
+    "@graphcommerce/prettier-config-pwa": "^11.0.0-canary.88",
+    "@graphcommerce/react-hook-form": "^11.0.0-canary.88",
+    "@graphcommerce/typescript-config-pwa": "^11.0.0-canary.88",
+    "@lingui/core": "^6",
+    "@lingui/react": "^6",
+    "@mui/material": "^7.0.0",
+    "graphql": "^16.9.0",
+    "next": "*",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

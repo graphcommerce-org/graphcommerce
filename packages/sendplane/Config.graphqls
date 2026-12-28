@@ -1,0 +1,6 @@
+extend input GraphCommerceConfig {
+  """
+  The secret API key from the Sendplane dashboard.
+  """
+  sendplaneApiKey: String
+}

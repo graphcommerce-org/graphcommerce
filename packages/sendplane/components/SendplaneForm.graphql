@@ -1,0 +1,5 @@
+query SendplaneForm($id: String!) {
+  sendplaneForm(id: $id) {
+    ...SendplaneFormFields
+  }
+}

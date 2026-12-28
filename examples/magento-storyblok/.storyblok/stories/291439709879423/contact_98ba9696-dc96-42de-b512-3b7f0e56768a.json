@@ -1,0 +1,127 @@
+{
+  "name": "Contact",
+  "parent_id": 169314617677262,
+  "group_id": "a7373783-5656-45fc-a2b4-6241b10a42b0",
+  "alternates": [],
+  "created_at": "2026-12-22T10:57:59.403Z",
+  "deleted_at": null,
+  "sort_by_date": null,
+  "tag_list": [],
+  "updated_at": "2026-12-23T13:49:37.680Z",
+  "published_at": "2026-12-23T13:49:37.680Z",
+  "id": 254965675677490,
+  "uuid": "98ba9696-dc96-42de-b512-3b7f0e56768a",
+  "is_folder": false,
+  "content": {
+    "_uid": "a5166f1c-808d-4208-aec9-5907d832729e",
+    "body": [
+      {
+        "_uid": "f8f262fd-42c3-423a-a29f-57bdda933699",
+        "col_one": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
+              "content": [
+                {
+                  "text": "Send us your question. We answer within two working days.",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "variant": "Default",
+        "component": "row_column_one"
+      },
+      {
+        "_uid": "8d277f24-5471-4824-94af-80bab80985c8",
+        "form_id": "3634df54-b81e-4164-9b7a-b499a5cda7e4",
+        "component": "row_sendplane",
+        "submit_label": "Send message",
+        "redirect_page": {
+          "id": "",
+          "url": "",
+          "linktype": "story",
+          "fieldtype": "multilink",
+          "cached_url": ""
+        },
+        "success_message": ""
+      }
+    ],
+    "component": "page",
+    "meta_title": "Contact - GraphCommerce Customer Service",
+    "meta_robots": "INDEX_FOLLOW",
+    "related_pages": [],
+    "meta_description": ""
+  },
+  "published": true,
+  "slug": "contact",
+  "path": null,
+  "full_slug": "service/contact",
+  "default_root": null,
+  "disble_fe_editor": false,
+  "disable_fe_editor": false,
+  "parent": {
+    "id": 169314617677262,
+    "uuid": "c4b4a580-d22d-446d-86bf-7602bc091cc8",
+    "name": "Service",
+    "slug": "service",
+    "disble_fe_editor": false
+  },
+  "is_startpage": false,
+  "unpublished_changes": false,
+  "meta_data": null,
+  "imported_at": null,
+  "preview_token": {
+    "token": "8ef6304b7253f7f4bf5ce3ba2e7f90a597d89ca9",
+    "timestamp": "1798036047"
+  },
+  "pinned": false,
+  "breadcrumbs": [
+    {
+      "id": 169314617677262,
+      "name": "Service",
+      "parent_id": null,
+      "disble_fe_editor": false,
+      "disable_fe_editor": false,
+      "path": null,
+      "slug": "service",
+      "translated_slugs": []
+    }
+  ],
+  "publish_at": null,
+  "expire_at": null,
+  "first_published_at": "2026-12-23T13:49:37.680Z",
+  "last_author": {
+    "id": 159433391350340,
+    "userid": "info@reachdigital.nl",
+    "friendly_name": "Reach Digital"
+  },
+  "last_author_id": 159433391350340,
+  "user_ids": [],
+  "space_role_ids": [],
+  "translated_slugs": [],
+  "localized_paths": [
+    {
+      "path": "service/contact",
+      "name": null,
+      "lang": "nl",
+      "published": null
+    }
+  ],
+  "position": 0,
+  "translated_stories": [],
+  "can_not_view": false,
+  "is_scheduled": null,
+  "scheduled_dates": null,
+  "ideas": [],
+  "current_version_id": 255361751731420,
+  "variant_type": null,
+  "experiment_ids": [],
+  "stage": null,
+  "favourite_for_user_ids": []
+}

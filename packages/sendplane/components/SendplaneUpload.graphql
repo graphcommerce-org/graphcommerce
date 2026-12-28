@@ -1,0 +1,19 @@
+mutation SendplaneUpload(
+  $id: String!
+  $fieldId: String!
+  $fileName: String!
+  $contentType: String!
+  $size: Int!
+) {
+  sendplaneUpload(
+    id: $id
+    fieldId: $fieldId
+    fileName: $fileName
+    contentType: $contentType
+    size: $size
+  ) {
+    path
+    uploadUrl
+    error
+  }
+}

@@ -1176,3 +1176,36 @@ msgstr "Menu"
 
 msgid "Private"
 msgstr "Private"
+
+msgid "At most {maxSizeMb} MB"
+msgstr "At most {maxSizeMb} MB"
+
+msgid "Choose file"
+msgstr "Choose file"
+
+msgid "Choose files"
+msgstr "Choose files"
+
+msgid "Please enter a valid phone number"
+msgstr "Please enter a valid phone number"
+
+msgid "This file type is not allowed"
+msgstr "This file type is not allowed"
+
+msgid "This form cannot be loaded. Try again later."
+msgstr "This form cannot be loaded. Try again later."
+
+msgid "This form has changed. Reload the page and try again."
+msgstr "This form has changed. Reload the page and try again."
+
+msgid "Up to {maxFiles} files, at most {maxSizeMb} MB each"
+msgstr "Up to {maxFiles} files, at most {maxSizeMb} MB each"
+
+msgid "Uploading failed, try again"
+msgstr "Uploading failed, try again"
+
+msgid "Wait until the files are uploaded"
+msgstr "Wait until the files are uploaded"
+
+msgid "You can add at most {maxFiles} files"
+msgstr "You can add at most {maxFiles} files"

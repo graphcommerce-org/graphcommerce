@@ -1,0 +1,51 @@
+{
+  "name": "faq_group",
+  "display_name": "FAQ Group",
+  "description": "A list of accordion items that more than one Row Accordion can show.",
+  "created_at": "2026-12-16T15:49:10.000Z",
+  "updated_at": "2026-12-16T15:49:10.000Z",
+  "id": 174521561457935,
+  "schema": {
+    "key": {
+      "type": "text",
+      "pos": 0,
+      "display_name": "Key",
+      "description": "A Row Accordion with the source 'FAQ group' refers to this key. Use a lowercase slug, such as 'shipping'.",
+      "id": "HTDxmya17VDJrz382aHCmg"
+    },
+    "title": {
+      "type": "text",
+      "pos": 1,
+      "translatable": true,
+      "display_name": "Title",
+      "description": "The topic of a Row Accordion that has no topic of its own.",
+      "id": "h1leoFoUZeMrfL4OKTs81g"
+    },
+    "items": {
+      "type": "bloks",
+      "pos": 2,
+      "display_name": "Items",
+      "restrict_type": "",
+      "restrict_components": true,
+      "component_whitelist": [
+        "accordion_item"
+      ],
+      "id": "ZG3ANvtQC3IczhFCw_dCYQ"
+    }
+  },
+  "image": null,
+  "preview_field": "key",
+  "is_root": false,
+  "preview_tmpl": null,
+  "is_nestable": true,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "FAQ Group",
+  "component_group_uuid": null,
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}

@@ -1,0 +1,67 @@
+{
+  "name": "shop_the_look_item",
+  "display_name": "Shop the Look Item",
+  "description": "An image with products on it.",
+  "created_at": "2026-12-16T15:49:10.000Z",
+  "updated_at": "2026-12-16T15:49:10.000Z",
+  "id": 178811089424614,
+  "schema": {
+    "asset": {
+      "type": "asset",
+      "pos": 0,
+      "display_name": "Image",
+      "filetypes": [
+        "images"
+      ],
+      "required": true,
+      "id": "7pHBHmHxpjCalqILtWvthA"
+    },
+    "hotspots": {
+      "type": "bloks",
+      "pos": 1,
+      "display_name": "Hotspots",
+      "restrict_type": "",
+      "restrict_components": true,
+      "component_whitelist": [
+        "shop_the_look_hotspot"
+      ],
+      "id": "3c7RfqQwrPYcQfCjDt824A"
+    },
+    "asset_mobile": {
+      "type": "asset",
+      "pos": 2,
+      "display_name": "Image for phones",
+      "description": "Shows on small screens. Without it, the image shows on all screens.",
+      "filetypes": [
+        "images"
+      ],
+      "id": "F4e9i3YNeeZOXjx2JJGFRQ"
+    },
+    "hotspots_mobile": {
+      "type": "bloks",
+      "pos": 3,
+      "display_name": "Hotspots for phones",
+      "restrict_type": "",
+      "restrict_components": true,
+      "component_whitelist": [
+        "shop_the_look_hotspot"
+      ],
+      "id": "gurRgVzqrqdXF9LGyNm3GB"
+    }
+  },
+  "image": null,
+  "preview_field": null,
+  "is_root": false,
+  "preview_tmpl": null,
+  "is_nestable": true,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "Shop the Look Item",
+  "component_group_uuid": null,
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}

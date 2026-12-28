@@ -3,7 +3,7 @@
   "display_name": "Global Config",
   "description": "Global content shared across all pages (header, footer)",
   "created_at": "2026-04-15T11:23:42.124Z",
-  "updated_at": "2026-04-22T14:38:38.371Z",
+  "updated_at": "2026-12-16T15:49:10.000Z",
   "id": 166144500243784,
   "schema": {
     "tab_usps": {
@@ -81,6 +81,52 @@
       "component_denylist": [],
       "description": "Used on PDPs",
       "id": "7weDdf20QRyNksMy2odEYQ"
+    },
+    "tab_header": {
+      "type": "tab",
+      "pos": 7,
+      "display_name": "Header",
+      "keys": [
+        "header_notice"
+      ],
+      "id": "Y-gZ5pPXHFkIhQUa6f_TJA",
+      "name": "tab_header"
+    },
+    "header_notice": {
+      "type": "richtext",
+      "pos": 8,
+      "translatable": true,
+      "display_name": "Notice",
+      "description": "A bar above the header on each page. An empty field shows no bar.",
+      "customize_toolbar": true,
+      "toolbar": [
+        "bold",
+        "italic",
+        "link"
+      ],
+      "id": "fhIA_wDKy6wh3xfAzcO4mA"
+    },
+    "tab_faq": {
+      "type": "tab",
+      "pos": 9,
+      "display_name": "FAQ",
+      "keys": [
+        "faq_groups"
+      ],
+      "id": "AjNwQH0BeBtVKmmWB3pCug",
+      "name": "tab_faq"
+    },
+    "faq_groups": {
+      "type": "bloks",
+      "pos": 10,
+      "display_name": "FAQ Groups",
+      "description": "Lists of questions that a Row Accordion shows through the key of the group.",
+      "restrict_type": "",
+      "restrict_components": true,
+      "component_whitelist": [
+        "faq_group"
+      ],
+      "id": "xLfFKAzJzbcOmMQQ8ARHZg"
     }
   },
   "image": null,

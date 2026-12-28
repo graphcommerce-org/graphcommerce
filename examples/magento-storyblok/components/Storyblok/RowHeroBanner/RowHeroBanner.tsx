@@ -1,74 +1,38 @@
-import { breakpointVal, HeroBanner } from '@graphcommerce/next-ui'
-import type { AssetProps } from '@graphcommerce/storyblok-ui'
-import {
-  Asset,
-  assetWithPoster,
-  multilinkHref,
-  RichText,
-  storyblokEditable,
-} from '@graphcommerce/storyblok-ui'
-import { Button } from '@mui/material'
+import { storyblokEditable } from '@graphcommerce/storyblok-ui'
 import type { StoryblokRowHeroBanner as RowHeroBannerBlok } from '../types'
+import type { HeroBannerItemProps } from './HeroBannerItem'
+import { Grid } from './variant/Grid'
+import { Half } from './variant/Half'
+import { Swipeable } from './variant/Swipeable'
 
 export type RowHeroBannerProps = {
   blok: RowHeroBannerBlok
   /**
-   * Only applies to an image asset — a video is never lazy-loaded. Pass
-   * `'eager'` where the banner is the LCP element, via `RowRenderer`'s
-   * `renderer`.
+   * Applies to the image of the first banner. Pass `'eager'` where the banner is the LCP element,
+   * via the `renderer` of `RowRenderer`.
    */
-  loading?: AssetProps['loading']
+  loading?: HeroBannerItemProps['loading']
 }
 
+type VariantRenderer = Record<string, React.FC<RowHeroBannerProps>>
+
+const variantRenderer: VariantRenderer = { Swipeable, Grid, Half }
+
 export function RowHeroBanner({ blok, loading }: RowHeroBannerProps) {
-  const { asset, poster } = assetWithPoster(blok.asset)
+  const variant = (blok.variant as unknown as string) || 'Swipeable'
+
+  const Renderer = variantRenderer[variant]
+  if (!Renderer) {
+    if (process.env.NODE_ENV !== 'production')
+      return <div>RowHeroBanner renderer for &ldquo;{variant}&rdquo; not found</div>
+    return null
+  }
+
+  if (!blok.hero_banners?.length) return null
 
   return (
-    <HeroBanner
-      {...storyblokEditable(blok)}
-      pageLinks={blok.page_links?.map((link) => (
-        <Button
-          key={link._uid}
-          href={multilinkHref(link.url)}
-          variant='outlined'
-          size='large'
-          color='inherit'
-        >
-          {link.title}
-        </Button>
-      ))}
-      asset={asset && <Asset asset={asset} poster={poster} loading={loading} />}
-      sx={(theme) => ({
-        '& .HeroBanner-copy': {
-          minHeight: { xs: 'min(70vh,600px)', md: 'min(70vh,1080px)' },
-          [theme.breakpoints.up('sm')]: {
-            padding: theme.spacings.xl,
-            justifyItems: 'start',
-            alignContent: 'center',
-            textAlign: 'left',
-            width: '50%',
-          },
-        },
-      })}
-    >
-      {blok.copy && (
-        <RichText
-          content={blok.copy}
-          sxRenderer={{
-            paragraph: { typography: 'overline' },
-            h1: (theme) => ({
-              textTransform: 'uppercase',
-              mt: 1,
-              mb: theme.spacings.sm,
-              ...breakpointVal('fontSize', 36, 82, theme.breakpoints.values),
-            }),
-            bold: {
-              WebkitTextFillColor: 'transparent',
-              WebkitTextStroke: '1.2px #fff',
-            },
-          }}
-        />
-      )}
-    </HeroBanner>
+    <div {...storyblokEditable(blok)}>
+      <Renderer blok={blok} loading={loading} />
+    </div>
   )
 }

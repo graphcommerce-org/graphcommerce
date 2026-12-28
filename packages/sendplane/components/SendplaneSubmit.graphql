@@ -1,0 +1,9 @@
+mutation SendplaneSubmit($id: String!, $values: [SendplaneValueInput!]!, $loadedAt: Float!) {
+  sendplaneSubmit(id: $id, values: $values, loadedAt: $loadedAt) {
+    success
+    fieldErrors {
+      id
+      message
+    }
+  }
+}

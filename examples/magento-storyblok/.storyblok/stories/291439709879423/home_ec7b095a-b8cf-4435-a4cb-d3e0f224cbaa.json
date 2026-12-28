@@ -17,132 +17,229 @@
     "body": [
       {
         "_uid": "c512a46c-cb26-4fed-8e05-6209cbe3b840",
-        "copy": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "attrs": {
-                "textAlign": null
-              },
-              "content": [
-                {
-                  "text": "A journey through creativity",
-                  "type": "text"
-                }
-              ]
-            },
-            {
-              "type": "heading",
-              "attrs": {
-                "level": 1,
-                "textAlign": null
-              },
-              "content": [
-                {
-                  "text": "Discover",
-                  "type": "text",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "text": " beauty beyond boundaries.",
-                  "type": "text"
-                }
-              ]
-            }
-          ]
-        },
-        "asset": {
-          "id": 164355657721287,
-          "alt": "",
-          "name": "",
-          "focus": "",
-          "title": "",
-          "source": "",
-          "filename": "https://a.storyblok.com/f/291439709879423/x/8626ecde54/homepage-hero-video.mp4",
-          "copyright": "",
-          "fieldtype": "asset",
-          "meta_data": {},
-          "is_external_url": false
-        },
         "component": "row_hero_banner",
-        "page_links": [
+        "variant": "Swipeable",
+        "hero_banners": [
           {
-            "url": {
-              "id": "",
-              "url": "/men/art",
-              "linktype": "url",
-              "fieldtype": "multilink",
-              "cached_url": "/men/art"
-            },
-            "_uid": "21e0d2ce-1556-41d2-8eda-a73f89712675",
+            "_uid": "dbff8f26-0e44-4e85-afd9-9a5cdfb10da9",
+            "component": "hero_banner",
             "asset": {
-              "id": null,
-              "alt": null,
+              "id": 164355657721287,
+              "alt": "",
               "name": "",
-              "focus": null,
-              "title": null,
-              "source": null,
-              "filename": "",
-              "copyright": null,
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/x/8626ecde54/homepage-hero-video.mp4",
+              "copyright": "",
               "fieldtype": "asset",
-              "meta_data": {}
+              "meta_data": {},
+              "is_external_url": false
             },
-            "title": "Shop Art",
-            "component": "page_link",
-            "description": {
+            "copy": {
               "type": "doc",
               "content": [
                 {
-                  "type": "paragraph"
-                }
-              ]
-            }
-          }
-        ],
-        "copy__i18n__nl": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "attrs": {
-                "textAlign": null
-              },
-              "content": [
-                {
-                  "text": "Rol je mouwen op",
-                  "type": "text"
-                }
-              ]
-            },
-            {
-              "type": "heading",
-              "attrs": {
-                "level": 1,
-                "textAlign": null
-              },
-              "content": [
-                {
-                  "text": "Ontdek",
-                  "type": "text",
-                  "marks": [
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
                     {
-                      "type": "bold"
+                      "text": "A journey through creativity",
+                      "type": "text"
                     }
                   ]
                 },
                 {
-                  "text": " de kunstcollectie.",
-                  "type": "text"
+                  "type": "heading",
+                  "attrs": {
+                    "level": 1,
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Discover",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " beauty beyond boundaries.",
+                      "type": "text"
+                    }
+                  ]
                 }
               ]
-            }
-          ]
-        }
+            },
+            "copy__i18n__nl": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Rol je mouwen op",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "attrs": {
+                    "level": 1,
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Ontdek",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " de kunstcollectie.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "page_links": [
+              {
+                "url": {
+                  "id": "",
+                  "url": "/men/art",
+                  "linktype": "url",
+                  "fieldtype": "multilink",
+                  "cached_url": "/men/art"
+                },
+                "_uid": "21e0d2ce-1556-41d2-8eda-a73f89712675",
+                "asset": {
+                  "id": null,
+                  "alt": null,
+                  "name": "",
+                  "focus": null,
+                  "title": null,
+                  "source": null,
+                  "filename": "",
+                  "copyright": null,
+                  "fieldtype": "asset",
+                  "meta_data": {}
+                },
+                "title": "Shop Art",
+                "component": "page_link",
+                "description": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "_uid": "dc59d132-5dbe-451f-bc27-db78294330bc",
+            "component": "hero_banner",
+            "asset": {
+              "id": 165392005584238,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/800x1200/d93923c328/art.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "copy": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "The art collection",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "attrs": {
+                    "level": 2,
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "Colour",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " for each day.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "page_links": [
+              {
+                "url": {
+                  "id": "",
+                  "url": "/men/art",
+                  "linktype": "url",
+                  "fieldtype": "multilink",
+                  "cached_url": "/men/art"
+                },
+                "_uid": "03e8752d-0e15-44cc-90a0-731271a2969c",
+                "asset": {
+                  "id": null,
+                  "alt": null,
+                  "name": "",
+                  "focus": null,
+                  "title": null,
+                  "source": null,
+                  "filename": "",
+                  "copyright": null,
+                  "fieldtype": "asset",
+                  "meta_data": {}
+                },
+                "title": "Shop Art",
+                "component": "page_link",
+                "description": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
       {
         "_uid": "92e31fac-826f-4426-a80b-26a886b8261f",
@@ -826,6 +923,310 @@
         },
         "magento_category_id": "",
         "magento_product_skus": "GC-40-SOCK"
+      },
+      {
+        "_uid": "0e5c1be7-58bb-4f86-b53f-b850ac98c1d6",
+        "component": "row_shop_the_look_swiper",
+        "title": "Shop the look",
+        "shop_the_look_items": [
+          {
+            "_uid": "528ba2ad-9d98-4f3c-8bd9-4c9f58982aab",
+            "component": "shop_the_look_item",
+            "asset": {
+              "id": 253223775288092,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/1920x823/32e64c852e/shop-the-look-socks.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "hotspots": [
+              {
+                "_uid": "a6898cb2-402b-47f7-9405-55cad5bbe415",
+                "component": "shop_the_look_hotspot",
+                "sku": "GC-894-SOCK",
+                "x": "43",
+                "y": "78"
+              },
+              {
+                "_uid": "57ca83fa-88e1-4bd1-8fd2-4cad72b8dd92",
+                "component": "shop_the_look_hotspot",
+                "sku": "GC-367-SOCK",
+                "x": "56",
+                "y": "66"
+              }
+            ],
+            "asset_mobile": {
+              "id": 253227816139996,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/1024x1280/101368b1c2/shop-the-look-socks-mobile.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "hotspots_mobile": [
+              {
+                "_uid": "86d98cde-e4b0-4115-b85f-4d829aedfabd",
+                "component": "shop_the_look_hotspot",
+                "sku": "GC-894-SOCK",
+                "x": "38",
+                "y": "70"
+              },
+              {
+                "_uid": "889d77b5-8d2a-442f-b570-569090be98a8",
+                "component": "shop_the_look_hotspot",
+                "sku": "GC-367-SOCK",
+                "x": "62",
+                "y": "62"
+              }
+            ]
+          },
+          {
+            "_uid": "197e4c64-0a93-46b8-8997-5b6fe9a0fe77",
+            "component": "shop_the_look_item",
+            "asset": {
+              "id": 253223775623965,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/2160x926/6df892049f/shop-the-look-composition.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "hotspots": [
+              {
+                "_uid": "a294d802-3945-4369-8423-7bae23ee90dc",
+                "component": "shop_the_look_hotspot",
+                "sku": "GC-366-SOCK",
+                "x": "50",
+                "y": "50"
+              }
+            ],
+            "asset_mobile": {
+              "id": 253227816492253,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/1152x1440/a476061575/shop-the-look-composition-mobile.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "hotspots_mobile": [
+              {
+                "_uid": "bc0d4f5d-6cb4-4007-9709-53c3108d9cc9",
+                "component": "shop_the_look_hotspot",
+                "sku": "GC-366-SOCK",
+                "x": "50",
+                "y": "50"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_uid": "00be4547-83ae-4c54-8ae2-bfc0622b5131",
+        "component": "row_links",
+        "variant": "Grid",
+        "title": "Collections",
+        "copy": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "page_links": [
+          {
+            "url": {
+              "id": "",
+              "url": "/men/70s",
+              "linktype": "url",
+              "fieldtype": "multilink",
+              "cached_url": "/men/70s"
+            },
+            "_uid": "df11f569-6570-4da4-bf29-d4532bbb1d4e",
+            "asset": {
+              "id": 165401986895815,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/800x1200/42ff148d93/70s.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "title": "70s",
+            "component": "page_link",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph"
+                }
+              ]
+            }
+          },
+          {
+            "url": {
+              "id": "",
+              "url": "/men/art",
+              "linktype": "url",
+              "fieldtype": "multilink",
+              "cached_url": "/men/art"
+            },
+            "_uid": "b50b249f-4aaa-4c9a-8707-b0949b74e8cb",
+            "asset": {
+              "id": 165392005584238,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/800x1200/d93923c328/art.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "title": "Art",
+            "component": "page_link",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph"
+                }
+              ]
+            }
+          },
+          {
+            "url": {
+              "id": "",
+              "url": "/men/chromo",
+              "linktype": "url",
+              "fieldtype": "multilink",
+              "cached_url": "/men/chromo"
+            },
+            "_uid": "3497c887-3a2f-4c5b-bc5b-eef0b1d9d4d3",
+            "asset": {
+              "id": 165401986908104,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/800x1200/2f58cb5a61/chromo.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "title": "Chromo",
+            "component": "page_link",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph"
+                }
+              ]
+            }
+          },
+          {
+            "url": {
+              "id": "",
+              "url": "/men/modest",
+              "linktype": "url",
+              "fieldtype": "multilink",
+              "cached_url": "/men/modest"
+            },
+            "_uid": "a19be87f-5d81-4126-b3a8-65b6df57db93",
+            "asset": {
+              "id": 165401986969545,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/800x1200/92e9fef97a/modest.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            },
+            "title": "Modest",
+            "component": "page_link",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "_uid": "0b20cb62-125c-4435-9e69-7b61958c1b00",
+        "component": "row_blog",
+        "title": "From the blog",
+        "count": "4"
+      },
+      {
+        "_uid": "65699ff0-7ed3-46f1-8297-3defe400f502",
+        "component": "row_accordion",
+        "source": "global",
+        "source_key": "orders",
+        "topic": "",
+        "items": []
+      },
+      {
+        "_uid": "258d7151-cad0-48ae-afef-a80787aa6d2d",
+        "component": "row_callout",
+        "topic": "Newsletter",
+        "title": "The latest styles in your inbox",
+        "copy": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
+              "content": [
+                {
+                  "text": "Subscribe and read about new collections first.",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "cta_type": "newsletter",
+        "page_links": []
       },
       {
         "_uid": "86217c6b-3d16-4a21-af2a-f86ed85014eb",

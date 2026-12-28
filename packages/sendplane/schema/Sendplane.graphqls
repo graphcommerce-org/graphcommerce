@@ -1,0 +1,110 @@
+"""
+A form defined by the merchant in the Sendplane dashboard.
+"""
+type SendplaneForm {
+  id: String!
+  fields: [SendplaneField!]!
+}
+
+"""
+One field of a Sendplane form. `type` is one of text, textarea, email, tel, number, select, checkbox, file.
+"""
+type SendplaneField {
+  id: String!
+  type: String!
+  label: String!
+  required: Boolean!
+  placeholder: String
+  """
+  Select fields: the values to submit.
+  """
+  options: [String!]
+  """
+  Select fields: the text of each option in the language of the storefront, in the order of `options`.
+  """
+  optionLabels: [String!]
+  """
+  Text, textarea, email and tel fields: the maximum number of characters.
+  """
+  maxLength: Int
+  """
+  File fields: the allowed MIME types, for the `accept` attribute.
+  """
+  accept: [String!]
+  """
+  File fields: the maximum size of one file in MB.
+  """
+  maxSizeMb: Int
+  """
+  File fields: the maximum number of files.
+  """
+  maxFiles: Int
+  """
+  Text fields: the HTML autocomplete token of a name or an address part, such as `postal-code`.
+  """
+  autocomplete: String
+}
+
+input SendplaneValueInput {
+  id: String!
+  """
+  Value as a string; checkboxes send "true" or "false", empty or null means not filled in.
+  """
+  value: String
+  """
+  File fields: the `path` of each uploaded file.
+  """
+  files: [String!]
+}
+
+type SendplaneFieldError {
+  id: String!
+  message: String!
+}
+
+"""
+The browser sends the file with `PUT uploadUrl` and the same Content-Type, then submits `path` in the `files` of the field.
+`error` is set instead when Sendplane refuses the file.
+"""
+type SendplaneUploadResult {
+  path: String
+  uploadUrl: String
+  error: String
+}
+
+type SendplaneSubmitResult {
+  success: Boolean!
+  fieldErrors: [SendplaneFieldError!]!
+}
+
+extend type Query {
+  """
+  Fetches the fields of a Sendplane form. Returns null for an unknown form.
+  """
+  sendplaneForm(id: String!): SendplaneForm
+}
+
+extend type Mutation {
+  """
+  Submits an entry to a Sendplane form. Field validation errors come back as `fieldErrors`.
+  `loadedAt`: unix time in ms at which the browser rendered the form; a submit within 2 seconds is rejected.
+  Other errors are GraphQL errors with `extensions.code` SENDPLANE_<code of Sendplane>, such as SENDPLANE_TOO_FAST.
+  """
+  sendplaneSubmit(
+    id: String!
+    values: [SendplaneValueInput!]!
+    loadedAt: Float!
+  ): SendplaneSubmitResult!
+
+  """
+  Returns an upload URL for one file of a file field. `size` is in bytes.
+  Throws the same GraphQL errors as `sendplaneSubmit`.
+  """
+  sendplaneUpload(
+    id: String!
+    fieldId: String!
+    fileName: String!
+    contentType: String!
+    size: Int!
+  ): SendplaneUploadResult!
+}
