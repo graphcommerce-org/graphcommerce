@@ -1176,3 +1176,36 @@ msgstr "Menú"
 
 msgid "Private"
 msgstr "Privado"
+
+msgid "At most {maxSizeMb} MB"
+msgstr "Máximo {maxSizeMb} MB"
+
+msgid "Choose file"
+msgstr "Elegir archivo"
+
+msgid "Choose files"
+msgstr "Elegir archivos"
+
+msgid "Please enter a valid phone number"
+msgstr "Introduzca un número de teléfono válido"
+
+msgid "This file type is not allowed"
+msgstr "Este tipo de archivo no está permitido"
+
+msgid "This form cannot be loaded. Try again later."
+msgstr "No se puede cargar este formulario. Inténtelo de nuevo más tarde."
+
+msgid "This form has changed. Reload the page and try again."
+msgstr "Este formulario ha cambiado. Vuelva a cargar la página e inténtelo de nuevo."
+
+msgid "Up to {maxFiles} files, at most {maxSizeMb} MB each"
+msgstr "Hasta {maxFiles} archivos, máximo {maxSizeMb} MB cada uno"
+
+msgid "Uploading failed, try again"
+msgstr "Error al subir el archivo, inténtelo de nuevo"
+
+msgid "Wait until the files are uploaded"
+msgstr "Espere hasta que se hayan subido los archivos"
+
+msgid "You can add at most {maxFiles} files"
+msgstr "Puede añadir un máximo de {maxFiles} archivos"

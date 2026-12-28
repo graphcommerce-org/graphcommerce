@@ -1,0 +1,58 @@
+{
+  "name": "row_sendplane",
+  "display_name": "Row Sendplane",
+  "description": "A form from the Sendplane dashboard.",
+  "created_at": "2026-12-22T10:00:00.000Z",
+  "updated_at": "2026-12-22T10:00:00.000Z",
+  "id": 174639974420421,
+  "schema": {
+    "form_id": {
+      "type": "text",
+      "pos": 0,
+      "required": true,
+      "display_name": "Form ID",
+      "description": "The ID of the form, from the form settings in the Sendplane dashboard.",
+      "id": "pQ7mXn2LkTq9RzVb4HsYdA"
+    },
+    "submit_label": {
+      "type": "text",
+      "pos": 1,
+      "translatable": true,
+      "display_name": "Submit label",
+      "description": "The text of the submit button. Empty shows 'Submit'.",
+      "id": "Jw3cTfU8NeGk1LpZx6VyBg"
+    },
+    "success_message": {
+      "type": "text",
+      "pos": 2,
+      "translatable": true,
+      "display_name": "Success message",
+      "description": "The message after a submit. Empty shows a standard message.",
+      "id": "Hd5sKq0MvRc7WnEj2ToXuw"
+    },
+    "redirect_page": {
+      "type": "multilink",
+      "pos": 3,
+      "display_name": "Redirect page",
+      "description": "The page that opens after a submit, in place of the success message.",
+      "email_link_type": false,
+      "asset_link_type": false,
+      "id": "Bz9yLa4PgFm6QtIc8NrSew"
+    }
+  },
+  "image": null,
+  "preview_field": "form_id",
+  "is_root": false,
+  "preview_tmpl": null,
+  "is_nestable": true,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "Row Sendplane",
+  "component_group_uuid": "027fdad5-acf1-44d3-b3c6-607815b14ccc",
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}

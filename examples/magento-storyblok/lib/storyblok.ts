@@ -1,4 +1,5 @@
 import { storyblok } from '@graphcommerce/next-config/config'
+import { RowSendplane } from '@graphcommerce/sendplane-storyblok'
 import {
   fetchStory,
   useStoryblokState as useStoryblokStateBase,
@@ -93,6 +94,7 @@ export const getStoryblokApi = storyblokInit({
     row_pdp: RowPdp,
     row_product: RowProduct,
     row_quote: RowQuote,
+    row_sendplane: RowSendplane,
     row_service_options: RowServiceOptions,
     row_shop_the_look_swiper: RowShopTheLookSwiper,
     row_special_banner: RowSpecialBanner,

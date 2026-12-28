@@ -101,6 +101,7 @@ export interface StoryblokPage {
     | StoryblokRowBlog
     | StoryblokRowCallout
     | StoryblokRowShopTheLookSwiper
+    | StoryblokRowSendplane
   )[];
   related_pages?: StoryblokPageLink[];
   component: "page";
@@ -278,6 +279,17 @@ export interface StoryblokRowProduct {
 export interface StoryblokRowQuote {
   quote?: StoryblokRichTextDoc;
   component: "row_quote";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
+export interface StoryblokRowSendplane {
+  form_id: string;
+  submit_label?: string;
+  success_message?: string;
+  redirect_page?: Exclude<StoryblokMultilink, {linktype?: "email"} | {linktype?: "asset"}>;
+  component: "row_sendplane";
   _uid: string;
   _editable?: string | undefined;
   [k: string]: unknown;
