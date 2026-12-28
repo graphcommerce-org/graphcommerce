@@ -300,7 +300,7 @@ GC_HYGRAPH_WRITE_ACCESS_TOKEN="AccessTokenFromHygraph"
 yarn graphcommerce hygraph-migrate
 ```
 
-#### imageQuality: [ImageQualityConfig](#ImageQualityConfig) = `{ content: 75, product: 52 }`
+#### imageQuality: [ImageQualityConfig](#ImageQualityConfig) = `{ content: 75, product: 52, zoom: 90 }`
 
 Sets the quality of the images of `<Image>` and `imageUrl()`.
 
@@ -519,6 +519,10 @@ The quality of a content image, such as a banner or another CMS image. `quality=
 
 The quality of a product image from the Magento catalog.
 
+#### zoom: number = `90`
+
+The quality of an image that the customer zooms in on, such as a product image in the fullscreen gallery.
+
 ### MagentoConfigurableVariantValues
 
 Options to configure which values will be replaced when a variant is selected on the product page.
@@ -553,6 +557,10 @@ Number of recently viewed products to be stored in localStorage
 ### SidebarGalleryConfig
 
 SidebarGalleryConfig will contain all configuration values for the Sidebar Gallery component.
+
+#### imageZoom: boolean
+
+The customer zooms in on an image of the fullscreen gallery: with a click or a double tap, a pinch, the mouse wheel and the zoom buttons.
 
 #### paginationVariant: DOTS | THUMBNAILS_BOTTOM
 

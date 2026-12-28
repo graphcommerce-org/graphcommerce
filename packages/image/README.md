@@ -26,7 +26,7 @@ images further than what `next/image` has to offer.
    ```
 
 2. Change the qualities in `graphcommerce.config.ts`. The defaults are
-   `content: 75` and `product: 52`.
+   `content: 75`, `product: 52` and `zoom: 90`.
 
    ```ts
    imageQuality: { content: 80 },

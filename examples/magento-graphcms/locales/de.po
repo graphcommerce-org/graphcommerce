@@ -1142,3 +1142,9 @@ msgstr "Menü"
 
 msgid "Private"
 msgstr "Privat"
+
+msgid "Zoom in"
+msgstr "Vergrößern"
+
+msgid "Zoom out"
+msgstr "Verkleinern"

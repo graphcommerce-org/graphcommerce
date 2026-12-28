@@ -530,6 +530,11 @@ export type ImageQualityConfig = {
   content?: Scalars['Int']['input']
   /** The quality of a product image from the Magento catalog. */
   product?: Scalars['Int']['input']
+  /**
+   * The quality of an image that the customer zooms in on, such as a product image in the
+   * fullscreen gallery.
+   */
+  zoom?: Scalars['Int']['input']
 }
 
 /**
@@ -567,6 +572,11 @@ export type RecentlyViewedProductsConfig = {
 
 /** SidebarGalleryConfig will contain all configuration values for the Sidebar Gallery component. */
 export type SidebarGalleryConfig = {
+  /**
+   * The customer zooms in on an image of the fullscreen gallery: with a click or a double tap, a
+   * pinch, the mouse wheel and the zoom buttons.
+   */
+  imageZoom?: InputMaybe<Scalars['Boolean']['input']>
   /** Variant used for the pagination */
   paginationVariant?: InputMaybe<SidebarGalleryPaginationVariant>
 }
@@ -656,7 +666,9 @@ export function GraphCommerceConfigSchema() {
     hygraphManagementApi: z.string().nullish(),
     hygraphProjectId: z.string().nullish(),
     hygraphWriteAccessToken: z.string().nullish(),
-    imageQuality: z.lazy(() => ImageQualityConfigSchema().default({ content: 75, product: 52 })),
+    imageQuality: z.lazy(() =>
+      ImageQualityConfigSchema().default({ content: 75, product: 52, zoom: 90 }),
+    ),
     limitSsg: z.boolean().nullish(),
     magentoEndpoint: z.string().min(1),
     magentoVersion: z.number(),
@@ -724,6 +736,7 @@ export function ImageQualityConfigSchema() {
   return z.object({
     content: z.number().default(75),
     product: z.number().default(52),
+    zoom: z.number().default(90),
   })
 }
 
@@ -744,6 +757,7 @@ export function RecentlyViewedProductsConfigSchema() {
 
 export function SidebarGalleryConfigSchema() {
   return z.object({
+    imageZoom: z.boolean().nullish(),
     paginationVariant: SidebarGalleryPaginationVariantSchema.nullish(),
   })
 }
