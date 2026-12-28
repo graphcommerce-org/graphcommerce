@@ -1,0 +1,17 @@
+fragment SendplaneFormFields on SendplaneForm {
+  id
+  fields {
+    id
+    type
+    label
+    required
+    placeholder
+    options
+    optionLabels
+    maxLength
+    accept
+    maxSizeMb
+    maxFiles
+    autocomplete
+  }
+}
