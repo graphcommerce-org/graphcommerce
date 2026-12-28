@@ -23,7 +23,7 @@ const SearchOverlayHeaderRoot = styled(Box, { name: 'SearchOverlayHeader', slot:
   }),
 )
 
-type SearchOverlayHeaderProps = React.ComponentProps<typeof SearchOverlayHeaderRoot> & {
+export type SearchOverlayHeaderProps = React.ComponentProps<typeof SearchOverlayHeaderRoot> & {
   slotProps?: {
     input?: Omit<React.ComponentProps<typeof SearchInput>, 'params'>
     close?: React.ComponentProps<typeof LayoutHeaderClose>

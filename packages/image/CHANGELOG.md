@@ -1,5 +1,27 @@
 # Change Log
 
+## 11.0.0-canary.88
+
+## 11.0.0-canary.87
+
+## 11.0.0-canary.86
+
+### Patch Changes
+
+- [#2759](https://github.com/graphcommerce-org/graphcommerce/pull/2759) [`ba7794f`](https://github.com/graphcommerce-org/graphcommerce/commit/ba7794f5df7e5323bfba5815d7b693d39b9b9c60) - Fix the ignored `decoding` prop of `Image`. An optimized image always got `decoding='async'`. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+## 11.0.0-canary.85
+
+### Patch Changes
+
+- [#2740](https://github.com/graphcommerce-org/graphcommerce/pull/2740) [`4f1b6ea`](https://github.com/graphcommerce-org/graphcommerce/commit/4f1b6ea995b43e7d0ead95f9151226ec1134f575) - Add missing exports. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+## 11.0.0-canary.84
+
+## 11.0.0-canary.83
+
+## 11.0.0-canary.82
+
 ## 11.0.0-canary.81
 
 ## 11.0.0-canary.80

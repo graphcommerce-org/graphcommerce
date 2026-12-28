@@ -1,4 +1,5 @@
 export * from './ComposedForm'
 export * from './ComposedSubmit'
+export * from './context'
 export * from './types'
 export * from './useFormCompose'

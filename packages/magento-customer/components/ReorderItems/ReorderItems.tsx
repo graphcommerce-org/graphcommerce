@@ -44,7 +44,7 @@ export function ReorderItems(props: ReorderItemsProps) {
         addedItems={order.items.map((item) => item?.product_name).filter(nonNullable)}
         error={error}
         userErrors={errors?.filter(nonNullable)}
-        showSuccess={!!cart}
+        showSuccess={!!cart && !errors?.length}
         cart={cart}
       />
     </Box>

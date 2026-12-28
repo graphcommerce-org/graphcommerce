@@ -1,5 +1,33 @@
 # Change Log
 
+## 11.0.0-canary.88
+
+## 11.0.0-canary.87
+
+### Patch Changes
+
+- [#2756](https://github.com/graphcommerce-org/graphcommerce/pull/2756) [`473adba`](https://github.com/graphcommerce-org/graphcommerce/commit/473adbad472a94484739b1bb88650730312ba0ea) - Fix the prefix of a customer address that changes to Mr when the customer saves the address in the account. The edit address form did not load the saved prefix. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+- [#2756](https://github.com/graphcommerce-org/graphcommerce/pull/2756) [`8bb0fae`](https://github.com/graphcommerce-org/graphcommerce/commit/8bb0fae6cdadf292a2dbef2bfc7dcab492b6368b) - Fix a reorder success message that lists all order items when Magento returns errors for some items. The success message shows only when the reorder has no errors. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+## 11.0.0-canary.86
+
+## 11.0.0-canary.85
+
+### Patch Changes
+
+- [#2740](https://github.com/graphcommerce-org/graphcommerce/pull/2740) [`4f1b6ea`](https://github.com/graphcommerce-org/graphcommerce/commit/4f1b6ea995b43e7d0ead95f9151226ec1134f575) - Add missing exports. ([@bramvanderholst](https://github.com/bramvanderholst))
+
+## 11.0.0-canary.84
+
+### Patch Changes
+
+- [#2754](https://github.com/graphcommerce-org/graphcommerce/pull/2754) [`4741149`](https://github.com/graphcommerce-org/graphcommerce/commit/47411497dd60c3becb23c9116bc6e6b6c771abc2) - The password reset form accepts an email address when the reset link has no `email` parameter. The reset link of the standard Magento email template has only `token`, so the read-only email field stayed empty and the customer could not save a new password. ([@Giovanni-Schroevers](https://github.com/Giovanni-Schroevers))
+
+## 11.0.0-canary.83
+
+## 11.0.0-canary.82
+
 ## 11.0.0-canary.81
 
 ## 11.0.0-canary.80

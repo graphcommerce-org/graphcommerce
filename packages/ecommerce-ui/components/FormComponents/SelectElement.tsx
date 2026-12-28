@@ -3,7 +3,7 @@ import type { TextFieldProps } from '@mui/material'
 import { MenuItem } from '@mui/material'
 import { TextFieldElement, type TextFieldElementProps } from './TextFieldElement'
 
-type OptionBase = { id: string | number; label: string | number }
+export type OptionBase = { id: string | number; label: string | number }
 
 type AdditionalProps<O extends OptionBase = OptionBase> = { options: O[] }
 

@@ -34,7 +34,7 @@ if (typeof window === 'undefined') {
 
 export type { ImageLoaderProps, ImageLoader }
 
-type ImageConfig = ImageConfigComplete & { allSizes: number[] }
+export type ImageConfig = ImageConfigComplete & { allSizes: number[] }
 
 type ImageLoaderWithConfig = (resolverProps: ImageLoaderPropsWithConfig) => string
 
@@ -541,7 +541,7 @@ const Image = React.forwardRef<HTMLImageElement, ImageProps>(
               sx={[style, ...(Array.isArray(sx) ? sx : [sx])]}
               sizes={sizes}
               data-nimg
-              decoding='async'
+              decoding={imgProps.decoding ?? 'async'}
             />
           </Picture>
         )}

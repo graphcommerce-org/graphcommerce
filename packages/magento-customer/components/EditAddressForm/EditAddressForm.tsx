@@ -39,6 +39,7 @@ export function EditAddressForm(props: EditAddressFormProps) {
       disabled: billingAddressReadonly && (address?.default_billing ?? false),
       defaultValues: {
         id: address?.id ?? undefined,
+        prefix: address?.prefix ?? '',
         firstname: address?.firstname,
         lastname: address?.lastname,
         street: address?.street?.[0] ?? undefined,

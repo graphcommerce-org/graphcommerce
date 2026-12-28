@@ -1,5 +1,19 @@
 # @graphcommerce/hygraph-cli
 
+## 11.0.0-canary.88
+
+## 11.0.0-canary.87
+
+## 11.0.0-canary.86
+
+## 11.0.0-canary.85
+
+## 11.0.0-canary.84
+
+## 11.0.0-canary.83
+
+## 11.0.0-canary.82
+
 ## 11.0.0-canary.81
 
 ## 11.0.0-canary.80

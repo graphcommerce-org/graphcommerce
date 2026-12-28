@@ -44,7 +44,9 @@ export const magentoTypePolicies: TypedTypePolicies = {
   // CartAddressRegion: { keyFields: false },
   // CartDiscount: { keyFields: false },
   // CartItemInterface: { keyFields: ['uid'] },
-  ...Object.fromEntries(fragments.possibleTypes.CartItemInterface.map((type) => [type, ['uid']])),
+  ...Object.fromEntries(
+    fragments.possibleTypes.CartItemInterface.map((type) => [type, { keyFields: ['uid'] }]),
+  ),
   // CartItemPrices: { keyFields: false },
   CartItemQuantity: { keyFields: ['cart_item_id'] },
   // CartItemSelectedOptionValuePrice: { keyFields: false },
@@ -52,7 +54,9 @@ export const magentoTypePolicies: TypedTypePolicies = {
   // CartTaxItem: { keyFields: false },
   // CartUserInputError: { keyFields: false },
   // CategoryInterface: { keyFields: ['uid'] },
-  ...Object.fromEntries(fragments.possibleTypes.CategoryInterface.map((type) => [type, ['uid']])),
+  ...Object.fromEntries(
+    fragments.possibleTypes.CategoryInterface.map((type) => [type, { keyFields: ['uid'] }]),
+  ),
   // CategoryProducts: { keyFields: false },
   // CategoryResult: { keyFields: false },
   // CategoryTree: { keyFields: ['uid'] },
@@ -179,7 +183,9 @@ export const magentoTypePolicies: TypedTypePolicies = {
   // ProductDiscount: { keyFields: false },
   // ProductImage: { keyFields: false },
   // ProductInterface: { keyFields: ['uid'] },
-  ...Object.fromEntries(fragments.possibleTypes.ProductInterface.map((type) => [type, ['uid']])),
+  ...Object.fromEntries(
+    fragments.possibleTypes.ProductInterface.map((type) => [type, { keyFields: ['uid'] }]),
+  ),
   // ProductLinks: { keyFields: false },
   // ProductLinksInterface: { keyFields: false },
   // ProductMediaGalleryEntriesContent: { keyFields: false },
