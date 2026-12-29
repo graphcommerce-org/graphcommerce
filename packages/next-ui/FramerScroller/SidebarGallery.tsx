@@ -360,6 +360,11 @@ export function SidebarGallery(props: SidebarGalleryProps) {
   const toggle = () => {
     if (disableZoom || routeChanging.current) return
     routeChanging.current = true
+    // The focus is on the image area before the layout animation. The focus trap then moves no
+    // focus, so the browser does not scroll to the image area during the animation.
+    const container = scrollerRef.current?.parentElement
+    if (routeZoomed || !container?.contains(document.activeElement))
+      container?.focus({ preventScroll: true })
     if (!routeZoomed) {
       measureZoomOffsets()
       router.push(route, undefined, { shallow: true }).catch((e) => {
@@ -447,7 +452,7 @@ export function SidebarGallery(props: SidebarGalleryProps) {
             },
           })}
         >
-          <TrapFocus open={zoomed}>
+          <TrapFocus open={zoomed} disableRestoreFocus>
             <MotionBox
               layout
               layoutDependency={zoomed}
