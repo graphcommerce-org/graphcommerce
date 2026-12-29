@@ -11,6 +11,11 @@ input ImageQualityConfig {
   The quality of a product image from the Magento catalog.
   """
   product: Int! = 52 @public
+
+  """
+  The quality of an image that the customer zooms in on, such as a product image in the fullscreen gallery.
+  """
+  zoom: Int! = 90 @public
 }
 
 extend input GraphCommerceConfig {

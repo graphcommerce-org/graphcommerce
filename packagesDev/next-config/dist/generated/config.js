@@ -49,7 +49,9 @@ function GraphCommerceConfigSchema() {
     hygraphManagementApi: z.string().nullish(),
     hygraphProjectId: z.string().nullish(),
     hygraphWriteAccessToken: z.string().nullish(),
-    imageQuality: z.lazy(() => ImageQualityConfigSchema().default({ content: 75, product: 52 })),
+    imageQuality: z.lazy(
+      () => ImageQualityConfigSchema().default({ content: 75, product: 52, zoom: 90 })
+    ),
     limitSsg: z.boolean().nullish(),
     magentoEndpoint: z.string().min(1),
     magentoVersion: z.number(),
@@ -111,7 +113,8 @@ function GraphCommerceStorefrontConfigSchema() {
 function ImageQualityConfigSchema() {
   return z.object({
     content: z.number().default(75),
-    product: z.number().default(52)
+    product: z.number().default(52),
+    zoom: z.number().default(90)
   });
 }
 function MagentoConfigurableVariantValuesSchema() {
@@ -129,6 +132,7 @@ function RecentlyViewedProductsConfigSchema() {
 }
 function SidebarGalleryConfigSchema() {
   return z.object({
+    imageZoom: z.boolean().nullish(),
     paginationVariant: SidebarGalleryPaginationVariantSchema.nullish()
   });
 }

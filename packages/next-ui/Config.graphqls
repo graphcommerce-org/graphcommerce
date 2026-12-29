@@ -22,6 +22,11 @@ input SidebarGalleryConfig {
   Variant used for the pagination
   """
   paginationVariant: SidebarGalleryPaginationVariant @public
+
+  """
+  The customer zooms in on an image of the fullscreen gallery: with a click or a double tap, a pinch, the mouse wheel and the zoom buttons.
+  """
+  imageZoom: Boolean @public
 }
 
 extend input GraphCommerceConfig {

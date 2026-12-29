@@ -28,6 +28,7 @@ const config: Partial<GraphCommerceConfig> = {
   recentlyViewedProducts: { enabled: true },
   productFiltersPro: true,
   productFiltersLayout: 'DEFAULT',
+  sidebarGallery: { imageZoom: true },
   // previewSecret: '123',
 
   // compare: true,
