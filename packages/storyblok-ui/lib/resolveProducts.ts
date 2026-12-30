@@ -1,27 +1,13 @@
 import type { ApolloClient } from '@graphcommerce/graphql'
 import { ProductListDocument, type ProductListItemsFragment } from '@graphcommerce/magento-product'
 import type { SbBlokData } from '@storyblok/react'
+import { findBloks } from './findBloks'
 
 type RowProductBlok = SbBlokData & {
   component: 'row_product'
   magento_product_skus?: string
   magento_category_id?: string
   items?: ProductListItemsFragment['items']
-}
-
-function findRowProductBloks(bloks: SbBlokData[]): RowProductBlok[] {
-  const results: RowProductBlok[] = []
-  for (const blok of bloks) {
-    if (blok.component === 'row_product') {
-      results.push(blok as RowProductBlok)
-    }
-    for (const value of Object.values(blok)) {
-      if (Array.isArray(value) && value.length > 0 && value[0]?._uid) {
-        results.push(...findRowProductBloks(value as SbBlokData[]))
-      }
-    }
-  }
-  return results
 }
 
 /** Mutates row_product bloks in-place, attaching fetched product `items` directly onto each blok. */
@@ -31,7 +17,7 @@ export async function resolveStoryblokProducts(
 ) {
   if (!body) return
 
-  const bloks = findRowProductBloks(body)
+  const bloks = findBloks<RowProductBlok>(body, 'row_product')
   if (bloks.length === 0) return
 
   const skusByBlok = new Map<RowProductBlok, string[]>()

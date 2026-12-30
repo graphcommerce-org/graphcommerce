@@ -1,0 +1,52 @@
+{
+  "name": "shop_the_look_hotspot",
+  "display_name": "Shop the Look Hotspot",
+  "description": "A product on the image of a Shop the Look Item.",
+  "created_at": "2026-12-16T15:49:10.000Z",
+  "updated_at": "2026-12-16T15:49:10.000Z",
+  "id": 174627620360492,
+  "schema": {
+    "sku": {
+      "type": "text",
+      "pos": 0,
+      "display_name": "Magento Product SKU",
+      "required": true,
+      "id": "yZxD8r0Y8nYv9Mq-o6RJuA"
+    },
+    "x": {
+      "type": "number",
+      "pos": 1,
+      "display_name": "Position from the left (%)",
+      "required": true,
+      "default_value": "50",
+      "min_value": 0,
+      "max_value": 100,
+      "id": "rwwjJXR1AIIWEdrKa4sWww"
+    },
+    "y": {
+      "type": "number",
+      "pos": 2,
+      "display_name": "Position from the top (%)",
+      "required": true,
+      "default_value": "50",
+      "min_value": 0,
+      "max_value": 100,
+      "id": "oM7jDNg8p0lVqPSPI0keyw"
+    }
+  },
+  "image": null,
+  "preview_field": "sku",
+  "is_root": false,
+  "preview_tmpl": null,
+  "is_nestable": true,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "Shop the Look Hotspot",
+  "component_group_uuid": null,
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}

@@ -1,0 +1,40 @@
+{
+  "name": "row_asset",
+  "display_name": "Row Asset",
+  "description": "Images or videos over the width of the content.",
+  "created_at": "2026-12-16T15:49:10.000Z",
+  "updated_at": "2026-12-16T15:49:10.000Z",
+  "id": 175991155026160,
+  "schema": {
+    "asset": {
+      "type": "bloks",
+      "pos": 0,
+      "display_name": "Asset",
+      "restrict_type": "",
+      "restrict_components": true,
+      "component_whitelist": [
+        "content_asset"
+      ],
+      "minimum": 1,
+      "maximum": 4,
+      "required": true,
+      "description": "1 to 4 images or videos side by side, in the shape of the first.",
+      "id": "gnKCT9QG7lF06AYEkKflFA"
+    }
+  },
+  "image": null,
+  "preview_field": null,
+  "is_root": false,
+  "preview_tmpl": null,
+  "is_nestable": true,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "Row Asset",
+  "component_group_uuid": "027fdad5-acf1-44d3-b3c6-607815b14ccc",
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}

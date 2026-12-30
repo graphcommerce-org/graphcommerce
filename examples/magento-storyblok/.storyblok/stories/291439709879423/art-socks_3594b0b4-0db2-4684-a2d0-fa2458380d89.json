@@ -1,0 +1,149 @@
+{
+  "name": "Art socks",
+  "parent_id": 257457599769557,
+  "group_id": "4c065f6b-4d9d-4841-934a-2464f9ee7f8c",
+  "alternates": [],
+  "created_at": "2026-12-29T11:57:39.542Z",
+  "deleted_at": null,
+  "sort_by_date": null,
+  "tag_list": [],
+  "updated_at": "2026-12-29T11:57:39.542Z",
+  "published_at": "2026-12-29T11:57:39.542Z",
+  "id": 257457600703446,
+  "uuid": "3594b0b4-0db2-4684-a2d0-fa2458380d89",
+  "is_folder": false,
+  "content": {
+    "_uid": "52ea3742-d6d8-4d52-a2be-68f6c7e9f376",
+    "rows": [
+      {
+        "_uid": "635f30b6-d571-425d-980d-524d4fd333ed",
+        "copy": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
+              "content": [
+                {
+                  "text": "Each pair in the Art collection shows the work of a master painter.",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "A painting on each foot",
+        "topic": "Art collection",
+        "cta_type": "none",
+        "component": "row_callout",
+        "page_links": []
+      }
+    ],
+    "slot": "pdp-after-specs",
+    "component": "dynamic_row",
+    "conditions": [
+      {
+        "_uid": "95bb8b68-d9d1-47a0-a13b-b89c974752da",
+        "component": "condition_and",
+        "conditions": [
+          {
+            "_uid": "b150e2d5-0030-4222-bce2-d327f6c8a44d",
+            "component": "condition_or",
+            "conditions": [
+              {
+                "_uid": "1314e167-a9f8-4c7f-932d-91e7f0504b92",
+                "value": "men/art",
+                "property": "categories.url_path",
+                "component": "condition_text"
+              },
+              {
+                "_uid": "fd6c7851-0247-445f-aa4e-cb4a8eed3d0e",
+                "component": "condition_text",
+                "property": "categories.url_path",
+                "value": "heren/kunst"
+              }
+            ]
+          },
+          {
+            "_uid": "3831d675-28f2-436d-be84-8394bffc7132",
+            "value": "7.5",
+            "operator": "LTE",
+            "property": "price_range.minimum_price.final_price.value",
+            "component": "condition_number"
+          }
+        ]
+      }
+    ]
+  },
+  "published": true,
+  "slug": "art-socks",
+  "path": null,
+  "full_slug": "global/dynamic-rows/art-socks",
+  "default_root": null,
+  "disble_fe_editor": false,
+  "disable_fe_editor": false,
+  "parent": {
+    "id": 257457599769557,
+    "uuid": "0b90fd20-eba5-49bc-98dd-15ef3ea503ef",
+    "name": "Dynamic Rows",
+    "slug": "dynamic-rows",
+    "disble_fe_editor": false
+  },
+  "is_startpage": false,
+  "unpublished_changes": false,
+  "meta_data": null,
+  "imported_at": null,
+  "preview_token": {
+    "token": "015137740df5483d6b9fcd0b4fabc067cd8fa8a7",
+    "timestamp": "1777036865"
+  },
+  "pinned": false,
+  "breadcrumbs": [
+    {
+      "id": 166894755562339,
+      "name": "Global",
+      "parent_id": null,
+      "disble_fe_editor": false,
+      "disable_fe_editor": false,
+      "path": null,
+      "slug": "global",
+      "translated_slugs": []
+    },
+    {
+      "id": 257457599769557,
+      "name": "Dynamic Rows",
+      "parent_id": 166894755562339,
+      "disble_fe_editor": false,
+      "disable_fe_editor": false,
+      "path": null,
+      "slug": "dynamic-rows",
+      "translated_slugs": []
+    }
+  ],
+  "publish_at": null,
+  "expire_at": null,
+  "first_published_at": "2026-12-29T11:57:39.542Z",
+  "last_author": {
+    "id": 159433391350340,
+    "userid": "info@reachdigital.nl",
+    "friendly_name": "Reach Digital"
+  },
+  "last_author_id": 159433391350340,
+  "user_ids": [],
+  "space_role_ids": [],
+  "translated_slugs": [],
+  "localized_paths": [],
+  "position": 0,
+  "translated_stories": [],
+  "can_not_view": null,
+  "is_scheduled": null,
+  "scheduled_dates": null,
+  "ideas": [],
+  "current_version_id": 257457600763114,
+  "variant_type": null,
+  "experiment_ids": [],
+  "stage": null,
+  "favourite_for_user_ids": []
+}

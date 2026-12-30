@@ -3,7 +3,7 @@
   "display_name": "Row Column Two",
   "description": null,
   "created_at": "2026-03-27T13:20:10.548Z",
-  "updated_at": "2026-03-27T13:20:10.548Z",
+  "updated_at": "2026-12-16T15:49:10.000Z",
   "id": 159449131216609,
   "schema": {
     "col_one": {
@@ -11,14 +11,26 @@
       "pos": 0,
       "translatable": true,
       "display_name": "Column One",
-      "id": "_WfLUd79QyKAcXsL1yzIpw"
+      "id": "_WfLUd79QyKAcXsL1yzIpw",
+      "restrict_type": "",
+      "restrict_components": true,
+      "component_whitelist": [
+        "content_asset",
+        "content_button"
+      ]
     },
     "col_two": {
       "type": "richtext",
       "pos": 1,
       "translatable": true,
       "display_name": "Column Two",
-      "id": "G-PN3OHLR2aDzRwvOs006w"
+      "id": "G-PN3OHLR2aDzRwvOs006w",
+      "restrict_type": "",
+      "restrict_components": true,
+      "component_whitelist": [
+        "content_asset",
+        "content_button"
+      ]
     }
   },
   "image": null,

@@ -8,27 +8,34 @@ import {
   type ISbStoryData,
   type SbBlokData,
 } from '@storyblok/react'
+import { findBloks } from './findBloks'
+import { matchDynamicRowCondition, type DynamicRowCondition } from './matchDynamicRowCondition'
 import { resolveStoryblokProducts } from './resolveProducts'
+import { resolveStoryblokShopTheLook } from './resolveShopTheLook'
 
-export type StoryblokStory = ISbStoryData<SbBlokData & { body?: SbBlokData[] }>
+export type StoryblokStory = ISbStoryData<SbBlokData & { body?: SbBlokData[]; rows?: SbBlokData[] }>
 
 export type FetchStoryOpts = {
   preview?: boolean
   locale?: string
   defaultLocale?: string
   /**
-   * Storyblok component-field paths whose UUID references should be hydrated
-   * into full story objects in the response (e.g. `row_button_link_list.links`).
+   * Storyblok component-field paths whose UUID references should be hydrated into full story
+   * objects in the response (e.g. `row_button_link_list.links`).
    */
   resolveRelations?: string | string[]
   /**
-   * Direct Storyblok language override. When set, takes precedence over the
-   * storefront-config based `storyblokLocale` and the locale-prefix fallback.
-   * Empty string means "no `language` param" — Storyblok serves its space
-   * default. Used by `useStoryblokState` to refetch in the editor's selected
-   * language.
+   * Direct Storyblok language override. When set, takes precedence over the storefront-config based
+   * `storyblokLocale` and the locale-prefix fallback. Empty string means "no `language` param" —
+   * Storyblok serves its space default. Used by `useStoryblokState` to refetch in the editor's
+   * selected language.
    */
   language?: string
+  /**
+   * The data of the page, such as the product of a product page. The conditions of a `dynamic_row`
+   * story match against it.
+   */
+  properties?: object | null | Promise<object | null | undefined>
 }
 export type FetchStoriesParams = ISbStoriesParams & FetchStoryOpts
 
@@ -43,8 +50,8 @@ const MAX_RETRIES = 3
  * therefore stays frozen at the process-start `cv` until the process restarts. On long-lived
  * servers (e.g. multi-pod Kubernetes) this means published edits never become visible.
  *
- * Freshness is push-based: {@link requestStoryblokCacheVersionRefresh} publishes a renew signal
- * that every server picks up. This TTL is the failsafe for deployments where that signal cannot be
+ * Freshness is push-based: {@link requestStoryblokCacheVersionRefresh} publishes a renew signal that
+ * every server picks up. This TTL is the failsafe for deployments where that signal cannot be
  * shared, so it is never disabled entirely — an undelivered signal has to degrade to stale content,
  * not to frozen content.
  *
@@ -341,9 +348,90 @@ async function isKnownSlug(slug: string): Promise<boolean | undefined> {
   return slugs ? slugs.has(normalizeSlug(slug)) : undefined
 }
 
+export type RowBlogBlok = SbBlokData & {
+  component: 'row_blog'
+  count?: string
+  items?: StoryblokStory[]
+}
+
+export type DynamicRowSlotBlok = SbBlokData & {
+  component: 'dynamic_row_slot'
+  name?: string
+  rows?: SbBlokData[]
+  items?: SbBlokData[]
+}
+
+type DynamicRowStory = ISbStoryData<
+  SbBlokData & { slot?: string; conditions?: DynamicRowCondition[]; rows?: SbBlokData[] }
+>
+
 /**
- * Fetch a single story by slug. When `apolloClient` is provided, resolves product data for
- * row_product bloks.
+ * Mutates the bloks in-place, attaching the data that a blok does not hold itself: the rows of the
+ * matching `dynamic_row` stories of dynamic_row_slot bloks, the products of row_product and
+ * shop_the_look_hotspot bloks, and the latest blog stories of row_blog bloks.
+ */
+export async function resolveStoryblokBloks(
+  body: SbBlokData[],
+  opts: FetchStoryOpts = {},
+  apolloClient?: ApolloClient,
+) {
+  const { preview, locale, defaultLocale, language } = opts
+
+  const slots = findBloks<DynamicRowSlotBlok>(body, 'dynamic_row_slot')
+  if (slots.length > 0) {
+    const [dynamicRows, properties] = await Promise.all([
+      fetchAllStories({
+        preview,
+        locale,
+        defaultLocale,
+        ...(language && { language }),
+        content_type: 'dynamic_row',
+      }) as Promise<DynamicRowStory[]>,
+      opts.properties,
+    ])
+
+    for (const slot of slots) {
+      const rows = dynamicRows
+        .filter(
+          ({ content }) =>
+            slot.name &&
+            content.slot?.trim() === slot.name.trim() &&
+            content.conditions?.some((c) => matchDynamicRowCondition(c, properties ?? {})),
+        )
+        .flatMap(({ content }) => content.rows ?? [])
+
+      // A copy for each slot: the resolvers below mutate the rows. `_editable` refers to the
+      // `dynamic_row` story, which the Visual Editor of this story cannot open.
+      slot.items = JSON.parse(
+        JSON.stringify(rows, (key, value: unknown) => (key === '_editable' ? undefined : value)),
+      ) as SbBlokData[]
+      if (slot.items.length > 0) slot.rows = []
+    }
+  }
+
+  await Promise.all([
+    apolloClient && resolveStoryblokProducts(body, apolloClient),
+    apolloClient && resolveStoryblokShopTheLook(body, apolloClient),
+    ...findBloks<RowBlogBlok>(body, 'row_blog').map(async (blok) => {
+      const { stories } = await fetchStories({
+        preview,
+        locale,
+        defaultLocale,
+        ...(language && { language }),
+        starts_with: 'blog/',
+        excluding_slugs: 'blog/,blog/tagged/*',
+        excluding_fields: 'body',
+        sort_by: 'content.date:desc',
+        per_page: Number(blok.count) || 4,
+      })
+      blok.items = stories
+    }),
+  ])
+}
+
+/**
+ * Fetch a single story by slug and resolve the data of its bloks with `resolveStoryblokBloks`. Pass
+ * `apolloClient` to resolve product data.
  */
 export async function fetchStory(
   slug: string,
@@ -361,9 +449,9 @@ export async function fetchStory(
     const result = await fetchWithRetry(() =>
       getStoryblokApi().get(`cdn/stories/${slug}`, sbParams(opts)),
     )
-    if (apolloClient && result.data?.story?.content?.body) {
-      await resolveStoryblokProducts(result.data.story.content.body, apolloClient)
-    }
+    // A `dynamic_row` story holds its bloks in `rows`.
+    const bloks = result.data?.story?.content?.body ?? result.data?.story?.content?.rows
+    if (bloks) await resolveStoryblokBloks(bloks, opts, apolloClient)
     return result
   } catch (error) {
     logFetchError(`fetchStory('${slug}')`, error)

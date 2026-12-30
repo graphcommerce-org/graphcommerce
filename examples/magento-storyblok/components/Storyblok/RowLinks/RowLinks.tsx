@@ -4,6 +4,8 @@ import type {
   StoryblokPageLink,
   StoryblokRichtext,
 } from '../types'
+import { Button } from './variant/Button'
+import { Grid } from './variant/Grid'
 import { ImageLabelSwiper } from './variant/ImageLabelSwiper'
 import { Inline } from './variant/Inline'
 import { LogoSwiper } from './variant/LogoSwiper'
@@ -22,6 +24,8 @@ const variantRenderer: VariantRenderer = {
   Usps,
   LogoSwiper,
   ImageLabelSwiper,
+  Grid,
+  Button,
 }
 
 export function RowLinks({ blok }: { blok: RowLinksBlok }) {

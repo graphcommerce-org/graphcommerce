@@ -29,6 +29,7 @@ export function HeaderContainer(props: HeaderContainerProps) {
             justifyContent: 'left',
             width: '100%',
           },
+          [theme.breakpoints.down('md')]: { position: 'relative' },
           '&.sticky': {
             [theme.breakpoints.down('md')]: {
               position: 'sticky',

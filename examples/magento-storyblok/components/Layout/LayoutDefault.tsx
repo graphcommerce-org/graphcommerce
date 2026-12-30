@@ -27,7 +27,7 @@ export type LayoutDefaultProps = {
 type OwnerState = {
   noSticky?: boolean
 }
-const parts = ['root', 'fabs', 'header', 'children', 'footer'] as const
+const parts = ['root', 'beforeHeader', 'fabs', 'header', 'children', 'footer'] as const
 const { withState } = extendableComponent<OwnerState, 'LayoutDefault', typeof parts>(
   'LayoutDefault',
   parts,
@@ -65,7 +65,7 @@ export function LayoutDefault(props: LayoutDefaultProps) {
             minHeight: '-webkit-fill-available',
           },
           display: 'grid',
-          gridTemplateRows: { xs: 'auto 1fr auto', md: 'auto auto 1fr auto' },
+          gridTemplateRows: { xs: 'auto auto 1fr auto', md: 'auto auto auto 1fr auto' },
           gridTemplateColumns: '100%',
           background: theme.vars.palette.background.default,
         }),
@@ -74,7 +74,7 @@ export function LayoutDefault(props: LayoutDefaultProps) {
     >
       <SkipLink />
       <LayoutProvider scroll={scrollYOffset}>
-        {beforeHeader}
+        <div className={classes.beforeHeader}>{beforeHeader}</div>
         {header}
         {menuFab || cartFab ? (
           <Container
@@ -89,7 +89,7 @@ export function LayoutDefault(props: LayoutDefaultProps) {
               zIndex: 'speedDial',
               [theme.breakpoints.up('sm')]: {
                 position: 'sticky',
-                marginTop: `calc(${theme.appShell.headerHeightMd} * -1 - calc(${fabIconSize} / 2))`,
+                marginTop: `calc(${theme.appShell.headerHeightMd} / -2 - calc(${fabIconSize} / 2))`,
                 top: `calc(${theme.appShell.headerHeightMd} / 2 - (${fabIconSize} / 2))`,
               },
               [theme.breakpoints.down('md')]: {

@@ -90,6 +90,12 @@
         }
       },
       {
+        "_uid": "60e504c3-0886-4269-9522-3335f9e2e2e8",
+        "name": "pdp-after-specs",
+        "rows": [],
+        "component": "dynamic_row_slot"
+      },
+      {
         "_uid": "150cd208-1034-4f9a-8e9b-251695ed7662",
         "asset": {
           "id": null,

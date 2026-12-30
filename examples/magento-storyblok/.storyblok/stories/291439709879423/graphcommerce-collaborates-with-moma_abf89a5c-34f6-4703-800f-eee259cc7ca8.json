@@ -102,6 +102,27 @@
               ]
             },
             {
+              "type": "blok",
+              "attrs": {
+                "id": "bfb3269c-ff7c-4f84-b353-a725671cd90a",
+                "body": [
+                  {
+                    "_uid": "6a850046-3c8a-4948-944b-217b402be7ff",
+                    "component": "content_button",
+                    "title": "Shop the collection",
+                    "button_style": "filled",
+                    "url": {
+                      "id": "",
+                      "url": "/men/art",
+                      "linktype": "url",
+                      "fieldtype": "multilink",
+                      "cached_url": "/men/art"
+                    }
+                  }
+                ]
+              }
+            },
+            {
               "type": "paragraph",
               "attrs": {
                 "textAlign": null
@@ -136,6 +157,46 @@
           ]
         },
         "component": "row_blog_content"
+      },
+      {
+        "_uid": "8eafa2ba-d44f-4bb4-8ac2-410cdda03727",
+        "component": "row_asset",
+        "asset": [
+          {
+            "_uid": "34ca7e94-5109-4a45-b45e-a89fa7beafa2",
+            "component": "content_asset",
+            "asset": {
+              "id": 168650434669347,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/2160x1440/1dd88a473e/img-composition-frantisek-foltyn.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            }
+          },
+          {
+            "_uid": "f5ce35d9-08f2-464e-84f6-6b8ec7090277",
+            "component": "content_asset",
+            "asset": {
+              "id": 167930523851889,
+              "alt": "",
+              "name": "",
+              "focus": "",
+              "title": "",
+              "source": "",
+              "filename": "https://a.storyblok.com/f/291439709879423/1920x1280/5add1a8225/sock-img.jpg",
+              "copyright": "",
+              "fieldtype": "asset",
+              "meta_data": {},
+              "is_external_url": false
+            }
+          }
+        ]
       }
     ],
     "date": "2023-02-02 00:00",
