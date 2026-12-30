@@ -5,7 +5,12 @@ import {
   type SbBlokData,
 } from '@storyblok/react'
 import { useEffect, useRef, useState } from 'react'
-import { fetchStory, resolveStoryblokBloks } from './fetch'
+import {
+  fetchStory,
+  resolveStoryblokBloks,
+  type FetchStoryOpts,
+  type StoryblokStory,
+} from './fetch'
 
 export type UseStoryblokStateOptions = {
   /**
@@ -21,6 +26,8 @@ export type UseStoryblokStateOptions = {
    * page renders in. Empty string means "Storyblok-default language".
    */
   editorLanguage?: string
+  /** The `properties` that the page gives to `fetchStory`. */
+  properties?: FetchStoryOpts['properties']
 }
 
 /**
@@ -35,11 +42,17 @@ export function useStoryblokState<T = SbBlokData>(
   initialStory: ISbStoryData | null,
   options: UseStoryblokStateOptions = {},
 ): ISbStoryData<T> | null {
-  const { skip = false, editorLanguage } = options
+  const { skip = false, editorLanguage, properties } = options
   const story = useStoryblokStateBase(initialStory, { resolveLinks: 'story' })
   const client = useApolloClient()
   const [resolvedStory, setResolvedStory] = useState(story)
   const prevStoryRef = useRef(story)
+
+  // A page builds its properties on each render, so the effects read them from a ref.
+  const propertiesRef = useRef(properties)
+  useEffect(() => {
+    propertiesRef.current = properties
+  })
 
   // Editor language refetch: Storyblok's bridge doesn't proactively push
   // content on language switches (only on field edits), and preview cookies
@@ -61,7 +74,11 @@ export function useStoryblokState<T = SbBlokData>(
         : initialStory.full_slug
 
     let cancelled = false
-    fetchStory(baseSlug, { preview: true, language: editorLanguage }, client).then((result) => {
+    fetchStory(
+      baseSlug,
+      { preview: true, language: editorLanguage, properties: propertiesRef.current },
+      client,
+    ).then((result) => {
       if (cancelled) return
       const fetched = result.data?.story
       if (!fetched) return
@@ -78,19 +95,19 @@ export function useStoryblokState<T = SbBlokData>(
     if (prevStoryRef.current === story) return
     prevStoryRef.current = story
 
-    const body = (story?.content as { body?: unknown[] } | undefined)?.body
-    if (!body) {
+    const content = story?.content as StoryblokStory['content'] | undefined
+    if (!content?.body && !content?.rows) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setResolvedStory(story)
       return
     }
 
-    const cloned = JSON.parse(JSON.stringify(story)) as typeof story
+    const cloned = JSON.parse(JSON.stringify(story)) as StoryblokStory
     resolveStoryblokBloks(
-      (cloned!.content as { body: never }).body,
-      { preview: true, language: editorLanguage },
+      cloned.content.body ?? cloned.content.rows ?? [],
+      { preview: true, language: editorLanguage, properties: propertiesRef.current },
       client,
-    ).then(() => setResolvedStory(cloned))
+    ).then(() => setResolvedStory(cloned as typeof story))
   }, [skip, story, client, editorLanguage])
 
   const finalStory = skip ? initialStory : resolvedStory
