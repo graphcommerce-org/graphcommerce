@@ -8,6 +8,7 @@ import { apiPlugin, storyblokInit, type ISbStoryData } from '@storyblok/react'
 import { useRouter } from 'next/router'
 import { ContentAsset } from '../components/Storyblok/ContentAsset/ContentAsset'
 import { ContentButton } from '../components/Storyblok/ContentButton/ContentButton'
+import { DynamicRowSlot } from '../components/Storyblok/DynamicRowSlot/DynamicRowSlot'
 import { StoryblokFallback } from '../components/Storyblok/Fallback'
 import { RowAccordion } from '../components/Storyblok/RowAccordion/RowAccordion'
 import { RowAsset } from '../components/Storyblok/RowAsset/RowAsset'
@@ -64,8 +65,9 @@ export function useEditorState() {
 
 export const useStoryblokState = (
   initialStory: ISbStoryData | null,
+  properties?: FetchStoryOpts['properties'],
 ): ISbStoryData<StoryblokPage> | null =>
-  useStoryblokStateBase<StoryblokPage>(initialStory, useEditorState())
+  useStoryblokStateBase<StoryblokPage>(initialStory, { ...useEditorState(), properties })
 
 export const useGlobalConfigState = (
   initialStory: ISbStoryData | null,
@@ -78,6 +80,7 @@ export const getStoryblokApi = storyblokInit({
   components: {
     content_asset: ContentAsset,
     content_button: ContentButton,
+    dynamic_row_slot: DynamicRowSlot,
     row_accordion: RowAccordion,
     row_asset: RowAsset,
     row_blog: RowBlog,

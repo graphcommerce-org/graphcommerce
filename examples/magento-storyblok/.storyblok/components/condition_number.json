@@ -1,0 +1,63 @@
+{
+  "name": "condition_number",
+  "display_name": "Condition Number",
+  "description": "Matches when a value of the page compares to a number.",
+  "created_at": "2026-12-29T12:00:00.000Z",
+  "updated_at": "2026-12-29T12:00:00.000Z",
+  "id": 175700220096332,
+  "schema": {
+    "property": {
+      "type": "text",
+      "pos": 0,
+      "display_name": "Property",
+      "required": true,
+      "description": "A path in the data of the page, such as 'price_range.minimum_price.final_price.value'.",
+      "id": "MECVuz_NTMsRVq9zG3J23w"
+    },
+    "operator": {
+      "type": "option",
+      "pos": 1,
+      "display_name": "Operator",
+      "default_value": "EQUAL",
+      "source": "self",
+      "required": true,
+      "options": [
+        {
+          "name": "Equal to",
+          "value": "EQUAL"
+        },
+        {
+          "name": "Less than or equal to",
+          "value": "LTE"
+        },
+        {
+          "name": "Greater than or equal to",
+          "value": "GTE"
+        }
+      ],
+      "id": "HWcSKPu9idK9H-hja8JBYA"
+    },
+    "value": {
+      "type": "number",
+      "pos": 2,
+      "display_name": "Value",
+      "required": true,
+      "id": "LfyVKsH9UG6dhUVTeERiEA"
+    }
+  },
+  "image": null,
+  "preview_field": "property",
+  "is_root": false,
+  "preview_tmpl": null,
+  "is_nestable": true,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "Condition Number",
+  "component_group_uuid": null,
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}

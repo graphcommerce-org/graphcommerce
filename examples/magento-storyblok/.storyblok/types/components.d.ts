@@ -10,6 +10,43 @@ export interface StoryblokAccordionItem {
   [k: string]: unknown;
 }
 
+export interface StoryblokConditionAnd {
+  conditions?: (StoryblokConditionText | StoryblokConditionNumber | StoryblokConditionAnd | StoryblokConditionOr)[];
+  component: "condition_and";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
+export interface StoryblokConditionNumber {
+  property: string;
+  operator: {
+    [k: string]: unknown;
+  };
+  value: string;
+  component: "condition_number";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
+export interface StoryblokConditionOr {
+  conditions?: (StoryblokConditionText | StoryblokConditionNumber | StoryblokConditionAnd | StoryblokConditionOr)[];
+  component: "condition_or";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
+export interface StoryblokConditionText {
+  property: string;
+  value: string;
+  component: "condition_text";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
 export interface StoryblokContentAsset {
   asset: StoryblokAsset;
   component: "content_asset";
@@ -25,6 +62,63 @@ export interface StoryblokContentButton {
     [k: string]: unknown;
   };
   component: "content_button";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
+export interface StoryblokDynamicRow {
+  slot: string;
+  conditions?: (StoryblokConditionText | StoryblokConditionNumber | StoryblokConditionAnd | StoryblokConditionOr)[];
+  rows?: (
+    | StoryblokRowColumnOne
+    | StoryblokRowColumnTwo
+    | StoryblokRowColumnThree
+    | StoryblokRowHeroBanner
+    | StoryblokRowSpecialBanner
+    | StoryblokRowQuote
+    | StoryblokRowLinks
+    | StoryblokRowButtonLinkList
+    | StoryblokRowServiceOptions
+    | StoryblokRowProduct
+    | StoryblokRowPdp
+    | StoryblokRowBlogContent
+    | StoryblokRowAccordion
+    | StoryblokRowAsset
+    | StoryblokRowCategory
+    | StoryblokRowBlog
+    | StoryblokRowCallout
+    | StoryblokRowShopTheLookSwiper
+  )[];
+  component: "dynamic_row";
+  _uid: string;
+  _editable?: string | undefined;
+  [k: string]: unknown;
+}
+
+export interface StoryblokDynamicRowSlot {
+  name: string;
+  rows?: (
+    | StoryblokRowColumnOne
+    | StoryblokRowColumnTwo
+    | StoryblokRowColumnThree
+    | StoryblokRowHeroBanner
+    | StoryblokRowSpecialBanner
+    | StoryblokRowQuote
+    | StoryblokRowLinks
+    | StoryblokRowButtonLinkList
+    | StoryblokRowServiceOptions
+    | StoryblokRowProduct
+    | StoryblokRowPdp
+    | StoryblokRowBlogContent
+    | StoryblokRowAccordion
+    | StoryblokRowAsset
+    | StoryblokRowCategory
+    | StoryblokRowBlog
+    | StoryblokRowCallout
+    | StoryblokRowShopTheLookSwiper
+  )[];
+  component: "dynamic_row_slot";
   _uid: string;
   _editable?: string | undefined;
   [k: string]: unknown;
@@ -101,6 +195,7 @@ export interface StoryblokPage {
     | StoryblokRowBlog
     | StoryblokRowCallout
     | StoryblokRowShopTheLookSwiper
+    | StoryblokDynamicRowSlot
   )[];
   related_pages?: StoryblokPageLink[];
   component: "page";
@@ -341,4 +436,4 @@ export interface StoryblokUsps {
   [k: string]: unknown;
 }
 
-export type ContentType = StoryblokGlobalConfig | StoryblokPage | StoryblokUsps;
+export type ContentType = StoryblokDynamicRow | StoryblokGlobalConfig | StoryblokPage | StoryblokUsps;

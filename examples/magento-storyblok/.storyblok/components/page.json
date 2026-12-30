@@ -92,7 +92,8 @@
         "row_category",
         "row_blog",
         "row_callout",
-        "row_shop_the_look_swiper"
+        "row_shop_the_look_swiper",
+        "dynamic_row_slot"
       ],
       "id": "JSw5kfzNQuGyTfExGF_InQ"
     },

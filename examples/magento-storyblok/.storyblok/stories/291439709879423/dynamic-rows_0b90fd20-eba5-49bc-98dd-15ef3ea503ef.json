@@ -1,0 +1,80 @@
+{
+  "name": "Dynamic Rows",
+  "parent_id": 166894755562339,
+  "group_id": "1b7e37f8-7daa-4379-b3e5-fe348f834c2d",
+  "alternates": [],
+  "created_at": "2026-12-29T11:57:39.309Z",
+  "deleted_at": null,
+  "sort_by_date": null,
+  "tag_list": [],
+  "updated_at": "2026-12-29T11:57:39.309Z",
+  "published_at": null,
+  "id": 257457599769557,
+  "uuid": "0b90fd20-eba5-49bc-98dd-15ef3ea503ef",
+  "is_folder": true,
+  "content": {
+    "content_types": [
+      "dynamic_row"
+    ],
+    "lock_subfolders_content_types": false
+  },
+  "published": false,
+  "slug": "dynamic-rows",
+  "path": null,
+  "full_slug": "global/dynamic-rows",
+  "default_root": "dynamic_row",
+  "disble_fe_editor": false,
+  "disable_fe_editor": false,
+  "parent": {
+    "id": 166894755562339,
+    "uuid": "3ab97c2c-f556-4b28-9bd7-fa4ba02438e4",
+    "name": "Global",
+    "slug": "global",
+    "disble_fe_editor": false
+  },
+  "is_startpage": false,
+  "unpublished_changes": false,
+  "meta_data": null,
+  "imported_at": null,
+  "preview_token": {
+    "token": "015137740df5483d6b9fcd0b4fabc067cd8fa8a7",
+    "timestamp": "1777036865"
+  },
+  "pinned": false,
+  "breadcrumbs": [
+    {
+      "id": 166894755562339,
+      "name": "Global",
+      "parent_id": null,
+      "disble_fe_editor": false,
+      "disable_fe_editor": false,
+      "path": null,
+      "slug": "global",
+      "translated_slugs": []
+    }
+  ],
+  "publish_at": null,
+  "expire_at": null,
+  "first_published_at": null,
+  "last_author": {
+    "id": 159433391350340,
+    "userid": "info@reachdigital.nl",
+    "friendly_name": "Reach Digital"
+  },
+  "last_author_id": 159433391350340,
+  "user_ids": [],
+  "space_role_ids": [],
+  "translated_slugs": [],
+  "localized_paths": [],
+  "position": -30,
+  "translated_stories": [],
+  "can_not_view": false,
+  "is_scheduled": null,
+  "scheduled_dates": null,
+  "ideas": [],
+  "current_version_id": 257457599874280,
+  "variant_type": null,
+  "experiment_ids": [],
+  "stage": null,
+  "favourite_for_user_ids": []
+}

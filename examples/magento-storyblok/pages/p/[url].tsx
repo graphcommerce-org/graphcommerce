@@ -67,7 +67,6 @@ type GetPageStaticProps = GetStaticProps<LayoutNavigationProps, Props, RouteProp
 
 function ProductPage(props: Props) {
   const { defaultValues, urlKey, story: initialStory } = props
-  const story = useStoryblokState(initialStory)
   const globalConfig = useGlobalConfig()
 
   const scopedQuery = usePrivateQuery(
@@ -81,6 +80,7 @@ function ProductPage(props: Props) {
     products?.items?.[0],
     relatedUpsells?.items?.find((item) => item?.uid === products?.items?.[0]?.uid),
   )
+  const story = useStoryblokState(initialStory, product)
 
   if (!product?.sku || !product.url_key) return null
 
@@ -231,10 +231,10 @@ export const getStaticProps: GetPageStaticProps = async (context) => {
     fetchPolicy: cacheFirst(staticClient),
   })
 
-  const storyPage = fetchStory('global/pdp', context, staticClient)
-  const globalConfig = fetchGlobalConfig(context)
-
   const product = productPage.then((pp) => pp.products?.items?.find((p) => p?.url_key === urlKey))
+
+  const storyPage = fetchStory('global/pdp', { ...context, properties: product }, staticClient)
+  const globalConfig = fetchGlobalConfig(context)
 
   if (!(await product)) return redirectOrNotFound(staticClient, conf, params, locale)
 

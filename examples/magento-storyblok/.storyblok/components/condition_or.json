@@ -1,0 +1,39 @@
+{
+  "name": "condition_or",
+  "display_name": "Condition Or",
+  "description": "Matches when one of its conditions matches.",
+  "created_at": "2026-12-29T12:00:00.000Z",
+  "updated_at": "2026-12-29T12:00:00.000Z",
+  "id": 175902712578425,
+  "schema": {
+    "conditions": {
+      "type": "bloks",
+      "pos": 0,
+      "display_name": "Conditions",
+      "restrict_type": "",
+      "restrict_components": true,
+      "component_whitelist": [
+        "condition_text",
+        "condition_number",
+        "condition_and",
+        "condition_or"
+      ],
+      "id": "tTWV9E50kYne5piR3QTjjQ"
+    }
+  },
+  "image": null,
+  "preview_field": null,
+  "is_root": false,
+  "preview_tmpl": null,
+  "is_nestable": true,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "Condition Or",
+  "component_group_uuid": null,
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}

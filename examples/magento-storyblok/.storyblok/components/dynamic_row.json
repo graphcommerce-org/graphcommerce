@@ -1,0 +1,76 @@
+{
+  "name": "dynamic_row",
+  "display_name": "Dynamic Row",
+  "description": "Rows that fill a Dynamic Row Slot on each page that matches the conditions.",
+  "created_at": "2026-12-29T12:00:00.000Z",
+  "updated_at": "2026-12-29T12:00:00.000Z",
+  "id": 175011831497182,
+  "schema": {
+    "slot": {
+      "type": "text",
+      "pos": 0,
+      "display_name": "Slot",
+      "required": true,
+      "description": "The name of the Dynamic Row Slot that the rows fill.",
+      "id": "6cyrS5Xi1Tywo_YtJYgZYg"
+    },
+    "conditions": {
+      "type": "bloks",
+      "pos": 1,
+      "display_name": "Conditions",
+      "restrict_type": "",
+      "restrict_components": true,
+      "component_whitelist": [
+        "condition_text",
+        "condition_number",
+        "condition_and",
+        "condition_or"
+      ],
+      "description": "The rows show on a page that matches one of these conditions.",
+      "id": "YDlTj2k-w7Ab0ep3GbSPlQ"
+    },
+    "rows": {
+      "type": "bloks",
+      "pos": 2,
+      "display_name": "Rows",
+      "restrict_type": "",
+      "restrict_components": true,
+      "component_whitelist": [
+        "row_column_one",
+        "row_column_two",
+        "row_column_three",
+        "row_hero_banner",
+        "row_special_banner",
+        "row_quote",
+        "row_links",
+        "row_button_link_list",
+        "row_service_options",
+        "row_product",
+        "row_pdp",
+        "row_blog_content",
+        "row_accordion",
+        "row_asset",
+        "row_category",
+        "row_blog",
+        "row_callout",
+        "row_shop_the_look_swiper"
+      ],
+      "id": "k0FQJD0F9YZvwWRxvnGieQ"
+    }
+  },
+  "image": null,
+  "preview_field": "slot",
+  "is_root": true,
+  "preview_tmpl": null,
+  "is_nestable": false,
+  "all_presets": [],
+  "preset_id": null,
+  "real_name": "Dynamic Row",
+  "component_group_uuid": null,
+  "color": null,
+  "icon": null,
+  "internal_tags_list": [],
+  "internal_tag_ids": [],
+  "content_type_asset_preview": null,
+  "metadata": {}
+}
