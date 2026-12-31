@@ -2,11 +2,11 @@ name: Periodic build
 on:
   schedule:
     - cron: 0 0 * * *
-  push:
-    branches:
-      - 'canary'
+  workflow_run:
+    workflows: [release-canary, release-main]
+    types: [completed]
 concurrency:
-  group: periodic-build
+  group: periodic-build-${{ github.event.workflow_run.head_branch || 'schedule' }}
   cancel-in-progress: true
 jobs:
   notify-start:
@@ -19,21 +19,26 @@ jobs:
       message: Graphcommerce start building
       notifyOnlyOnFailure: true
   publish:
+    if: github.event_name == 'schedule' || github.event.workflow_run.conclusion == 'success'
     strategy:
+      fail-fast: false
       matrix:
-        version: [22, 24]
+        # The schedule builds canary and main. A release builds its own branch.
+        ref: ${{ fromJSON(github.event_name == 'schedule' && '["canary", "main"]' || format('["{0}"]', github.event.workflow_run.head_branch)) }}
+        node: [22, 24]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ matrix.ref }}
           fetch-depth: 0
           path: graphcommerce
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.version }}
+          node-version: ${{ matrix.node }}
           registry-url: 'https://registry.npmjs.org'
           scope: 'graphcommerce'
 
