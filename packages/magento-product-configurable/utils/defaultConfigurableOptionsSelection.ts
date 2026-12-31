@@ -1,7 +1,7 @@
 import type { ApolloClient } from '@graphcommerce/graphql'
 import type { AddProductsToCartFormProps } from '@graphcommerce/magento-product'
 import { configurableVariantForSimple } from '@graphcommerce/next-config/config'
-import { findByTypename, nonNullable } from '@graphcommerce/next-ui'
+import { filterNonNullableKeys, findByTypename, nonNullable } from '@graphcommerce/next-ui'
 import { GetConfigurableOptionsSelectionDocument } from '../graphql'
 import type { DefaultConfigurableOptionsSelectionFragment } from './DefaultConfigurableOptionsSelection.gql'
 
@@ -44,7 +44,15 @@ export async function defaultConfigurableOptionsSelection<Q extends BaseQuery = 
     (v) => v?.product?.uid === simple?.uid,
   )?.attributes
 
-  const selectedOptions = (attributes ?? []).filter(nonNullable).map((a) => a.uid)
+  // Each uid has the index of its field in ConfigurableProductOptions
+  const selectedOptions = filterNonNullableKeys(configurable.configurable_options, [
+    'attribute_code',
+    'label',
+    'values',
+  ])
+    .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+    .map((option) => attributes?.find((a) => a?.code === option.attribute_code)?.uid)
+    .filter(nonNullable)
 
   /**
    * We're using writeQuery to the Apollo Client cache, to to avoid a second request to the GraphQL
