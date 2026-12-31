@@ -48,6 +48,7 @@ const config: Partial<GraphCommerceConfig> = {
 
   // configurableVariantForSimple: true,
   // configurableVariantValues: { content: true, gallery: true, url: true },
+  configurableOptionDropdownAfter: 15,
 
   // containerSizingContent: 'FULL_WIDTH',
   // containerSizingShell: 'FULL_WIDTH',

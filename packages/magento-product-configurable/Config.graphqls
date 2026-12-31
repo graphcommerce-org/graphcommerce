@@ -42,4 +42,11 @@ extend input GraphCommerceConfig {
   the options to select the simple product are pre-selected.
   """
   configurableVariantForSimple: Boolean = false @public
+
+  """
+  A configurable option with text values shows a dropdown with search when it has more values than this number.
+
+  Options with color or image swatches always show cards.
+  """
+  configurableOptionDropdownAfter: Int @public
 }

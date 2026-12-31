@@ -168,6 +168,13 @@ export type GraphCommerceConfig = {
    */
   compareVariant?: InputMaybe<CompareVariant>
   /**
+   * A configurable option with text values shows a dropdown with search when it has more values than
+   * this number.
+   *
+   * Options with color or image swatches always show cards.
+   */
+  configurableOptionDropdownAfter?: InputMaybe<Scalars['Int']['input']>
+  /**
    * If a simple product is part of a Configurable product page, should the simple product be
    * rendered as a configured option of the configurable product page?
    *
@@ -633,6 +640,7 @@ export function GraphCommerceConfigSchema() {
     cartDisplayPricesInclTax: z.boolean().nullish(),
     compare: z.boolean().nullish(),
     compareVariant: CompareVariantSchema.nullish().default('ICON'),
+    configurableOptionDropdownAfter: z.number().nullish(),
     configurableVariantForSimple: z.boolean().nullish().default(false),
     configurableVariantValues: z.lazy(() =>
       MagentoConfigurableVariantValuesSchema().nullish().default({ url: true, content: true }),

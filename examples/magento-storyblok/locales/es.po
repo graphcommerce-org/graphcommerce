@@ -394,6 +394,12 @@ msgstr "{total_count} productos"
 msgid "Please select a value for ‘{label}’"
 msgstr "Seleccione un valor para {label}"
 
+msgid "Select {label}"
+msgstr "Seleccionar {label}"
+
+msgid "No options"
+msgstr "Sin opciones"
+
 msgid "Product not available in {allLabels}"
 msgstr "Producto no disponible en {allLabels}"
 

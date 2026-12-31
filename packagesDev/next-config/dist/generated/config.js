@@ -26,6 +26,7 @@ function GraphCommerceConfigSchema() {
     cartDisplayPricesInclTax: z.boolean().nullish(),
     compare: z.boolean().nullish(),
     compareVariant: CompareVariantSchema.nullish().default("ICON"),
+    configurableOptionDropdownAfter: z.number().nullish(),
     configurableVariantForSimple: z.boolean().nullish().default(false),
     configurableVariantValues: z.lazy(
       () => MagentoConfigurableVariantValuesSchema().nullish().default({ url: true, content: true })
