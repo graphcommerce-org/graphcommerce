@@ -145,6 +145,12 @@ Use compare functionality
 By default the compare feature is denoted with a 'compare ICON' (2 arrows facing one another).
 This may be fine for experienced users, but for more clarity it's also possible to present the compare feature as a CHECKBOX accompanied by the 'Compare' label
 
+#### configurableOptionDropdownAfter: number
+
+A configurable option with text values shows a dropdown with search when it has more values than this number.
+
+Options with color or image swatches always show cards.
+
 #### configurableVariantForSimple: boolean = `false`
 
 If a simple product is part of a Configurable product page, should the simple product be
