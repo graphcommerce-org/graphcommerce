@@ -21,7 +21,7 @@ jobs:
   publish:
     strategy:
       matrix:
-        version: [22, 24]
+        version: [22, 24, 26]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -41,6 +41,7 @@ jobs:
         run: |
           cp -R graphcommerce/examples/magento-graphcms/. graphcommerce-build 
           cd graphcommerce-build 
+          npm install -g corepack
           corepack enable
           yarn
           yarn codegen

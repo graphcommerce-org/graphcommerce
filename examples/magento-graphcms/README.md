@@ -52,8 +52,8 @@ start building.
 
 ### Requirements
 
-- Install and use node 22 or 24: `nvm install 24` or `nvm use 24`
-- Install yarn: `corepack enable`
+- Install and use node 22, 24 or 26: `nvm install 24` or `nvm use 24`
+- Install yarn: `npm install -g corepack && corepack enable`
 
 ## Step 1: Create a GraphCommerce app
 
