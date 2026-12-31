@@ -24,9 +24,11 @@ nvm install 24
 nvm use 24
 ```
 
-Then re-enable corepack so the project's pinned yarn version is picked up:
+Then install and enable corepack so the project's pinned yarn version is picked
+up. Node.js 26 does not include corepack:
 
 ```bash
+npm install -g corepack
 corepack enable
 ```
 
