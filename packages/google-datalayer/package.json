@@ -55,6 +55,7 @@
     "./plugins/GoogleDatalayerAddProductsToCartForm": "./plugins/GoogleDatalayerAddProductsToCartForm.tsx",
     "./plugins/GoogleDatalayerCartStartCheckout": "./plugins/GoogleDatalayerCartStartCheckout.tsx",
     "./plugins/GoogleDatalayerCartStartCheckoutLinkOrButton": "./plugins/GoogleDatalayerCartStartCheckoutLinkOrButton.tsx",
+    "./plugins/GoogleDatalayerClearCart": "./plugins/GoogleDatalayerClearCart.tsx",
     "./plugins/GoogleDatalayerPaymentMethodButton": "./plugins/GoogleDatalayerPaymentMethodButton.tsx",
     "./plugins/GoogleDatalayerPaymentMethodContextProvider": "./plugins/GoogleDatalayerPaymentMethodContextProvider.tsx",
     "./plugins/GoogleDatalayerProductListItem": "./plugins/GoogleDatalayerProductListItem.tsx",

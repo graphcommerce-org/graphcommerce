@@ -440,6 +440,18 @@ msgstr "Kortingscode"
 msgid "Remove Product"
 msgstr "Verwijder product"
 
+msgid "Clear cart"
+msgstr "Winkelwagen leegmaken"
+
+msgid "Remove all products from your cart?"
+msgstr "Alle producten uit je winkelwagen verwijderen?"
+
+msgid "You cannot undo this action."
+msgstr "Je kunt deze actie niet ongedaan maken."
+
+msgid "Cancel"
+msgstr "Annuleren"
+
 msgid "Postcode"
 msgstr "Postcode"
 

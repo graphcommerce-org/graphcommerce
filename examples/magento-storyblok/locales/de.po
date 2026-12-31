@@ -440,6 +440,18 @@ msgstr "Rabattcode"
 msgid "Remove Product"
 msgstr "Produkt entfernen"
 
+msgid "Clear cart"
+msgstr "Warenkorb leeren"
+
+msgid "Remove all products from your cart?"
+msgstr "Alle Produkte aus Ihrem Warenkorb entfernen?"
+
+msgid "You cannot undo this action."
+msgstr "Sie können diese Aktion nicht rückgängig machen."
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
 msgid "Postcode"
 msgstr "Postleitzahl"
 
