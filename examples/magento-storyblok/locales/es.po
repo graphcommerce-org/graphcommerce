@@ -440,6 +440,18 @@ msgstr "Código de descuento"
 msgid "Remove Product"
 msgstr "Eliminar producto"
 
+msgid "Clear cart"
+msgstr "Vaciar carrito"
+
+msgid "Remove all products from your cart?"
+msgstr "¿Eliminar todos los productos de su carrito?"
+
+msgid "You cannot undo this action."
+msgstr "No puede deshacer esta acción."
+
+msgid "Cancel"
+msgstr "Cancelar"
+
 msgid "Postcode"
 msgstr "Código postal"
 

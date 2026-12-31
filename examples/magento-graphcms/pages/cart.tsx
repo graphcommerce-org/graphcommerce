@@ -11,7 +11,11 @@ import {
 } from '@graphcommerce/magento-cart'
 import { CartPageDocument } from '@graphcommerce/magento-cart-checkout'
 import { CouponAccordion } from '@graphcommerce/magento-cart-coupon'
-import { CartItemsActionCards, CartCrosssellsScroller } from '@graphcommerce/magento-cart-items'
+import {
+  CartCrosssellsScroller,
+  CartItemsActionCards,
+  ClearCart,
+} from '@graphcommerce/magento-cart-items'
 import { Money, PageMeta, StoreConfigDocument } from '@graphcommerce/magento-store'
 import type { GetStaticProps } from '@graphcommerce/next-ui'
 import {
@@ -80,7 +84,12 @@ function CartPage() {
               <CartItemsActionCards
                 cart={data.cart}
                 sx={(theme) => ({ position: 'relative', zIndex: 1, mb: theme.spacings.md })}
-              />
+              >
+                <ClearCart
+                  cart={data.cart}
+                  sx={(theme) => ({ justifySelf: 'end', mt: theme.spacings.xxs })}
+                />
+              </CartItemsActionCards>
               <CouponAccordion key='couponform' />
               <CartTotals containerMargin sx={{ typography: 'body1' }} />
               <ApolloCartErrorAlert error={error} />

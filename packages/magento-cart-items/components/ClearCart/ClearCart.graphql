@@ -1,0 +1,14 @@
+mutation ClearCart($cartId: ID!) {
+  clearCart(input: { uid: $cartId }) {
+    cart {
+      id
+      __typename
+      ...CartItemCountChanged
+      ...CartItems
+    }
+    errors {
+      type
+      message
+    }
+  }
+}

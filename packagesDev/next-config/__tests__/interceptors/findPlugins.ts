@@ -508,6 +508,14 @@ it('finds plugins', () => {
       },
       {
         "enabled": true,
+        "sourceExport": "ClearCart",
+        "sourceModule": "@graphcommerce/google-datalayer/plugins/GoogleDatalayerClearCart",
+        "targetExport": "ClearCart",
+        "targetModule": "@graphcommerce/magento-cart-items",
+        "type": "component",
+      },
+      {
+        "enabled": true,
         "sourceExport": "CartStartCheckoutLinkOrButton",
         "sourceModule": "@graphcommerce/google-datalayer/plugins/GoogleDatalayerCartStartCheckoutLinkOrButton",
         "targetExport": "CartStartCheckoutLinkOrButton",
